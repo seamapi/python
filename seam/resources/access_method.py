@@ -27,7 +27,7 @@ class AccessMethod:
 
     :ivar display_name: Display name of the access method.
 
-    :ivar display_status: Human-readable sentence describing where the access method sits in its relationship with the device or access system, for example ``Awaiting encoding``. For display only. The wording is not stable and is not an enumeration — it may change at any time, so never compare against or branch on it. To make decisions, read ``is_issued``, ``errors``, and ``pending_mutations``.
+    :ivar display_status: Human-readable sentence describing where the access method sits in its relationship with the device or access system, for example ``Ready for encoding``. For display only. The wording is not stable and is not an enumeration — it may change at any time, so never compare against or branch on it. To make decisions, read ``is_issued``, ``errors``, and ``pending_mutations``.
 
     :ivar errors: Errors associated with the `access method <https://www.seam.co/docs/use-cases/granting-access/creating-an-access-grant>`_.
 
