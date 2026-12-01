@@ -35,5 +35,10 @@
     "@seamapi/types": "1.1246.0",
     "change-case": "^5.4.4",
     "prettier": "^3.2.5"
+  },
+  "overrides": {
+    "@typescript-eslint/typescript-estree": {
+      "minimatch": "^11.0.1"
+    }
   }
 }
