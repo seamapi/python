@@ -300,6 +300,10 @@ class ScanCredentialSuccessActionAttempt:
     class Result(ResourceMapping):
         """Result of scanning a card. If the attempt was successful, includes a snapshot of credential data read from the physical encoder, the corresponding data stored on Seam and the access system, and any associated warnings.
 
+        :ivar access_grant_ids: IDs of the `Access Grants <https://www.seam.co/docs/use-cases/granting-access/creating-an-access-grant>`_ whose access methods use the credential on the scanned card. Use these to find the reservation or person the card belongs to. Empty when the card does not match a credential on Seam or the credential is not part of an Access Grant. A single card can belong to more than one Access Grant.
+
+        :ivar access_method_ids: IDs of the access methods that use the credential on the scanned card. Empty when the card does not match a credential on Seam or the credential is not used by an access method.
+
         :ivar acs_credential_on_encoder: Snapshot of credential data read from the physical encoder.
 
         :ivar acs_credential_on_seam: Corresponding credential data as stored on Seam and the access system.
@@ -661,7 +665,7 @@ class ScanCredentialSuccessActionAttempt:
             external_type_display_name: Optional[str]
             is_issued: Optional[bool]
             is_latest_desired_state_synced_with_provider: Optional[bool]
-            is_managed: Literal[True, False]
+            is_managed: Literal[True]
             is_multi_phone_sync_credential: Optional[bool]
             is_one_time_use: Optional[bool]
             issued_at: Optional[str]
@@ -753,6 +757,8 @@ class ScanCredentialSuccessActionAttempt:
                     warning_message=d.get("warning_message", None),
                 )
 
+        access_grant_ids: Optional[List[str]]
+        access_method_ids: Optional[List[str]]
         acs_credential_on_encoder: Optional[AcsCredentialOnEncoder]
         acs_credential_on_seam: Optional[AcsCredentialOnSeam]
         warnings: List[Warnings]
@@ -760,6 +766,8 @@ class ScanCredentialSuccessActionAttempt:
         @classmethod
         def from_dict(cls, d: Any):
             return cls(
+                access_grant_ids=d.get("access_grant_ids", None),
+                access_method_ids=d.get("access_method_ids", None),
                 acs_credential_on_encoder=(
                     cls.AcsCredentialOnEncoder.from_dict(
                         d.get("acs_credential_on_encoder")
@@ -1160,7 +1168,7 @@ class EncodeCredentialSuccessActionAttempt:
         external_type_display_name: Optional[str]
         is_issued: Optional[bool]
         is_latest_desired_state_synced_with_provider: Optional[bool]
-        is_managed: Literal[True, False]
+        is_managed: Literal[True]
         is_multi_phone_sync_credential: Optional[bool]
         is_one_time_use: Optional[bool]
         issued_at: Optional[str]
@@ -1823,7 +1831,7 @@ class AssignCredentialSuccessActionAttempt:
 
         :ivar display_name: Display name of the access method.
 
-        :ivar display_status: Human-readable sentence describing where the access method sits in its relationship with the device or access system, for example ``Awaiting encoding``. For display only. The wording is not stable and is not an enumeration — it may change at any time, so never compare against or branch on it. To make decisions, read ``is_issued``, ``errors``, and ``pending_mutations``.
+        :ivar display_status: Human-readable sentence describing where the access method sits in its relationship with the device or access system, for example ``Ready for encoding``. For display only. The wording is not stable and is not an enumeration — it may change at any time, so never compare against or branch on it. To make decisions, read ``is_issued``, ``errors``, and ``pending_mutations``.
 
         :ivar errors: Errors associated with the `access method <https://www.seam.co/docs/use-cases/granting-access/creating-an-access-grant>`_.
 
