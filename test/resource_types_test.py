@@ -44,7 +44,7 @@ def _assert_boolean_shapes(
         )
         assert_type(unmanaged_error.is_connected_account_error, Literal[True])
 
-    assert_type(credential.is_managed, Literal[True, False])
+    assert_type(credential.is_managed, Literal[True])
 
 
 def _assert_event_narrowing(event: SeamEvent) -> None:
