@@ -29,12 +29,12 @@
   },
   "packageManager": "npm@11.19.0",
   "devDependencies": {
-    "@seamapi/blueprint": "^1.15.0",
+    "@seamapi/blueprint": "^1.15.1",
     "@seamapi/fake-seam-connect": "2.0.10",
-    "@seamapi/smith": "^1.2.2",
+    "@seamapi/smith": "^1.4.0",
     "@seamapi/types": "1.1249.0",
     "change-case": "^5.4.4",
-    "prettier": "^3.2.5"
+    "prettier": "^3.10.2"
   },
   "overrides": {
     "@typescript-eslint/typescript-estree": {
