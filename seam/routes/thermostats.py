@@ -226,6 +226,7 @@ class AbstractThermostats(abc.ABC):
                 "sensi_thermostat",
                 "sensibo_thermostat",
                 "cielo_thermostat",
+                "honeywell_tcc_thermostat",
                 "smartthings_thermostat",
             ]
         ] = None,
@@ -239,6 +240,7 @@ class AbstractThermostats(abc.ABC):
                     "sensi_thermostat",
                     "sensibo_thermostat",
                     "cielo_thermostat",
+                    "honeywell_tcc_thermostat",
                     "smartthings_thermostat",
                 ]
             ]
@@ -247,6 +249,7 @@ class AbstractThermostats(abc.ABC):
             Literal[
                 "ecobee",
                 "honeywell_resideo",
+                "honeywell_tcc",
                 "cielo",
                 "nest",
                 "sensi",
@@ -660,6 +663,7 @@ class AbstractAsyncThermostats(abc.ABC):
                 "sensi_thermostat",
                 "sensibo_thermostat",
                 "cielo_thermostat",
+                "honeywell_tcc_thermostat",
                 "smartthings_thermostat",
             ]
         ] = None,
@@ -673,6 +677,7 @@ class AbstractAsyncThermostats(abc.ABC):
                     "sensi_thermostat",
                     "sensibo_thermostat",
                     "cielo_thermostat",
+                    "honeywell_tcc_thermostat",
                     "smartthings_thermostat",
                 ]
             ]
@@ -681,6 +686,7 @@ class AbstractAsyncThermostats(abc.ABC):
             Literal[
                 "ecobee",
                 "honeywell_resideo",
+                "honeywell_tcc",
                 "cielo",
                 "nest",
                 "sensi",
@@ -1269,6 +1275,7 @@ class Thermostats(AbstractThermostats):
                 "sensi_thermostat",
                 "sensibo_thermostat",
                 "cielo_thermostat",
+                "honeywell_tcc_thermostat",
                 "smartthings_thermostat",
             ]
         ] = None,
@@ -1282,6 +1289,7 @@ class Thermostats(AbstractThermostats):
                     "sensi_thermostat",
                     "sensibo_thermostat",
                     "cielo_thermostat",
+                    "honeywell_tcc_thermostat",
                     "smartthings_thermostat",
                 ]
             ]
@@ -1290,6 +1298,7 @@ class Thermostats(AbstractThermostats):
             Literal[
                 "ecobee",
                 "honeywell_resideo",
+                "honeywell_tcc",
                 "cielo",
                 "nest",
                 "sensi",
@@ -2073,6 +2082,7 @@ class AsyncThermostats(AbstractAsyncThermostats):
                 "sensi_thermostat",
                 "sensibo_thermostat",
                 "cielo_thermostat",
+                "honeywell_tcc_thermostat",
                 "smartthings_thermostat",
             ]
         ] = None,
@@ -2086,6 +2096,7 @@ class AsyncThermostats(AbstractAsyncThermostats):
                     "sensi_thermostat",
                     "sensibo_thermostat",
                     "cielo_thermostat",
+                    "honeywell_tcc_thermostat",
                     "smartthings_thermostat",
                 ]
             ]
@@ -2094,6 +2105,7 @@ class AsyncThermostats(AbstractAsyncThermostats):
             Literal[
                 "ecobee",
                 "honeywell_resideo",
+                "honeywell_tcc",
                 "cielo",
                 "nest",
                 "sensi",
