@@ -3,7 +3,7 @@ ARG VARIANT="3"
 FROM mcr.microsoft.com/vscode/devcontainers/python:${VARIANT}
 
 ARG NODE_VERSION="24.22.1"
-ARG UV_VERSION="0.8.17"
+ARG UV_VERSION="0.12.24"
 ARG UV_SRC="https://astral.sh/uv"
 
 # https://github.com/microsoft/vscode-dev-containers/blob/main/containers/go/.devcontainer/base.Dockerfile
