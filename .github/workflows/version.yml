@@ -30,7 +30,7 @@ jobs:
           gpg_private_key: ${{ secrets.GPG_PRIVATE_KEY }}
           passphrase: ${{ secrets.GPG_PASSPHRASE }}
       - name: Setup
-        uses: ./.github/actions/setup
+        uses: $/.github/actions/setup
       # uv normalizes the semver version semantic-release computes
       # (3.0.0-beta.1) to PEP 440 (3.0.0b1), which is what gets committed,
       # tagged and published. The Semantic Release workflow mirrors that tag
