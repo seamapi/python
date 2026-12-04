@@ -7347,6 +7347,8 @@ class LockAccessDeniedEvent:
 class LockJammedEvent:
     """The `lock <https://www.seam.co/docs/low-level-apis/smart-locks>`_ reported that its bolt is jammed.
 
+    :ivar action_attempt_id: ID of the Seam action attempt that failed because the lock jammed. Present only when the jam was reported in response to a ``LOCK_DOOR`` or ``UNLOCK_DOOR`` action attempt.
+
     :ivar connected_account_custom_metadata: Custom metadata of the connected account, present when connected_account_id is provided.
 
     :ivar connected_account_id: ID of the connected account associated with the event.
@@ -7369,6 +7371,7 @@ class LockJammedEvent:
 
     :ivar workspace_id: ID of the workspace associated with the event."""
 
+    action_attempt_id: Optional[str]
     connected_account_custom_metadata: Optional[Dict[str, Union[str, bool]]]
     connected_account_id: str
     created_at: str
@@ -7384,6 +7387,7 @@ class LockJammedEvent:
     @classmethod
     def from_dict(cls, d: Any):
         return cls(
+            action_attempt_id=d.get("action_attempt_id", None),
             connected_account_custom_metadata=DeepAttrDict(
                 d.get("connected_account_custom_metadata", None)
             ),
