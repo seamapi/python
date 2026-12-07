@@ -100,6 +100,29 @@ class AccessMethod:
             )
 
     @dataclass
+    class FailedToDeleteError(ResourceMapping):
+        """Indicates that Seam has not removed this `access method <https://www.seam.co/docs/use-cases/granting-access/creating-an-access-grant>`_ from every device and access system in time after its access grant ended or the access method was deleted, so the recipient may still have access. This usually points to an offline or disconnected device. Seam keeps trying to remove it, and this error clears automatically once the access method is removed.
+
+        :ivar created_at: Date and time at which Seam created the error.
+
+        :ivar error_code: Unique identifier of the type of error. Enables quick recognition and categorization of the issue.
+
+        :ivar message: Detailed description of the error. Provides insights into the issue and potentially how to rectify it.
+        """
+
+        created_at: str
+        error_code: Literal["failed_to_delete"]
+        message: str
+
+        @classmethod
+        def from_dict(cls, d: Any):
+            return cls(
+                created_at=d.get("created_at", None),
+                error_code=d.get("error_code", None),
+                message=d.get("message", None),
+            )
+
+    @dataclass
     class ProvisioningAccessPendingMutation(ResourceMapping):
         """Seam is in the process of provisioning access for this access method on new devices.
 
@@ -512,10 +535,11 @@ class AccessMethod:
                 warning_code=d.get("warning_code", None),
             )
 
-    Errors = Union[FailedToIssueError, AccessNotProvisionedError]
+    Errors = Union[FailedToIssueError, AccessNotProvisionedError, FailedToDeleteError]
     _ErrorsVariants = {
         "failed_to_issue": FailedToIssueError,
         "access_not_provisioned": AccessNotProvisionedError,
+        "failed_to_delete": FailedToDeleteError,
     }
 
     PendingMutations = Union[

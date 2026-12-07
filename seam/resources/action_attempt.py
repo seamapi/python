@@ -1870,7 +1870,9 @@ class AssignCredentialSuccessActionAttempt:
             """
 
             created_at: str
-            error_code: Literal["failed_to_issue", "access_not_provisioned"]
+            error_code: Literal[
+                "failed_to_issue", "access_not_provisioned", "failed_to_delete"
+            ]
             message: str
 
             @classmethod

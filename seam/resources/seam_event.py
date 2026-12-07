@@ -1997,7 +1997,11 @@ class AccessCodeModifiedExternalToSeamEvent:
 
     :ivar occurred_at: Date and time at which the event occurred.
 
-    :ivar workspace_id: ID of the workspace associated with the event."""
+    :ivar workspace_id: ID of the workspace associated with the event.
+
+    .. deprecated::
+       Use ``access_code.code_changed``, ``access_code.time_frame_changed``, and ``access_code.failed_to_revert_external_modifications`` instead. When a code does not allow external modifications and Seam sets it back in time, no event is emitted.
+    """
 
     access_code_id: str
     connected_account_custom_metadata: Optional[Dict[str, Union[str, bool]]]
@@ -2054,7 +2058,11 @@ class AccessCodeDeletedExternalToSeamEvent:
 
     :ivar occurred_at: Date and time at which the event occurred.
 
-    :ivar workspace_id: ID of the workspace associated with the event."""
+    :ivar workspace_id: ID of the workspace associated with the event.
+
+    .. deprecated::
+       Use ``access_code.deleted`` and ``access_code.failed_to_revert_external_modifications`` instead. When a code does not allow external modifications and Seam sets it back in time, no event is emitted.
+    """
 
     access_code_id: str
     connected_account_custom_metadata: Optional[Dict[str, Union[str, bool]]]
@@ -2877,6 +2885,8 @@ class AccessMethodIssuedEvent:
 
     :ivar is_backup_code: Indicates whether the code is a backup code (only present when mode is 'code' and a backup code was used).
 
+    :ivar mode: Mode of the affected access method: ``code``, ``card``, ``mobile_key``, or ``cloud_key``.
+
     :ivar occurred_at: Date and time at which the event occurred.
 
     :ivar workspace_id: ID of the workspace associated with the event."""
@@ -2890,6 +2900,7 @@ class AccessMethodIssuedEvent:
     event_id: str
     event_type: Literal["access_method.issued"]
     is_backup_code: Optional[bool]
+    mode: Optional[Literal["code", "card", "mobile_key", "cloud_key"]]
     occurred_at: str
     workspace_id: str
 
@@ -2905,6 +2916,7 @@ class AccessMethodIssuedEvent:
             event_id=d.get("event_id", None),
             event_type=d.get("event_type", None),
             is_backup_code=d.get("is_backup_code", None),
+            mode=d.get("mode", None),
             occurred_at=d.get("occurred_at", None),
             workspace_id=d.get("workspace_id", None),
         )
@@ -2928,6 +2940,8 @@ class AccessMethodRevokedEvent:
 
     :ivar event_type:
 
+    :ivar mode: Mode of the affected access method: ``code``, ``card``, ``mobile_key``, or ``cloud_key``.
+
     :ivar occurred_at: Date and time at which the event occurred.
 
     :ivar workspace_id: ID of the workspace associated with the event."""
@@ -2939,6 +2953,7 @@ class AccessMethodRevokedEvent:
     event_description: str
     event_id: str
     event_type: Literal["access_method.revoked"]
+    mode: Optional[Literal["code", "card", "mobile_key", "cloud_key"]]
     occurred_at: str
     workspace_id: str
 
@@ -2952,6 +2967,7 @@ class AccessMethodRevokedEvent:
             event_description=d.get("event_description", None),
             event_id=d.get("event_id", None),
             event_type=d.get("event_type", None),
+            mode=d.get("mode", None),
             occurred_at=d.get("occurred_at", None),
             workspace_id=d.get("workspace_id", None),
         )
@@ -2975,6 +2991,8 @@ class AccessMethodCardEncodingRequiredEvent:
 
     :ivar event_type:
 
+    :ivar mode: Mode of the affected access method: ``code``, ``card``, ``mobile_key``, or ``cloud_key``.
+
     :ivar occurred_at: Date and time at which the event occurred.
 
     :ivar workspace_id: ID of the workspace associated with the event."""
@@ -2986,6 +3004,7 @@ class AccessMethodCardEncodingRequiredEvent:
     event_description: str
     event_id: str
     event_type: Literal["access_method.card_encoding_required"]
+    mode: Optional[Literal["code", "card", "mobile_key", "cloud_key"]]
     occurred_at: str
     workspace_id: str
 
@@ -2999,6 +3018,7 @@ class AccessMethodCardEncodingRequiredEvent:
             event_description=d.get("event_description", None),
             event_id=d.get("event_id", None),
             event_type=d.get("event_type", None),
+            mode=d.get("mode", None),
             occurred_at=d.get("occurred_at", None),
             workspace_id=d.get("workspace_id", None),
         )
@@ -3024,6 +3044,8 @@ class AccessMethodDeletedEvent:
 
     :ivar failed_to_delete_access_code_ids: IDs of the access codes that were still set on a device when the access method was deleted. Access may still be possible with these codes until Seam removes them from the device. Each access code keeps its own deletion lifecycle, so watch it for ``access_code.deleted`` or ``access_code.failed_to_delete``. Only present when at least one access code was still set on a device.
 
+    :ivar mode: Mode of the affected access method: ``code``, ``card``, ``mobile_key``, or ``cloud_key``.
+
     :ivar occurred_at: Date and time at which the event occurred.
 
     :ivar workspace_id: ID of the workspace associated with the event."""
@@ -3036,6 +3058,7 @@ class AccessMethodDeletedEvent:
     event_id: str
     event_type: Literal["access_method.deleted"]
     failed_to_delete_access_code_ids: Optional[List[str]]
+    mode: Optional[Literal["code", "card", "mobile_key", "cloud_key"]]
     occurred_at: str
     workspace_id: str
 
@@ -3052,6 +3075,7 @@ class AccessMethodDeletedEvent:
             failed_to_delete_access_code_ids=d.get(
                 "failed_to_delete_access_code_ids", None
             ),
+            mode=d.get("mode", None),
             occurred_at=d.get("occurred_at", None),
             workspace_id=d.get("workspace_id", None),
         )
@@ -3079,6 +3103,8 @@ class AccessMethodReissuedEvent:
 
     :ivar is_backup_code: Indicates whether the code is a backup code (only present when mode is 'code' and a backup code was used).
 
+    :ivar mode: Mode of the affected access method: ``code``, ``card``, ``mobile_key``, or ``cloud_key``.
+
     :ivar occurred_at: Date and time at which the event occurred.
 
     :ivar workspace_id: ID of the workspace associated with the event."""
@@ -3092,6 +3118,7 @@ class AccessMethodReissuedEvent:
     event_id: str
     event_type: Literal["access_method.reissued"]
     is_backup_code: Optional[bool]
+    mode: Optional[Literal["code", "card", "mobile_key", "cloud_key"]]
     occurred_at: str
     workspace_id: str
 
@@ -3107,6 +3134,7 @@ class AccessMethodReissuedEvent:
             event_id=d.get("event_id", None),
             event_type=d.get("event_type", None),
             is_backup_code=d.get("is_backup_code", None),
+            mode=d.get("mode", None),
             occurred_at=d.get("occurred_at", None),
             workspace_id=d.get("workspace_id", None),
         )
@@ -3130,6 +3158,8 @@ class AccessMethodCreatedEvent:
 
     :ivar event_type:
 
+    :ivar mode: Mode of the affected access method: ``code``, ``card``, ``mobile_key``, or ``cloud_key``.
+
     :ivar occurred_at: Date and time at which the event occurred.
 
     :ivar workspace_id: ID of the workspace associated with the event."""
@@ -3141,6 +3171,7 @@ class AccessMethodCreatedEvent:
     event_description: str
     event_id: str
     event_type: Literal["access_method.created"]
+    mode: Optional[Literal["code", "card", "mobile_key", "cloud_key"]]
     occurred_at: str
     workspace_id: str
 
@@ -3154,6 +3185,7 @@ class AccessMethodCreatedEvent:
             event_description=d.get("event_description", None),
             event_id=d.get("event_id", None),
             event_type=d.get("event_type", None),
+            mode=d.get("mode", None),
             occurred_at=d.get("occurred_at", None),
             workspace_id=d.get("workspace_id", None),
         )
@@ -3177,6 +3209,8 @@ class AccessMethodDelayInIssuingEvent:
 
     :ivar event_type:
 
+    :ivar mode: Mode of the affected access method: ``code``, ``card``, ``mobile_key``, or ``cloud_key``.
+
     :ivar occurred_at: Date and time at which the event occurred.
 
     :ivar workspace_id: ID of the workspace associated with the event."""
@@ -3188,6 +3222,7 @@ class AccessMethodDelayInIssuingEvent:
     event_description: str
     event_id: str
     event_type: Literal["access_method.delay_in_issuing"]
+    mode: Optional[Literal["code", "card", "mobile_key", "cloud_key"]]
     occurred_at: str
     workspace_id: str
 
@@ -3201,6 +3236,7 @@ class AccessMethodDelayInIssuingEvent:
             event_description=d.get("event_description", None),
             event_id=d.get("event_id", None),
             event_type=d.get("event_type", None),
+            mode=d.get("mode", None),
             occurred_at=d.get("occurred_at", None),
             workspace_id=d.get("workspace_id", None),
         )
@@ -3224,6 +3260,8 @@ class AccessMethodFailedToIssueEvent:
 
     :ivar event_type:
 
+    :ivar mode: Mode of the affected access method: ``code``, ``card``, ``mobile_key``, or ``cloud_key``.
+
     :ivar occurred_at: Date and time at which the event occurred.
 
     :ivar workspace_id: ID of the workspace associated with the event."""
@@ -3235,6 +3273,7 @@ class AccessMethodFailedToIssueEvent:
     event_description: str
     event_id: str
     event_type: Literal["access_method.failed_to_issue"]
+    mode: Optional[Literal["code", "card", "mobile_key", "cloud_key"]]
     occurred_at: str
     workspace_id: str
 
@@ -3248,6 +3287,58 @@ class AccessMethodFailedToIssueEvent:
             event_description=d.get("event_description", None),
             event_id=d.get("event_id", None),
             event_type=d.get("event_type", None),
+            mode=d.get("mode", None),
+            occurred_at=d.get("occurred_at", None),
+            workspace_id=d.get("workspace_id", None),
+        )
+
+
+@dataclass
+class AccessMethodFailedToDeleteEvent:
+    """Seam has not removed this access method from every device and access system in time after its access grant ended or the access method was deleted, so the recipient may still have access. This usually points to an offline or disconnected device. Seam keeps trying to remove it, and the accompanying ``failed_to_delete`` error clears automatically once the access method is removed.
+
+    :ivar access_grant_ids: IDs of the access grants associated with this access method.
+
+    :ivar access_grant_keys: Keys of the access grants associated with this access method (if present).
+
+    :ivar access_method_id: ID of the affected access method.
+
+    :ivar created_at: Date and time at which the event was created.
+
+    :ivar event_description: Human-readable description of the event. Persisted when the event is created (so the creating code, including a provider, can supply a tailored description) and otherwise derived from the event.
+
+    :ivar event_id: ID of the event.
+
+    :ivar event_type:
+
+    :ivar mode: Mode of the affected access method: ``code``, ``card``, ``mobile_key``, or ``cloud_key``.
+
+    :ivar occurred_at: Date and time at which the event occurred.
+
+    :ivar workspace_id: ID of the workspace associated with the event."""
+
+    access_grant_ids: List[str]
+    access_grant_keys: Optional[List[str]]
+    access_method_id: str
+    created_at: str
+    event_description: str
+    event_id: str
+    event_type: Literal["access_method.failed_to_delete"]
+    mode: Optional[Literal["code", "card", "mobile_key", "cloud_key"]]
+    occurred_at: str
+    workspace_id: str
+
+    @classmethod
+    def from_dict(cls, d: Any):
+        return cls(
+            access_grant_ids=d.get("access_grant_ids", None),
+            access_grant_keys=d.get("access_grant_keys", None),
+            access_method_id=d.get("access_method_id", None),
+            created_at=d.get("created_at", None),
+            event_description=d.get("event_description", None),
+            event_id=d.get("event_id", None),
+            event_type=d.get("event_type", None),
+            mode=d.get("mode", None),
             occurred_at=d.get("occurred_at", None),
             workspace_id=d.get("workspace_id", None),
         )
@@ -7083,6 +7174,8 @@ class LockLockedEvent:
 
     :ivar action_attempt_id: ID of the Seam action attempt that triggered this lock. Present only when the lock was initiated through Seam (via a ``LOCK_DOOR`` action attempt).
 
+    :ivar actuation_labels: Labels describing how the lock was locked, based on what the provider reports. They can name the physical control used for a ``manual`` lock (``thumbturn``, ``inside_button``, ``keypad_lock_button``, ``mechanical_key``, ``interior_handle``, ``exterior_handle``, ``request_to_exit``) and the side of the door it came from (``inside`` or ``outside``). For example, an access code is labeled ``outside``. Omitted when there are no labels, including for ``remote`` and ``automatic`` locks.
+
     :ivar code: Code (PIN) that was used to lock the device, if known. Taken from the matched managed or unmanaged access code, or from the code reported by the provider when no access code matched.
 
     :ivar connected_account_custom_metadata: Custom metadata of the connected account, present when connected_account_id is provided.
@@ -7116,6 +7209,21 @@ class LockLockedEvent:
     access_code_id: Optional[str]
     access_code_is_managed: Optional[bool]
     action_attempt_id: Optional[str]
+    actuation_labels: Optional[
+        List[
+            Literal[
+                "thumbturn",
+                "inside_button",
+                "keypad_lock_button",
+                "mechanical_key",
+                "interior_handle",
+                "exterior_handle",
+                "request_to_exit",
+                "inside",
+                "outside",
+            ]
+        ]
+    ]
     code: Optional[str]
     connected_account_custom_metadata: Optional[Dict[str, Union[str, bool]]]
     connected_account_id: str
@@ -7140,6 +7248,7 @@ class LockLockedEvent:
             access_code_id=d.get("access_code_id", None),
             access_code_is_managed=d.get("access_code_is_managed", None),
             action_attempt_id=d.get("action_attempt_id", None),
+            actuation_labels=d.get("actuation_labels", None),
             code=d.get("code", None),
             connected_account_custom_metadata=DeepAttrDict(
                 d.get("connected_account_custom_metadata", None)
@@ -7169,6 +7278,8 @@ class LockUnlockedEvent:
     :ivar access_code_is_managed: Whether the access code is managed by Seam (true) or unmanaged (false). Only present when access_code_id is set.
 
     :ivar action_attempt_id: ID of the Seam action attempt that triggered this unlock. Present only when the unlock was initiated through Seam (via an ``UNLOCK_DOOR`` action attempt).
+
+    :ivar actuation_labels: Labels describing how the lock was unlocked, based on what the provider reports. They can name the physical control used for a ``manual`` unlock (``thumbturn``, ``inside_button``, ``keypad_lock_button``, ``mechanical_key``, ``interior_handle``, ``exterior_handle``, ``request_to_exit``) and the side of the door it came from (``inside`` or ``outside``). For example, an access code is labeled ``outside``. Omitted when there are no labels, including for ``remote`` and ``automatic`` unlocks.
 
     :ivar code: Code (PIN) that was used to unlock the affected device, if known. Taken from the matched managed or unmanaged access code, or from the code reported by the provider when no access code matched.
 
@@ -7203,6 +7314,21 @@ class LockUnlockedEvent:
     access_code_id: Optional[str]
     access_code_is_managed: Optional[bool]
     action_attempt_id: Optional[str]
+    actuation_labels: Optional[
+        List[
+            Literal[
+                "thumbturn",
+                "inside_button",
+                "keypad_lock_button",
+                "mechanical_key",
+                "interior_handle",
+                "exterior_handle",
+                "request_to_exit",
+                "inside",
+                "outside",
+            ]
+        ]
+    ]
     code: Optional[str]
     connected_account_custom_metadata: Optional[Dict[str, Union[str, bool]]]
     connected_account_id: str
@@ -7227,6 +7353,7 @@ class LockUnlockedEvent:
             access_code_id=d.get("access_code_id", None),
             access_code_is_managed=d.get("access_code_is_managed", None),
             action_attempt_id=d.get("action_attempt_id", None),
+            actuation_labels=d.get("actuation_labels", None),
             code=d.get("code", None),
             connected_account_custom_metadata=DeepAttrDict(
                 d.get("connected_account_custom_metadata", None)
@@ -8602,6 +8729,7 @@ SeamEvent = Union[
     AccessMethodCreatedEvent,
     AccessMethodDelayInIssuingEvent,
     AccessMethodFailedToIssueEvent,
+    AccessMethodFailedToDeleteEvent,
     AcsSystemConnectedEvent,
     AcsSystemAddedEvent,
     AcsSystemDisconnectedEvent,
@@ -8718,6 +8846,7 @@ _SEAM_EVENT_VARIANTS: Dict[str, Any] = {
     "access_method.created": AccessMethodCreatedEvent,
     "access_method.delay_in_issuing": AccessMethodDelayInIssuingEvent,
     "access_method.failed_to_issue": AccessMethodFailedToIssueEvent,
+    "access_method.failed_to_delete": AccessMethodFailedToDeleteEvent,
     "acs_system.connected": AcsSystemConnectedEvent,
     "acs_system.added": AcsSystemAddedEvent,
     "acs_system.disconnected": AcsSystemDisconnectedEvent,

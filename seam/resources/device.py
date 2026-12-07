@@ -750,6 +750,8 @@ class Device:
 
         :ivar controlbyweb_metadata: Metadata for a ControlByWeb device.
 
+        :ivar dormakaba_lyazon_metadata: Metadata for a dormakaba Lyazon device.
+
         :ivar dormakaba_oracode_iho_metadata: Metadata for a dormakaba Oracode Homeowner's Portal device.
 
         :ivar dormakaba_oracode_metadata: Metadata for a dormakaba Oracode device.
@@ -763,8 +765,6 @@ class Device:
         :ivar genie_metadata: Metadata for a Genie device.
 
         :ivar honeywell_resideo_metadata: Metadata for a Honeywell Resideo device.
-
-        :ivar honeywell_tcc_metadata: Metadata for a Honeywell Total Connect Comfort thermostat.
 
         :ivar igloo_metadata: Metadata for an igloo device.
 
@@ -1327,6 +1327,57 @@ class Device:
                 )
 
         @dataclass
+        class DormakabaLyazonMetadata(ResourceMapping):
+            """Metadata for a dormakaba Lyazon device.
+
+            :ivar commissioned: Whether the dormakaba Lyazon device has been commissioned.
+
+            :ivar credential_operation_mode: Credential operation mode of the dormakaba Lyazon device, either ``online`` or ``offline``.
+
+            :ivar device_id: Device ID for a dormakaba Lyazon access device.
+
+            :ivar firmware_version: Firmware version of the dormakaba Lyazon device.
+
+            :ivar model: Model of the dormakaba Lyazon device, for example ``EVO-LZ-D`` or ``EVO-LZ-M``.
+
+            :ivar name: Name of the dormakaba Lyazon access device.
+
+            :ivar operation_mode: Operation mode of the dormakaba Lyazon device, either ``online`` or ``offline``.
+
+            :ivar site_id: ID of the site that contains the dormakaba Lyazon device.
+
+            :ivar site_name: Name of the site that contains the dormakaba Lyazon device.
+
+            :ivar wifi_rssi_state: Wi-Fi signal strength state reported by the dormakaba Lyazon device.
+            """
+
+            commissioned: Optional[bool]
+            credential_operation_mode: Optional[str]
+            device_id: Optional[str]
+            firmware_version: Optional[str]
+            model: Optional[str]
+            name: Optional[str]
+            operation_mode: Optional[str]
+            site_id: Optional[str]
+            site_name: Optional[str]
+            wifi_rssi_state: Optional[str]
+
+            @classmethod
+            def from_dict(cls, d: Any):
+                return cls(
+                    commissioned=d.get("commissioned", None),
+                    credential_operation_mode=d.get("credential_operation_mode", None),
+                    device_id=d.get("device_id", None),
+                    firmware_version=d.get("firmware_version", None),
+                    model=d.get("model", None),
+                    name=d.get("name", None),
+                    operation_mode=d.get("operation_mode", None),
+                    site_id=d.get("site_id", None),
+                    site_name=d.get("site_name", None),
+                    wifi_rssi_state=d.get("wifi_rssi_state", None),
+                )
+
+        @dataclass
         class DormakabaOracodeIhoMetadata(ResourceMapping):
             """Metadata for a dormakaba Oracode Homeowner's Portal device.
 
@@ -1584,33 +1635,6 @@ class Device:
                     honeywell_resideo_device_id=d.get(
                         "honeywell_resideo_device_id", None
                     ),
-                )
-
-        @dataclass
-        class HoneywellTccMetadata(ResourceMapping):
-            """Metadata for a Honeywell Total Connect Comfort thermostat.
-
-            :ivar device_id: Device ID of the thermostat in Honeywell Total Connect Comfort.
-
-            :ivar device_name: Name of the thermostat in Honeywell Total Connect Comfort.
-
-            :ivar location_id: ID of the Honeywell Total Connect Comfort location that the thermostat belongs to.
-
-            :ivar mac_address: MAC address of the thermostat, as Honeywell Total Connect Comfort reports it.
-            """
-
-            device_id: Optional[str]
-            device_name: Optional[str]
-            location_id: Optional[str]
-            mac_address: Optional[str]
-
-            @classmethod
-            def from_dict(cls, d: Any):
-                return cls(
-                    device_id=d.get("device_id", None),
-                    device_name=d.get("device_name", None),
-                    location_id=d.get("location_id", None),
-                    mac_address=d.get("mac_address", None),
                 )
 
         @dataclass
@@ -3401,6 +3425,7 @@ class Device:
         brivo_metadata: Optional[BrivoMetadata]
         cielo_metadata: Optional[CieloMetadata]
         controlbyweb_metadata: Optional[ControlbywebMetadata]
+        dormakaba_lyazon_metadata: Optional[DormakabaLyazonMetadata]
         dormakaba_oracode_iho_metadata: Optional[DormakabaOracodeIhoMetadata]
         dormakaba_oracode_metadata: Optional[DormakabaOracodeMetadata]
         ecobee_metadata: Optional[EcobeeMetadata]
@@ -3408,7 +3433,6 @@ class Device:
         four_suites_metadata: Optional[FourSuitesMetadata]
         genie_metadata: Optional[GenieMetadata]
         honeywell_resideo_metadata: Optional[HoneywellResideoMetadata]
-        honeywell_tcc_metadata: Optional[HoneywellTccMetadata]
         igloo_metadata: Optional[IglooMetadata]
         igloohome_metadata: Optional[IgloohomeMetadata]
         keynest_metadata: Optional[KeynestMetadata]
@@ -3585,6 +3609,13 @@ class Device:
                     if d.get("controlbyweb_metadata") is not None
                     else None
                 ),
+                dormakaba_lyazon_metadata=(
+                    cls.DormakabaLyazonMetadata.from_dict(
+                        d.get("dormakaba_lyazon_metadata")
+                    )
+                    if d.get("dormakaba_lyazon_metadata") is not None
+                    else None
+                ),
                 dormakaba_oracode_iho_metadata=(
                     cls.DormakabaOracodeIhoMetadata.from_dict(
                         d.get("dormakaba_oracode_iho_metadata")
@@ -3624,11 +3655,6 @@ class Device:
                         d.get("honeywell_resideo_metadata")
                     )
                     if d.get("honeywell_resideo_metadata") is not None
-                    else None
-                ),
-                honeywell_tcc_metadata=(
-                    cls.HoneywellTccMetadata.from_dict(d.get("honeywell_tcc_metadata"))
-                    if d.get("honeywell_tcc_metadata") is not None
                     else None
                 ),
                 igloo_metadata=(
@@ -4803,6 +4829,7 @@ class Device:
         "igloohome_lock",
         "four_suites_door",
         "dormakaba_oracode_door",
+        "dormakaba_lyazon_lock",
         "tedee_lock",
         "akiles_lock",
         "ultraloq_lock",
@@ -4824,6 +4851,7 @@ class Device:
         "sensibo_thermostat",
         "cielo_thermostat",
         "honeywell_tcc_thermostat",
+        "nexia_thermostat",
         "smartthings_thermostat",
         "ios_phone",
         "android_phone",

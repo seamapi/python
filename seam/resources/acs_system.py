@@ -512,6 +512,7 @@ class AcsSystem:
             "hotek_site",
             "kisi_organization",
             "akiles_organization",
+            "hikvision_terminal",
         ]
     ]
     external_type_display_name: Optional[str]
