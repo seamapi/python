@@ -39,6 +39,7 @@ class AbstractAccessCodes(abc.ABC):
         *,
         device_id: str,
         allow_external_modification: Optional[bool] = None,
+        allow_external_modifications: Optional[bool] = None,
         attempt_for_offline_device: Optional[bool] = None,
         code: Optional[str] = None,
         common_code_key: Optional[str] = None,
@@ -57,7 +58,9 @@ class AbstractAccessCodes(abc.ABC):
 
         :param device_id: ID of the device for which you want to create the new access code.
 
-        :param allow_external_modification: Indicates whether `external modification <https://www.seam.co/docs/low-level-apis/smart-locks/access-codes#external-modification>`_ of the code is allowed. Default: ``false``.
+        :param allow_external_modification: Deprecated: Use ``allow_external_modifications`` instead.
+
+        :param allow_external_modifications: Indicates whether `external modifications <https://www.seam.co/docs/low-level-apis/smart-locks/access-codes/external-modifications>`_ of the code are allowed. Default: ``false``.
 
         :param attempt_for_offline_device:
 
@@ -67,7 +70,7 @@ class AbstractAccessCodes(abc.ABC):
 
         :param ends_at: Date and time at which the validity of the new access code ends, in `ISO 8601 <https://www.iso.org/iso-8601-date-and-time-format.html>`_ format. Must be a time in the future and after ``starts_at``.
 
-        :param is_external_modification_allowed: Indicates whether `external modification <https://www.seam.co/docs/low-level-apis/smart-locks/access-codes#external-modification>`_ of the code is allowed. Default: ``false``.
+        :param is_external_modification_allowed: Deprecated: Use ``allow_external_modifications`` instead.
 
         :param is_offline_access_code: Indicates whether the access code is an `offline access code <https://www.seam.co/docs/low-level-apis/smart-locks/access-codes/offline-access-codes>`_.
 
@@ -100,6 +103,7 @@ class AbstractAccessCodes(abc.ABC):
         *,
         device_ids: List[str],
         allow_external_modification: Optional[bool] = None,
+        allow_external_modifications: Optional[bool] = None,
         attempt_for_offline_device: Optional[bool] = None,
         behavior_when_code_cannot_be_shared: Optional[
             Literal["throw", "create_random_code"]
@@ -127,7 +131,9 @@ class AbstractAccessCodes(abc.ABC):
 
         :param device_ids: IDs of the devices for which you want to create the new access codes.
 
-        :param allow_external_modification: Indicates whether `external modification <https://www.seam.co/docs/low-level-apis/smart-locks/access-codes#external-modification>`_ of the code is allowed. Default: ``false``.
+        :param allow_external_modification: Deprecated: Use ``allow_external_modifications`` instead.
+
+        :param allow_external_modifications: Indicates whether `external modifications <https://www.seam.co/docs/low-level-apis/smart-locks/access-codes/external-modifications>`_ of the code are allowed. Default: ``false``.
 
         :param attempt_for_offline_device:
 
@@ -137,7 +143,7 @@ class AbstractAccessCodes(abc.ABC):
 
         :param ends_at: Date and time at which the validity of the new access code ends, in `ISO 8601 <https://www.iso.org/iso-8601-date-and-time-format.html>`_ format. Must be a time in the future and after ``starts_at``.
 
-        :param is_external_modification_allowed: Indicates whether `external modification <https://www.seam.co/docs/low-level-apis/smart-locks/access-codes#external-modification>`_ of the code is allowed. Default: ``false``.
+        :param is_external_modification_allowed: Deprecated: Use ``allow_external_modifications`` instead.
 
         :param name: Name of the new access code. Enables administrators and users to identify the access code easily, especially when there are numerous access codes.
 
@@ -288,6 +294,7 @@ class AbstractAccessCodes(abc.ABC):
         *,
         access_code_id: str,
         allow_external_modification: Optional[bool] = None,
+        allow_external_modifications: Optional[bool] = None,
         attempt_for_offline_device: Optional[bool] = None,
         code: Optional[str] = None,
         device_id: Optional[str] = None,
@@ -304,7 +311,9 @@ class AbstractAccessCodes(abc.ABC):
 
         :param access_code_id: ID of the access code that you want to update.
 
-        :param allow_external_modification: Indicates whether `external modification <https://www.seam.co/docs/low-level-apis/smart-locks/access-codes#external-modification>`_ of the code is allowed. Default: ``false``.
+        :param allow_external_modification: Deprecated: Use ``allow_external_modifications`` instead.
+
+        :param allow_external_modifications: Indicates whether `external modifications <https://www.seam.co/docs/low-level-apis/smart-locks/access-codes/external-modifications>`_ of the code are allowed. Default: ``false``.
 
         :param attempt_for_offline_device:
 
@@ -314,7 +323,7 @@ class AbstractAccessCodes(abc.ABC):
 
         :param ends_at: Date and time at which the validity of the new access code ends, in `ISO 8601 <https://www.iso.org/iso-8601-date-and-time-format.html>`_ format. Must be a time in the future and after ``starts_at``.
 
-        :param is_external_modification_allowed: Indicates whether `external modification <https://www.seam.co/docs/low-level-apis/smart-locks/access-codes#external-modification>`_ of the code is allowed. Default: ``false``.
+        :param is_external_modification_allowed: Deprecated: Use ``allow_external_modifications`` instead.
 
         :param is_managed: Indicates whether the access code is managed through Seam. Note that to convert an unmanaged access code into a managed access code, use ``/access_codes/unmanaged/convert_to_managed``.
 
@@ -382,6 +391,7 @@ class AbstractAsyncAccessCodes(abc.ABC):
         *,
         device_id: str,
         allow_external_modification: Optional[bool] = None,
+        allow_external_modifications: Optional[bool] = None,
         attempt_for_offline_device: Optional[bool] = None,
         code: Optional[str] = None,
         common_code_key: Optional[str] = None,
@@ -400,7 +410,9 @@ class AbstractAsyncAccessCodes(abc.ABC):
 
         :param device_id: ID of the device for which you want to create the new access code.
 
-        :param allow_external_modification: Indicates whether `external modification <https://www.seam.co/docs/low-level-apis/smart-locks/access-codes#external-modification>`_ of the code is allowed. Default: ``false``.
+        :param allow_external_modification: Deprecated: Use ``allow_external_modifications`` instead.
+
+        :param allow_external_modifications: Indicates whether `external modifications <https://www.seam.co/docs/low-level-apis/smart-locks/access-codes/external-modifications>`_ of the code are allowed. Default: ``false``.
 
         :param attempt_for_offline_device:
 
@@ -410,7 +422,7 @@ class AbstractAsyncAccessCodes(abc.ABC):
 
         :param ends_at: Date and time at which the validity of the new access code ends, in `ISO 8601 <https://www.iso.org/iso-8601-date-and-time-format.html>`_ format. Must be a time in the future and after ``starts_at``.
 
-        :param is_external_modification_allowed: Indicates whether `external modification <https://www.seam.co/docs/low-level-apis/smart-locks/access-codes#external-modification>`_ of the code is allowed. Default: ``false``.
+        :param is_external_modification_allowed: Deprecated: Use ``allow_external_modifications`` instead.
 
         :param is_offline_access_code: Indicates whether the access code is an `offline access code <https://www.seam.co/docs/low-level-apis/smart-locks/access-codes/offline-access-codes>`_.
 
@@ -443,6 +455,7 @@ class AbstractAsyncAccessCodes(abc.ABC):
         *,
         device_ids: List[str],
         allow_external_modification: Optional[bool] = None,
+        allow_external_modifications: Optional[bool] = None,
         attempt_for_offline_device: Optional[bool] = None,
         behavior_when_code_cannot_be_shared: Optional[
             Literal["throw", "create_random_code"]
@@ -470,7 +483,9 @@ class AbstractAsyncAccessCodes(abc.ABC):
 
         :param device_ids: IDs of the devices for which you want to create the new access codes.
 
-        :param allow_external_modification: Indicates whether `external modification <https://www.seam.co/docs/low-level-apis/smart-locks/access-codes#external-modification>`_ of the code is allowed. Default: ``false``.
+        :param allow_external_modification: Deprecated: Use ``allow_external_modifications`` instead.
+
+        :param allow_external_modifications: Indicates whether `external modifications <https://www.seam.co/docs/low-level-apis/smart-locks/access-codes/external-modifications>`_ of the code are allowed. Default: ``false``.
 
         :param attempt_for_offline_device:
 
@@ -480,7 +495,7 @@ class AbstractAsyncAccessCodes(abc.ABC):
 
         :param ends_at: Date and time at which the validity of the new access code ends, in `ISO 8601 <https://www.iso.org/iso-8601-date-and-time-format.html>`_ format. Must be a time in the future and after ``starts_at``.
 
-        :param is_external_modification_allowed: Indicates whether `external modification <https://www.seam.co/docs/low-level-apis/smart-locks/access-codes#external-modification>`_ of the code is allowed. Default: ``false``.
+        :param is_external_modification_allowed: Deprecated: Use ``allow_external_modifications`` instead.
 
         :param name: Name of the new access code. Enables administrators and users to identify the access code easily, especially when there are numerous access codes.
 
@@ -633,6 +648,7 @@ class AbstractAsyncAccessCodes(abc.ABC):
         *,
         access_code_id: str,
         allow_external_modification: Optional[bool] = None,
+        allow_external_modifications: Optional[bool] = None,
         attempt_for_offline_device: Optional[bool] = None,
         code: Optional[str] = None,
         device_id: Optional[str] = None,
@@ -649,7 +665,9 @@ class AbstractAsyncAccessCodes(abc.ABC):
 
         :param access_code_id: ID of the access code that you want to update.
 
-        :param allow_external_modification: Indicates whether `external modification <https://www.seam.co/docs/low-level-apis/smart-locks/access-codes#external-modification>`_ of the code is allowed. Default: ``false``.
+        :param allow_external_modification: Deprecated: Use ``allow_external_modifications`` instead.
+
+        :param allow_external_modifications: Indicates whether `external modifications <https://www.seam.co/docs/low-level-apis/smart-locks/access-codes/external-modifications>`_ of the code are allowed. Default: ``false``.
 
         :param attempt_for_offline_device:
 
@@ -659,7 +677,7 @@ class AbstractAsyncAccessCodes(abc.ABC):
 
         :param ends_at: Date and time at which the validity of the new access code ends, in `ISO 8601 <https://www.iso.org/iso-8601-date-and-time-format.html>`_ format. Must be a time in the future and after ``starts_at``.
 
-        :param is_external_modification_allowed: Indicates whether `external modification <https://www.seam.co/docs/low-level-apis/smart-locks/access-codes#external-modification>`_ of the code is allowed. Default: ``false``.
+        :param is_external_modification_allowed: Deprecated: Use ``allow_external_modifications`` instead.
 
         :param is_managed: Indicates whether the access code is managed through Seam. Note that to convert an unmanaged access code into a managed access code, use ``/access_codes/unmanaged/convert_to_managed``.
 
@@ -734,6 +752,7 @@ class AccessCodes(AbstractAccessCodes):
         *,
         device_id: str,
         allow_external_modification: Optional[bool] = None,
+        allow_external_modifications: Optional[bool] = None,
         attempt_for_offline_device: Optional[bool] = None,
         code: Optional[str] = None,
         common_code_key: Optional[str] = None,
@@ -752,7 +771,9 @@ class AccessCodes(AbstractAccessCodes):
 
         :param device_id: ID of the device for which you want to create the new access code.
 
-        :param allow_external_modification: Indicates whether `external modification <https://www.seam.co/docs/low-level-apis/smart-locks/access-codes#external-modification>`_ of the code is allowed. Default: ``false``.
+        :param allow_external_modification: Deprecated: Use ``allow_external_modifications`` instead.
+
+        :param allow_external_modifications: Indicates whether `external modifications <https://www.seam.co/docs/low-level-apis/smart-locks/access-codes/external-modifications>`_ of the code are allowed. Default: ``false``.
 
         :param attempt_for_offline_device:
 
@@ -762,7 +783,7 @@ class AccessCodes(AbstractAccessCodes):
 
         :param ends_at: Date and time at which the validity of the new access code ends, in `ISO 8601 <https://www.iso.org/iso-8601-date-and-time-format.html>`_ format. Must be a time in the future and after ``starts_at``.
 
-        :param is_external_modification_allowed: Indicates whether `external modification <https://www.seam.co/docs/low-level-apis/smart-locks/access-codes#external-modification>`_ of the code is allowed. Default: ``false``.
+        :param is_external_modification_allowed: Deprecated: Use ``allow_external_modifications`` instead.
 
         :param is_offline_access_code: Indicates whether the access code is an `offline access code <https://www.seam.co/docs/low-level-apis/smart-locks/access-codes/offline-access-codes>`_.
 
@@ -793,6 +814,8 @@ class AccessCodes(AbstractAccessCodes):
             json_payload["device_id"] = device_id
         if allow_external_modification is not None:
             json_payload["allow_external_modification"] = allow_external_modification
+        if allow_external_modifications is not None:
+            json_payload["allow_external_modifications"] = allow_external_modifications
         if attempt_for_offline_device is not None:
             json_payload["attempt_for_offline_device"] = attempt_for_offline_device
         if code is not None:
@@ -835,6 +858,7 @@ class AccessCodes(AbstractAccessCodes):
         *,
         device_ids: List[str],
         allow_external_modification: Optional[bool] = None,
+        allow_external_modifications: Optional[bool] = None,
         attempt_for_offline_device: Optional[bool] = None,
         behavior_when_code_cannot_be_shared: Optional[
             Literal["throw", "create_random_code"]
@@ -862,7 +886,9 @@ class AccessCodes(AbstractAccessCodes):
 
         :param device_ids: IDs of the devices for which you want to create the new access codes.
 
-        :param allow_external_modification: Indicates whether `external modification <https://www.seam.co/docs/low-level-apis/smart-locks/access-codes#external-modification>`_ of the code is allowed. Default: ``false``.
+        :param allow_external_modification: Deprecated: Use ``allow_external_modifications`` instead.
+
+        :param allow_external_modifications: Indicates whether `external modifications <https://www.seam.co/docs/low-level-apis/smart-locks/access-codes/external-modifications>`_ of the code are allowed. Default: ``false``.
 
         :param attempt_for_offline_device:
 
@@ -872,7 +898,7 @@ class AccessCodes(AbstractAccessCodes):
 
         :param ends_at: Date and time at which the validity of the new access code ends, in `ISO 8601 <https://www.iso.org/iso-8601-date-and-time-format.html>`_ format. Must be a time in the future and after ``starts_at``.
 
-        :param is_external_modification_allowed: Indicates whether `external modification <https://www.seam.co/docs/low-level-apis/smart-locks/access-codes#external-modification>`_ of the code is allowed. Default: ``false``.
+        :param is_external_modification_allowed: Deprecated: Use ``allow_external_modifications`` instead.
 
         :param name: Name of the new access code. Enables administrators and users to identify the access code easily, especially when there are numerous access codes.
 
@@ -897,6 +923,8 @@ class AccessCodes(AbstractAccessCodes):
             json_payload["device_ids"] = device_ids
         if allow_external_modification is not None:
             json_payload["allow_external_modification"] = allow_external_modification
+        if allow_external_modifications is not None:
+            json_payload["allow_external_modifications"] = allow_external_modifications
         if attempt_for_offline_device is not None:
             json_payload["attempt_for_offline_device"] = attempt_for_offline_device
         if behavior_when_code_cannot_be_shared is not None:
@@ -1168,6 +1196,7 @@ class AccessCodes(AbstractAccessCodes):
         *,
         access_code_id: str,
         allow_external_modification: Optional[bool] = None,
+        allow_external_modifications: Optional[bool] = None,
         attempt_for_offline_device: Optional[bool] = None,
         code: Optional[str] = None,
         device_id: Optional[str] = None,
@@ -1184,7 +1213,9 @@ class AccessCodes(AbstractAccessCodes):
 
         :param access_code_id: ID of the access code that you want to update.
 
-        :param allow_external_modification: Indicates whether `external modification <https://www.seam.co/docs/low-level-apis/smart-locks/access-codes#external-modification>`_ of the code is allowed. Default: ``false``.
+        :param allow_external_modification: Deprecated: Use ``allow_external_modifications`` instead.
+
+        :param allow_external_modifications: Indicates whether `external modifications <https://www.seam.co/docs/low-level-apis/smart-locks/access-codes/external-modifications>`_ of the code are allowed. Default: ``false``.
 
         :param attempt_for_offline_device:
 
@@ -1194,7 +1225,7 @@ class AccessCodes(AbstractAccessCodes):
 
         :param ends_at: Date and time at which the validity of the new access code ends, in `ISO 8601 <https://www.iso.org/iso-8601-date-and-time-format.html>`_ format. Must be a time in the future and after ``starts_at``.
 
-        :param is_external_modification_allowed: Indicates whether `external modification <https://www.seam.co/docs/low-level-apis/smart-locks/access-codes#external-modification>`_ of the code is allowed. Default: ``false``.
+        :param is_external_modification_allowed: Deprecated: Use ``allow_external_modifications`` instead.
 
         :param is_managed: Indicates whether the access code is managed through Seam. Note that to convert an unmanaged access code into a managed access code, use ``/access_codes/unmanaged/convert_to_managed``.
 
@@ -1216,6 +1247,8 @@ class AccessCodes(AbstractAccessCodes):
             json_payload["access_code_id"] = access_code_id
         if allow_external_modification is not None:
             json_payload["allow_external_modification"] = allow_external_modification
+        if allow_external_modifications is not None:
+            json_payload["allow_external_modifications"] = allow_external_modifications
         if attempt_for_offline_device is not None:
             json_payload["attempt_for_offline_device"] = attempt_for_offline_device
         if code is not None:
@@ -1313,6 +1346,7 @@ class AsyncAccessCodes(AbstractAsyncAccessCodes):
         *,
         device_id: str,
         allow_external_modification: Optional[bool] = None,
+        allow_external_modifications: Optional[bool] = None,
         attempt_for_offline_device: Optional[bool] = None,
         code: Optional[str] = None,
         common_code_key: Optional[str] = None,
@@ -1331,7 +1365,9 @@ class AsyncAccessCodes(AbstractAsyncAccessCodes):
 
         :param device_id: ID of the device for which you want to create the new access code.
 
-        :param allow_external_modification: Indicates whether `external modification <https://www.seam.co/docs/low-level-apis/smart-locks/access-codes#external-modification>`_ of the code is allowed. Default: ``false``.
+        :param allow_external_modification: Deprecated: Use ``allow_external_modifications`` instead.
+
+        :param allow_external_modifications: Indicates whether `external modifications <https://www.seam.co/docs/low-level-apis/smart-locks/access-codes/external-modifications>`_ of the code are allowed. Default: ``false``.
 
         :param attempt_for_offline_device:
 
@@ -1341,7 +1377,7 @@ class AsyncAccessCodes(AbstractAsyncAccessCodes):
 
         :param ends_at: Date and time at which the validity of the new access code ends, in `ISO 8601 <https://www.iso.org/iso-8601-date-and-time-format.html>`_ format. Must be a time in the future and after ``starts_at``.
 
-        :param is_external_modification_allowed: Indicates whether `external modification <https://www.seam.co/docs/low-level-apis/smart-locks/access-codes#external-modification>`_ of the code is allowed. Default: ``false``.
+        :param is_external_modification_allowed: Deprecated: Use ``allow_external_modifications`` instead.
 
         :param is_offline_access_code: Indicates whether the access code is an `offline access code <https://www.seam.co/docs/low-level-apis/smart-locks/access-codes/offline-access-codes>`_.
 
@@ -1372,6 +1408,8 @@ class AsyncAccessCodes(AbstractAsyncAccessCodes):
             json_payload["device_id"] = device_id
         if allow_external_modification is not None:
             json_payload["allow_external_modification"] = allow_external_modification
+        if allow_external_modifications is not None:
+            json_payload["allow_external_modifications"] = allow_external_modifications
         if attempt_for_offline_device is not None:
             json_payload["attempt_for_offline_device"] = attempt_for_offline_device
         if code is not None:
@@ -1414,6 +1452,7 @@ class AsyncAccessCodes(AbstractAsyncAccessCodes):
         *,
         device_ids: List[str],
         allow_external_modification: Optional[bool] = None,
+        allow_external_modifications: Optional[bool] = None,
         attempt_for_offline_device: Optional[bool] = None,
         behavior_when_code_cannot_be_shared: Optional[
             Literal["throw", "create_random_code"]
@@ -1441,7 +1480,9 @@ class AsyncAccessCodes(AbstractAsyncAccessCodes):
 
         :param device_ids: IDs of the devices for which you want to create the new access codes.
 
-        :param allow_external_modification: Indicates whether `external modification <https://www.seam.co/docs/low-level-apis/smart-locks/access-codes#external-modification>`_ of the code is allowed. Default: ``false``.
+        :param allow_external_modification: Deprecated: Use ``allow_external_modifications`` instead.
+
+        :param allow_external_modifications: Indicates whether `external modifications <https://www.seam.co/docs/low-level-apis/smart-locks/access-codes/external-modifications>`_ of the code are allowed. Default: ``false``.
 
         :param attempt_for_offline_device:
 
@@ -1451,7 +1492,7 @@ class AsyncAccessCodes(AbstractAsyncAccessCodes):
 
         :param ends_at: Date and time at which the validity of the new access code ends, in `ISO 8601 <https://www.iso.org/iso-8601-date-and-time-format.html>`_ format. Must be a time in the future and after ``starts_at``.
 
-        :param is_external_modification_allowed: Indicates whether `external modification <https://www.seam.co/docs/low-level-apis/smart-locks/access-codes#external-modification>`_ of the code is allowed. Default: ``false``.
+        :param is_external_modification_allowed: Deprecated: Use ``allow_external_modifications`` instead.
 
         :param name: Name of the new access code. Enables administrators and users to identify the access code easily, especially when there are numerous access codes.
 
@@ -1476,6 +1517,8 @@ class AsyncAccessCodes(AbstractAsyncAccessCodes):
             json_payload["device_ids"] = device_ids
         if allow_external_modification is not None:
             json_payload["allow_external_modification"] = allow_external_modification
+        if allow_external_modifications is not None:
+            json_payload["allow_external_modifications"] = allow_external_modifications
         if attempt_for_offline_device is not None:
             json_payload["attempt_for_offline_device"] = attempt_for_offline_device
         if behavior_when_code_cannot_be_shared is not None:
@@ -1751,6 +1794,7 @@ class AsyncAccessCodes(AbstractAsyncAccessCodes):
         *,
         access_code_id: str,
         allow_external_modification: Optional[bool] = None,
+        allow_external_modifications: Optional[bool] = None,
         attempt_for_offline_device: Optional[bool] = None,
         code: Optional[str] = None,
         device_id: Optional[str] = None,
@@ -1767,7 +1811,9 @@ class AsyncAccessCodes(AbstractAsyncAccessCodes):
 
         :param access_code_id: ID of the access code that you want to update.
 
-        :param allow_external_modification: Indicates whether `external modification <https://www.seam.co/docs/low-level-apis/smart-locks/access-codes#external-modification>`_ of the code is allowed. Default: ``false``.
+        :param allow_external_modification: Deprecated: Use ``allow_external_modifications`` instead.
+
+        :param allow_external_modifications: Indicates whether `external modifications <https://www.seam.co/docs/low-level-apis/smart-locks/access-codes/external-modifications>`_ of the code are allowed. Default: ``false``.
 
         :param attempt_for_offline_device:
 
@@ -1777,7 +1823,7 @@ class AsyncAccessCodes(AbstractAsyncAccessCodes):
 
         :param ends_at: Date and time at which the validity of the new access code ends, in `ISO 8601 <https://www.iso.org/iso-8601-date-and-time-format.html>`_ format. Must be a time in the future and after ``starts_at``.
 
-        :param is_external_modification_allowed: Indicates whether `external modification <https://www.seam.co/docs/low-level-apis/smart-locks/access-codes#external-modification>`_ of the code is allowed. Default: ``false``.
+        :param is_external_modification_allowed: Deprecated: Use ``allow_external_modifications`` instead.
 
         :param is_managed: Indicates whether the access code is managed through Seam. Note that to convert an unmanaged access code into a managed access code, use ``/access_codes/unmanaged/convert_to_managed``.
 
@@ -1799,6 +1845,8 @@ class AsyncAccessCodes(AbstractAsyncAccessCodes):
             json_payload["access_code_id"] = access_code_id
         if allow_external_modification is not None:
             json_payload["allow_external_modification"] = allow_external_modification
+        if allow_external_modifications is not None:
+            json_payload["allow_external_modifications"] = allow_external_modifications
         if attempt_for_offline_device is not None:
             json_payload["attempt_for_offline_device"] = attempt_for_offline_device
         if code is not None:

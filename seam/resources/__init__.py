@@ -158,6 +158,7 @@ from .seam_event import (
     AccessMethodCreatedEvent,
     AccessMethodDelayInIssuingEvent,
     AccessMethodFailedToIssueEvent,
+    AccessMethodFailedToDeleteEvent,
     AcsSystemConnectedEvent,
     AcsSystemAddedEvent,
     AcsSystemDisconnectedEvent,

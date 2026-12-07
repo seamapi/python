@@ -247,7 +247,7 @@ class UnmanagedAccessCode:
             )
 
     @dataclass
-    class ConflictingExternalModificationError(ResourceMapping):
+    class ConflictingExternalModificationsError(ResourceMapping):
         """Code was modified or removed externally after Seam successfully set it on the device. The external change conflicts with the state that Seam is trying to apply, so Seam will attempt to set the code on the device again.
 
         :ivar change_type: Indicates the type of external modification. ``modified`` means the code's PIN or schedule was changed. ``removed`` means the code was deleted from the device. ``deactivated`` means the code is still on the device but was disabled or suspended.
@@ -287,7 +287,7 @@ class UnmanagedAccessCode:
 
         change_type: Optional[Literal["modified", "removed", "deactivated"]]
         created_at: Optional[str]
-        error_code: Literal["conflicting_external_modification"]
+        error_code: Literal["conflicting_external_modifications"]
         is_access_code_error: Literal[True]
         message: str
         modified_fields: Optional[List[ModifiedFields]]
@@ -1131,7 +1131,7 @@ class UnmanagedAccessCode:
         FailedToRemoveFromDeviceError,
         DuplicateCodeOnDeviceError,
         NoSpaceForAccessCodeOnDeviceError,
-        ConflictingExternalModificationError,
+        ConflictingExternalModificationsError,
         AccessCodeInactiveError,
         CodeConstraintsViolatedError,
         FailedToDeleteError,
@@ -1157,7 +1157,7 @@ class UnmanagedAccessCode:
         "failed_to_remove_from_device": FailedToRemoveFromDeviceError,
         "duplicate_code_on_device": DuplicateCodeOnDeviceError,
         "no_space_for_access_code_on_device": NoSpaceForAccessCodeOnDeviceError,
-        "conflicting_external_modification": ConflictingExternalModificationError,
+        "conflicting_external_modifications": ConflictingExternalModificationsError,
         "access_code_inactive": AccessCodeInactiveError,
         "code_constraints_violated": CodeConstraintsViolatedError,
         "failed_to_delete": FailedToDeleteError,

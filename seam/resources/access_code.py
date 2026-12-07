@@ -25,6 +25,8 @@ class AccessCode:
 
     :ivar access_code_id: Unique identifier for the access code.
 
+    :ivar allow_external_modifications: Indicates whether `external modifications <https://www.seam.co/docs/low-level-apis/smart-locks/access-codes/external-modifications>`_ of the access code are allowed.
+
     :ivar code: Code used for access. Typically, a numeric or alphanumeric string.
 
     :ivar common_code_key: Unique identifier for a group of access codes that share the same code.
@@ -45,7 +47,7 @@ class AccessCode:
 
     :ivar is_backup_access_code_available: Indicates whether a backup access code is available for use if the primary access code is lost or compromised.
 
-    :ivar is_external_modification_allowed: Indicates whether changes to the access code from external sources are permitted.
+    :ivar is_external_modification_allowed: Deprecated: Use ``allow_external_modifications`` instead.
 
     :ivar is_managed: Indicates whether Seam manages the access code.
 
@@ -261,7 +263,7 @@ class AccessCode:
             )
 
     @dataclass
-    class ConflictingExternalModificationError(ResourceMapping):
+    class ConflictingExternalModificationsError(ResourceMapping):
         """Code was modified or removed externally after Seam successfully set it on the device. The external change conflicts with the state that Seam is trying to apply, so Seam will attempt to set the code on the device again.
 
         :ivar change_type: Indicates the type of external modification. ``modified`` means the code's PIN or schedule was changed. ``removed`` means the code was deleted from the device. ``deactivated`` means the code is still on the device but was disabled or suspended.
@@ -301,7 +303,7 @@ class AccessCode:
 
         change_type: Optional[Literal["modified", "removed", "deactivated"]]
         created_at: Optional[str]
-        error_code: Literal["conflicting_external_modification"]
+        error_code: Literal["conflicting_external_modifications"]
         is_access_code_error: Literal[True]
         message: str
         modified_fields: Optional[List[ModifiedFields]]
@@ -1416,7 +1418,7 @@ class AccessCode:
         FailedToRemoveFromDeviceError,
         DuplicateCodeOnDeviceError,
         NoSpaceForAccessCodeOnDeviceError,
-        ConflictingExternalModificationError,
+        ConflictingExternalModificationsError,
         AccessCodeInactiveError,
         CodeConstraintsViolatedError,
         FailedToDeleteError,
@@ -1442,7 +1444,7 @@ class AccessCode:
         "failed_to_remove_from_device": FailedToRemoveFromDeviceError,
         "duplicate_code_on_device": DuplicateCodeOnDeviceError,
         "no_space_for_access_code_on_device": NoSpaceForAccessCodeOnDeviceError,
-        "conflicting_external_modification": ConflictingExternalModificationError,
+        "conflicting_external_modifications": ConflictingExternalModificationsError,
         "access_code_inactive": AccessCodeInactiveError,
         "code_constraints_violated": CodeConstraintsViolatedError,
         "failed_to_delete": FailedToDeleteError,
@@ -1510,6 +1512,7 @@ class AccessCode:
     }
 
     access_code_id: str
+    allow_external_modifications: bool
     code: Optional[str]
     common_code_key: Optional[str]
     created_at: str
@@ -1520,7 +1523,7 @@ class AccessCode:
     errors: List[Errors]
     is_backup: Optional[bool]
     is_backup_access_code_available: bool
-    is_external_modification_allowed: bool
+    is_external_modification_allowed: Optional[bool]
     is_managed: Literal[True]
     is_offline_access_code: bool
     is_one_time_use: bool
@@ -1539,6 +1542,7 @@ class AccessCode:
     def from_dict(cls, d: Any):
         return cls(
             access_code_id=d.get("access_code_id", None),
+            allow_external_modifications=d.get("allow_external_modifications", None),
             code=d.get("code", None),
             common_code_key=d.get("common_code_key", None),
             created_at=d.get("created_at", None),

@@ -17,6 +17,7 @@ class AbstractAccessCodesUnmanaged(abc.ABC):
         *,
         access_code_id: str,
         allow_external_modification: Optional[bool] = None,
+        allow_external_modifications: Optional[bool] = None,
         force: Optional[bool] = None,
         is_external_modification_allowed: Optional[bool] = None,
     ) -> None:
@@ -28,11 +29,13 @@ class AbstractAccessCodesUnmanaged(abc.ABC):
 
         :param access_code_id: ID of the unmanaged access code that you want to convert to a managed access code.
 
-        :param allow_external_modification: Indicates whether `external modification <https://www.seam.co/docs/low-level-apis/smart-locks/access-codes#external-modification>`_ of the access code is allowed.
+        :param allow_external_modification: Deprecated: Use ``allow_external_modifications`` instead.
+
+        :param allow_external_modifications: Indicates whether `external modifications <https://www.seam.co/docs/low-level-apis/smart-locks/access-codes/external-modifications>`_ of the access code are allowed.
 
         :param force: Indicates whether to force the access code conversion. To switch management of an access code from one Seam workspace to another, set ``force`` to ``true``.
 
-        :param is_external_modification_allowed: Indicates whether `external modification <https://www.seam.co/docs/low-level-apis/smart-locks/access-codes#external-modification>`_ of the access code is allowed.
+        :param is_external_modification_allowed: Deprecated: Use ``allow_external_modifications`` instead.
         """
         raise NotImplementedError()
 
@@ -99,6 +102,7 @@ class AbstractAccessCodesUnmanaged(abc.ABC):
         access_code_id: str,
         is_managed: bool,
         allow_external_modification: Optional[bool] = None,
+        allow_external_modifications: Optional[bool] = None,
         force: Optional[bool] = None,
         is_external_modification_allowed: Optional[bool] = None,
     ) -> None:
@@ -108,11 +112,13 @@ class AbstractAccessCodesUnmanaged(abc.ABC):
 
         :param is_managed:
 
-        :param allow_external_modification: Indicates whether `external modification <https://www.seam.co/docs/low-level-apis/smart-locks/access-codes#external-modification>`_ of the code is allowed.
+        :param allow_external_modification: Deprecated: Use ``allow_external_modifications`` instead.
+
+        :param allow_external_modifications: Indicates whether `external modifications <https://www.seam.co/docs/low-level-apis/smart-locks/access-codes/external-modifications>`_ of the code are allowed.
 
         :param force: Indicates whether to force the unmanaged access code update.
 
-        :param is_external_modification_allowed: Indicates whether `external modification <https://www.seam.co/docs/low-level-apis/smart-locks/access-codes#external-modification>`_ of the code is allowed.
+        :param is_external_modification_allowed: Deprecated: Use ``allow_external_modifications`` instead.
         """
         raise NotImplementedError()
 
@@ -125,6 +131,7 @@ class AbstractAsyncAccessCodesUnmanaged(abc.ABC):
         *,
         access_code_id: str,
         allow_external_modification: Optional[bool] = None,
+        allow_external_modifications: Optional[bool] = None,
         force: Optional[bool] = None,
         is_external_modification_allowed: Optional[bool] = None,
     ) -> None:
@@ -136,11 +143,13 @@ class AbstractAsyncAccessCodesUnmanaged(abc.ABC):
 
         :param access_code_id: ID of the unmanaged access code that you want to convert to a managed access code.
 
-        :param allow_external_modification: Indicates whether `external modification <https://www.seam.co/docs/low-level-apis/smart-locks/access-codes#external-modification>`_ of the access code is allowed.
+        :param allow_external_modification: Deprecated: Use ``allow_external_modifications`` instead.
+
+        :param allow_external_modifications: Indicates whether `external modifications <https://www.seam.co/docs/low-level-apis/smart-locks/access-codes/external-modifications>`_ of the access code are allowed.
 
         :param force: Indicates whether to force the access code conversion. To switch management of an access code from one Seam workspace to another, set ``force`` to ``true``.
 
-        :param is_external_modification_allowed: Indicates whether `external modification <https://www.seam.co/docs/low-level-apis/smart-locks/access-codes#external-modification>`_ of the access code is allowed.
+        :param is_external_modification_allowed: Deprecated: Use ``allow_external_modifications`` instead.
         """
         raise NotImplementedError()
 
@@ -207,6 +216,7 @@ class AbstractAsyncAccessCodesUnmanaged(abc.ABC):
         access_code_id: str,
         is_managed: bool,
         allow_external_modification: Optional[bool] = None,
+        allow_external_modifications: Optional[bool] = None,
         force: Optional[bool] = None,
         is_external_modification_allowed: Optional[bool] = None,
     ) -> None:
@@ -216,11 +226,13 @@ class AbstractAsyncAccessCodesUnmanaged(abc.ABC):
 
         :param is_managed:
 
-        :param allow_external_modification: Indicates whether `external modification <https://www.seam.co/docs/low-level-apis/smart-locks/access-codes#external-modification>`_ of the code is allowed.
+        :param allow_external_modification: Deprecated: Use ``allow_external_modifications`` instead.
+
+        :param allow_external_modifications: Indicates whether `external modifications <https://www.seam.co/docs/low-level-apis/smart-locks/access-codes/external-modifications>`_ of the code are allowed.
 
         :param force: Indicates whether to force the unmanaged access code update.
 
-        :param is_external_modification_allowed: Indicates whether `external modification <https://www.seam.co/docs/low-level-apis/smart-locks/access-codes#external-modification>`_ of the code is allowed.
+        :param is_external_modification_allowed: Deprecated: Use ``allow_external_modifications`` instead.
         """
         raise NotImplementedError()
 
@@ -240,6 +252,7 @@ class AccessCodesUnmanaged(AbstractAccessCodesUnmanaged):
         *,
         access_code_id: str,
         allow_external_modification: Optional[bool] = None,
+        allow_external_modifications: Optional[bool] = None,
         force: Optional[bool] = None,
         is_external_modification_allowed: Optional[bool] = None,
     ) -> None:
@@ -251,11 +264,13 @@ class AccessCodesUnmanaged(AbstractAccessCodesUnmanaged):
 
         :param access_code_id: ID of the unmanaged access code that you want to convert to a managed access code.
 
-        :param allow_external_modification: Indicates whether `external modification <https://www.seam.co/docs/low-level-apis/smart-locks/access-codes#external-modification>`_ of the access code is allowed.
+        :param allow_external_modification: Deprecated: Use ``allow_external_modifications`` instead.
+
+        :param allow_external_modifications: Indicates whether `external modifications <https://www.seam.co/docs/low-level-apis/smart-locks/access-codes/external-modifications>`_ of the access code are allowed.
 
         :param force: Indicates whether to force the access code conversion. To switch management of an access code from one Seam workspace to another, set ``force`` to ``true``.
 
-        :param is_external_modification_allowed: Indicates whether `external modification <https://www.seam.co/docs/low-level-apis/smart-locks/access-codes#external-modification>`_ of the access code is allowed.
+        :param is_external_modification_allowed: Deprecated: Use ``allow_external_modifications`` instead.
         """
         json_payload: Dict[str, Any] = {}
 
@@ -263,6 +278,8 @@ class AccessCodesUnmanaged(AbstractAccessCodesUnmanaged):
             json_payload["access_code_id"] = access_code_id
         if allow_external_modification is not None:
             json_payload["allow_external_modification"] = allow_external_modification
+        if allow_external_modifications is not None:
+            json_payload["allow_external_modifications"] = allow_external_modifications
         if force is not None:
             json_payload["force"] = force
         if is_external_modification_allowed is not None:
@@ -398,6 +415,7 @@ class AccessCodesUnmanaged(AbstractAccessCodesUnmanaged):
         access_code_id: str,
         is_managed: bool,
         allow_external_modification: Optional[bool] = None,
+        allow_external_modifications: Optional[bool] = None,
         force: Optional[bool] = None,
         is_external_modification_allowed: Optional[bool] = None,
     ) -> None:
@@ -407,11 +425,13 @@ class AccessCodesUnmanaged(AbstractAccessCodesUnmanaged):
 
         :param is_managed:
 
-        :param allow_external_modification: Indicates whether `external modification <https://www.seam.co/docs/low-level-apis/smart-locks/access-codes#external-modification>`_ of the code is allowed.
+        :param allow_external_modification: Deprecated: Use ``allow_external_modifications`` instead.
+
+        :param allow_external_modifications: Indicates whether `external modifications <https://www.seam.co/docs/low-level-apis/smart-locks/access-codes/external-modifications>`_ of the code are allowed.
 
         :param force: Indicates whether to force the unmanaged access code update.
 
-        :param is_external_modification_allowed: Indicates whether `external modification <https://www.seam.co/docs/low-level-apis/smart-locks/access-codes#external-modification>`_ of the code is allowed.
+        :param is_external_modification_allowed: Deprecated: Use ``allow_external_modifications`` instead.
         """
         json_payload: Dict[str, Any] = {}
 
@@ -421,6 +441,8 @@ class AccessCodesUnmanaged(AbstractAccessCodesUnmanaged):
             json_payload["is_managed"] = is_managed
         if allow_external_modification is not None:
             json_payload["allow_external_modification"] = allow_external_modification
+        if allow_external_modifications is not None:
+            json_payload["allow_external_modifications"] = allow_external_modifications
         if force is not None:
             json_payload["force"] = force
         if is_external_modification_allowed is not None:
@@ -447,6 +469,7 @@ class AsyncAccessCodesUnmanaged(AbstractAsyncAccessCodesUnmanaged):
         *,
         access_code_id: str,
         allow_external_modification: Optional[bool] = None,
+        allow_external_modifications: Optional[bool] = None,
         force: Optional[bool] = None,
         is_external_modification_allowed: Optional[bool] = None,
     ) -> None:
@@ -458,11 +481,13 @@ class AsyncAccessCodesUnmanaged(AbstractAsyncAccessCodesUnmanaged):
 
         :param access_code_id: ID of the unmanaged access code that you want to convert to a managed access code.
 
-        :param allow_external_modification: Indicates whether `external modification <https://www.seam.co/docs/low-level-apis/smart-locks/access-codes#external-modification>`_ of the access code is allowed.
+        :param allow_external_modification: Deprecated: Use ``allow_external_modifications`` instead.
+
+        :param allow_external_modifications: Indicates whether `external modifications <https://www.seam.co/docs/low-level-apis/smart-locks/access-codes/external-modifications>`_ of the access code are allowed.
 
         :param force: Indicates whether to force the access code conversion. To switch management of an access code from one Seam workspace to another, set ``force`` to ``true``.
 
-        :param is_external_modification_allowed: Indicates whether `external modification <https://www.seam.co/docs/low-level-apis/smart-locks/access-codes#external-modification>`_ of the access code is allowed.
+        :param is_external_modification_allowed: Deprecated: Use ``allow_external_modifications`` instead.
         """
         json_payload: Dict[str, Any] = {}
 
@@ -470,6 +495,8 @@ class AsyncAccessCodesUnmanaged(AbstractAsyncAccessCodesUnmanaged):
             json_payload["access_code_id"] = access_code_id
         if allow_external_modification is not None:
             json_payload["allow_external_modification"] = allow_external_modification
+        if allow_external_modifications is not None:
+            json_payload["allow_external_modifications"] = allow_external_modifications
         if force is not None:
             json_payload["force"] = force
         if is_external_modification_allowed is not None:
@@ -605,6 +632,7 @@ class AsyncAccessCodesUnmanaged(AbstractAsyncAccessCodesUnmanaged):
         access_code_id: str,
         is_managed: bool,
         allow_external_modification: Optional[bool] = None,
+        allow_external_modifications: Optional[bool] = None,
         force: Optional[bool] = None,
         is_external_modification_allowed: Optional[bool] = None,
     ) -> None:
@@ -614,11 +642,13 @@ class AsyncAccessCodesUnmanaged(AbstractAsyncAccessCodesUnmanaged):
 
         :param is_managed:
 
-        :param allow_external_modification: Indicates whether `external modification <https://www.seam.co/docs/low-level-apis/smart-locks/access-codes#external-modification>`_ of the code is allowed.
+        :param allow_external_modification: Deprecated: Use ``allow_external_modifications`` instead.
+
+        :param allow_external_modifications: Indicates whether `external modifications <https://www.seam.co/docs/low-level-apis/smart-locks/access-codes/external-modifications>`_ of the code are allowed.
 
         :param force: Indicates whether to force the unmanaged access code update.
 
-        :param is_external_modification_allowed: Indicates whether `external modification <https://www.seam.co/docs/low-level-apis/smart-locks/access-codes#external-modification>`_ of the code is allowed.
+        :param is_external_modification_allowed: Deprecated: Use ``allow_external_modifications`` instead.
         """
         json_payload: Dict[str, Any] = {}
 
@@ -628,6 +658,8 @@ class AsyncAccessCodesUnmanaged(AbstractAsyncAccessCodesUnmanaged):
             json_payload["is_managed"] = is_managed
         if allow_external_modification is not None:
             json_payload["allow_external_modification"] = allow_external_modification
+        if allow_external_modifications is not None:
+            json_payload["allow_external_modifications"] = allow_external_modifications
         if force is not None:
             json_payload["force"] = force
         if is_external_modification_allowed is not None:

@@ -118,6 +118,7 @@ class DeviceProvider:
         "four_suites",
         "dormakaba_oracode",
         "dormakaba_oracode_iho",
+        "dormakaba_lyazon",
         "pti",
         "wyze",
         "seam_passport",
@@ -126,6 +127,9 @@ class DeviceProvider:
         "tedee",
         "honeywell_resideo",
         "honeywell_tcc",
+        "nexia",
+        "trane_home",
+        "american_standard_home",
         "first_alert",
         "latch",
         "akiles",
@@ -164,6 +168,8 @@ class DeviceProvider:
         "sonos",
         "hayward_omnilogic",
         "jandy_iaqualink",
+        "pentair_intellicenter",
+        "hikvision",
         "tuya",
     ]
     display_name: str

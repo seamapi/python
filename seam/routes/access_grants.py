@@ -39,6 +39,7 @@ class AbstractAccessGrants(abc.ABC):
         starts_at: Optional[str] = None,
         user_identity: Optional[Dict[str, Any]] = None,
         user_identity_id: Optional[str] = None,
+        workflow_key: Optional[str] = None,
     ) -> AccessGrant:
         """Creates a new `Access Grant <https://www.seam.co/docs/use-cases/granting-access>`_. Access Grants are the default and recommended way to grant a user access to any physical space, irrespective of the locking hardware. They work with both standalone smart locks (using ``device_ids``) and access control systems (using ``acs_entrance_ids`` or ``space_ids``), and can issue PIN codes, key cards, and mobile keys through a single request.
 
@@ -67,6 +68,8 @@ class AbstractAccessGrants(abc.ABC):
         :param user_identity: When used, creates a new user identity with the given details, and grants them access.
 
         :param user_identity_id: ID of user identity for whom access is being granted.
+
+        :param workflow_key: Your key for the workflow this Access Grant belongs to, for example a guest stay and the cleaning and inspection visits that serve it. Access codes that Access Grants with the same ``workflow_key`` place on the same device use credits once, for Access Grants created within 30 days of the first one with that key. Access Grants created from reservations you push with ``/customers/push_data`` are billed by reservation and do not share credits with Access Grants created here.
 
         :returns: OK"""
         raise NotImplementedError()
@@ -258,6 +261,7 @@ class AbstractAsyncAccessGrants(abc.ABC):
         starts_at: Optional[str] = None,
         user_identity: Optional[Dict[str, Any]] = None,
         user_identity_id: Optional[str] = None,
+        workflow_key: Optional[str] = None,
     ) -> AccessGrant:
         """Creates a new `Access Grant <https://www.seam.co/docs/use-cases/granting-access>`_. Access Grants are the default and recommended way to grant a user access to any physical space, irrespective of the locking hardware. They work with both standalone smart locks (using ``device_ids``) and access control systems (using ``acs_entrance_ids`` or ``space_ids``), and can issue PIN codes, key cards, and mobile keys through a single request.
 
@@ -286,6 +290,8 @@ class AbstractAsyncAccessGrants(abc.ABC):
         :param user_identity: When used, creates a new user identity with the given details, and grants them access.
 
         :param user_identity_id: ID of user identity for whom access is being granted.
+
+        :param workflow_key: Your key for the workflow this Access Grant belongs to, for example a guest stay and the cleaning and inspection visits that serve it. Access codes that Access Grants with the same ``workflow_key`` place on the same device use credits once, for Access Grants created within 30 days of the first one with that key. Access Grants created from reservations you push with ``/customers/push_data`` are billed by reservation and do not share credits with Access Grants created here.
 
         :returns: OK"""
         raise NotImplementedError()
@@ -484,6 +490,7 @@ class AccessGrants(AbstractAccessGrants):
         starts_at: Optional[str] = None,
         user_identity: Optional[Dict[str, Any]] = None,
         user_identity_id: Optional[str] = None,
+        workflow_key: Optional[str] = None,
     ) -> AccessGrant:
         """Creates a new `Access Grant <https://www.seam.co/docs/use-cases/granting-access>`_. Access Grants are the default and recommended way to grant a user access to any physical space, irrespective of the locking hardware. They work with both standalone smart locks (using ``device_ids``) and access control systems (using ``acs_entrance_ids`` or ``space_ids``), and can issue PIN codes, key cards, and mobile keys through a single request.
 
@@ -512,6 +519,8 @@ class AccessGrants(AbstractAccessGrants):
         :param user_identity: When used, creates a new user identity with the given details, and grants them access.
 
         :param user_identity_id: ID of user identity for whom access is being granted.
+
+        :param workflow_key: Your key for the workflow this Access Grant belongs to, for example a guest stay and the cleaning and inspection visits that serve it. Access codes that Access Grants with the same ``workflow_key`` place on the same device use credits once, for Access Grants created within 30 days of the first one with that key. Access Grants created from reservations you push with ``/customers/push_data`` are billed by reservation and do not share credits with Access Grants created here.
 
         :returns: OK"""
         json_payload: Dict[str, Any] = {}
@@ -542,6 +551,8 @@ class AccessGrants(AbstractAccessGrants):
             json_payload["user_identity"] = user_identity
         if user_identity_id is not None:
             json_payload["user_identity_id"] = user_identity_id
+        if workflow_key is not None:
+            json_payload["workflow_key"] = workflow_key
         res = self.client.post("/access_grants/create", json=json_payload)
 
         return AccessGrant.from_dict(
@@ -866,6 +877,7 @@ class AsyncAccessGrants(AbstractAsyncAccessGrants):
         starts_at: Optional[str] = None,
         user_identity: Optional[Dict[str, Any]] = None,
         user_identity_id: Optional[str] = None,
+        workflow_key: Optional[str] = None,
     ) -> AccessGrant:
         """Creates a new `Access Grant <https://www.seam.co/docs/use-cases/granting-access>`_. Access Grants are the default and recommended way to grant a user access to any physical space, irrespective of the locking hardware. They work with both standalone smart locks (using ``device_ids``) and access control systems (using ``acs_entrance_ids`` or ``space_ids``), and can issue PIN codes, key cards, and mobile keys through a single request.
 
@@ -894,6 +906,8 @@ class AsyncAccessGrants(AbstractAsyncAccessGrants):
         :param user_identity: When used, creates a new user identity with the given details, and grants them access.
 
         :param user_identity_id: ID of user identity for whom access is being granted.
+
+        :param workflow_key: Your key for the workflow this Access Grant belongs to, for example a guest stay and the cleaning and inspection visits that serve it. Access codes that Access Grants with the same ``workflow_key`` place on the same device use credits once, for Access Grants created within 30 days of the first one with that key. Access Grants created from reservations you push with ``/customers/push_data`` are billed by reservation and do not share credits with Access Grants created here.
 
         :returns: OK"""
         json_payload: Dict[str, Any] = {}
@@ -924,6 +938,8 @@ class AsyncAccessGrants(AbstractAsyncAccessGrants):
             json_payload["user_identity"] = user_identity
         if user_identity_id is not None:
             json_payload["user_identity_id"] = user_identity_id
+        if workflow_key is not None:
+            json_payload["workflow_key"] = workflow_key
         res = await self.client.post("/access_grants/create", json=json_payload)
 
         return AccessGrant.from_dict(
