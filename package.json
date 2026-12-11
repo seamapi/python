@@ -32,7 +32,7 @@
     "@seamapi/blueprint": "^1.15.1",
     "@seamapi/fake-seam-connect": "2.0.10",
     "@seamapi/smith": "^1.4.0",
-    "@seamapi/types": "1.1279.0",
+    "@seamapi/types": "1.1282.0",
     "change-case": "^5.4.4",
     "prettier": "^3.10.2"
   },
