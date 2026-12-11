@@ -766,6 +766,8 @@ class Device:
 
         :ivar honeywell_resideo_metadata: Metadata for a Honeywell Resideo device.
 
+        :ivar honeywell_tcc_metadata: Metadata for a Honeywell Total Connect Comfort thermostat.
+
         :ivar igloo_metadata: Metadata for an igloo device.
 
         :ivar igloohome_metadata: Metadata for an igloohome device.
@@ -1635,6 +1637,33 @@ class Device:
                     honeywell_resideo_device_id=d.get(
                         "honeywell_resideo_device_id", None
                     ),
+                )
+
+        @dataclass
+        class HoneywellTccMetadata(ResourceMapping):
+            """Metadata for a Honeywell Total Connect Comfort thermostat.
+
+            :ivar device_id: Device ID of the thermostat in Honeywell Total Connect Comfort.
+
+            :ivar device_name: Name of the thermostat in Honeywell Total Connect Comfort.
+
+            :ivar location_id: ID of the Honeywell Total Connect Comfort location that the thermostat belongs to.
+
+            :ivar mac_address: MAC address of the thermostat, as Honeywell Total Connect Comfort reports it.
+            """
+
+            device_id: Optional[str]
+            device_name: Optional[str]
+            location_id: Optional[str]
+            mac_address: Optional[str]
+
+            @classmethod
+            def from_dict(cls, d: Any):
+                return cls(
+                    device_id=d.get("device_id", None),
+                    device_name=d.get("device_name", None),
+                    location_id=d.get("location_id", None),
+                    mac_address=d.get("mac_address", None),
                 )
 
         @dataclass
@@ -3433,6 +3462,7 @@ class Device:
         four_suites_metadata: Optional[FourSuitesMetadata]
         genie_metadata: Optional[GenieMetadata]
         honeywell_resideo_metadata: Optional[HoneywellResideoMetadata]
+        honeywell_tcc_metadata: Optional[HoneywellTccMetadata]
         igloo_metadata: Optional[IglooMetadata]
         igloohome_metadata: Optional[IgloohomeMetadata]
         keynest_metadata: Optional[KeynestMetadata]
@@ -3655,6 +3685,11 @@ class Device:
                         d.get("honeywell_resideo_metadata")
                     )
                     if d.get("honeywell_resideo_metadata") is not None
+                    else None
+                ),
+                honeywell_tcc_metadata=(
+                    cls.HoneywellTccMetadata.from_dict(d.get("honeywell_tcc_metadata"))
+                    if d.get("honeywell_tcc_metadata") is not None
                     else None
                 ),
                 igloo_metadata=(
