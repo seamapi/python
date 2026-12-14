@@ -228,6 +228,7 @@ class AbstractThermostats(abc.ABC):
                 "cielo_thermostat",
                 "honeywell_tcc_thermostat",
                 "nexia_thermostat",
+                "mysa_thermostat",
                 "smartthings_thermostat",
             ]
         ] = None,
@@ -243,6 +244,7 @@ class AbstractThermostats(abc.ABC):
                     "cielo_thermostat",
                     "honeywell_tcc_thermostat",
                     "nexia_thermostat",
+                    "mysa_thermostat",
                     "smartthings_thermostat",
                 ]
             ]
@@ -255,6 +257,7 @@ class AbstractThermostats(abc.ABC):
                 "honeywell_resideo",
                 "honeywell_tcc",
                 "nexia",
+                "mysa",
                 "cielo",
                 "nest",
                 "sensi",
@@ -670,6 +673,7 @@ class AbstractAsyncThermostats(abc.ABC):
                 "cielo_thermostat",
                 "honeywell_tcc_thermostat",
                 "nexia_thermostat",
+                "mysa_thermostat",
                 "smartthings_thermostat",
             ]
         ] = None,
@@ -685,6 +689,7 @@ class AbstractAsyncThermostats(abc.ABC):
                     "cielo_thermostat",
                     "honeywell_tcc_thermostat",
                     "nexia_thermostat",
+                    "mysa_thermostat",
                     "smartthings_thermostat",
                 ]
             ]
@@ -697,6 +702,7 @@ class AbstractAsyncThermostats(abc.ABC):
                 "honeywell_resideo",
                 "honeywell_tcc",
                 "nexia",
+                "mysa",
                 "cielo",
                 "nest",
                 "sensi",
@@ -1287,6 +1293,7 @@ class Thermostats(AbstractThermostats):
                 "cielo_thermostat",
                 "honeywell_tcc_thermostat",
                 "nexia_thermostat",
+                "mysa_thermostat",
                 "smartthings_thermostat",
             ]
         ] = None,
@@ -1302,6 +1309,7 @@ class Thermostats(AbstractThermostats):
                     "cielo_thermostat",
                     "honeywell_tcc_thermostat",
                     "nexia_thermostat",
+                    "mysa_thermostat",
                     "smartthings_thermostat",
                 ]
             ]
@@ -1314,6 +1322,7 @@ class Thermostats(AbstractThermostats):
                 "honeywell_resideo",
                 "honeywell_tcc",
                 "nexia",
+                "mysa",
                 "cielo",
                 "nest",
                 "sensi",
@@ -2099,6 +2108,7 @@ class AsyncThermostats(AbstractAsyncThermostats):
                 "cielo_thermostat",
                 "honeywell_tcc_thermostat",
                 "nexia_thermostat",
+                "mysa_thermostat",
                 "smartthings_thermostat",
             ]
         ] = None,
@@ -2114,6 +2124,7 @@ class AsyncThermostats(AbstractAsyncThermostats):
                     "cielo_thermostat",
                     "honeywell_tcc_thermostat",
                     "nexia_thermostat",
+                    "mysa_thermostat",
                     "smartthings_thermostat",
                 ]
             ]
@@ -2126,6 +2137,7 @@ class AsyncThermostats(AbstractAsyncThermostats):
                 "honeywell_resideo",
                 "honeywell_tcc",
                 "nexia",
+                "mysa",
                 "cielo",
                 "nest",
                 "sensi",

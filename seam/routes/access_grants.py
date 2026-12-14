@@ -29,6 +29,7 @@ class AbstractAccessGrants(abc.ABC):
         requested_access_methods: List[Dict[str, Any]],
         access_grant_key: Optional[str] = None,
         acs_entrance_ids: Optional[List[str]] = None,
+        customer_key: Optional[str] = None,
         customization_profile_id: Optional[str] = None,
         device_ids: Optional[List[str]] = None,
         ends_at: Optional[Union[str, Null]] = None,
@@ -48,6 +49,8 @@ class AbstractAccessGrants(abc.ABC):
         :param access_grant_key: Unique key for the access grant within the workspace.
 
         :param acs_entrance_ids: Set of IDs of the `entrances <https://www.seam.co/docs/api/acs/systems/list>`_ to which access is being granted.
+
+        :param customer_key: Customer key of the customer that owns the new Access Grant. The spaces, devices, and entrances must belong to this customer or to no customer. Not allowed with a client session that already belongs to a customer.
 
         :param customization_profile_id: ID of the customization profile to apply to the Access Grant and its access methods.
 
@@ -251,6 +254,7 @@ class AbstractAsyncAccessGrants(abc.ABC):
         requested_access_methods: List[Dict[str, Any]],
         access_grant_key: Optional[str] = None,
         acs_entrance_ids: Optional[List[str]] = None,
+        customer_key: Optional[str] = None,
         customization_profile_id: Optional[str] = None,
         device_ids: Optional[List[str]] = None,
         ends_at: Optional[Union[str, Null]] = None,
@@ -270,6 +274,8 @@ class AbstractAsyncAccessGrants(abc.ABC):
         :param access_grant_key: Unique key for the access grant within the workspace.
 
         :param acs_entrance_ids: Set of IDs of the `entrances <https://www.seam.co/docs/api/acs/systems/list>`_ to which access is being granted.
+
+        :param customer_key: Customer key of the customer that owns the new Access Grant. The spaces, devices, and entrances must belong to this customer or to no customer. Not allowed with a client session that already belongs to a customer.
 
         :param customization_profile_id: ID of the customization profile to apply to the Access Grant and its access methods.
 
@@ -480,6 +486,7 @@ class AccessGrants(AbstractAccessGrants):
         requested_access_methods: List[Dict[str, Any]],
         access_grant_key: Optional[str] = None,
         acs_entrance_ids: Optional[List[str]] = None,
+        customer_key: Optional[str] = None,
         customization_profile_id: Optional[str] = None,
         device_ids: Optional[List[str]] = None,
         ends_at: Optional[Union[str, Null]] = None,
@@ -499,6 +506,8 @@ class AccessGrants(AbstractAccessGrants):
         :param access_grant_key: Unique key for the access grant within the workspace.
 
         :param acs_entrance_ids: Set of IDs of the `entrances <https://www.seam.co/docs/api/acs/systems/list>`_ to which access is being granted.
+
+        :param customer_key: Customer key of the customer that owns the new Access Grant. The spaces, devices, and entrances must belong to this customer or to no customer. Not allowed with a client session that already belongs to a customer.
 
         :param customization_profile_id: ID of the customization profile to apply to the Access Grant and its access methods.
 
@@ -531,6 +540,8 @@ class AccessGrants(AbstractAccessGrants):
             json_payload["access_grant_key"] = access_grant_key
         if acs_entrance_ids is not None:
             json_payload["acs_entrance_ids"] = acs_entrance_ids
+        if customer_key is not None:
+            json_payload["customer_key"] = customer_key
         if customization_profile_id is not None:
             json_payload["customization_profile_id"] = customization_profile_id
         if device_ids is not None:
@@ -867,6 +878,7 @@ class AsyncAccessGrants(AbstractAsyncAccessGrants):
         requested_access_methods: List[Dict[str, Any]],
         access_grant_key: Optional[str] = None,
         acs_entrance_ids: Optional[List[str]] = None,
+        customer_key: Optional[str] = None,
         customization_profile_id: Optional[str] = None,
         device_ids: Optional[List[str]] = None,
         ends_at: Optional[Union[str, Null]] = None,
@@ -886,6 +898,8 @@ class AsyncAccessGrants(AbstractAsyncAccessGrants):
         :param access_grant_key: Unique key for the access grant within the workspace.
 
         :param acs_entrance_ids: Set of IDs of the `entrances <https://www.seam.co/docs/api/acs/systems/list>`_ to which access is being granted.
+
+        :param customer_key: Customer key of the customer that owns the new Access Grant. The spaces, devices, and entrances must belong to this customer or to no customer. Not allowed with a client session that already belongs to a customer.
 
         :param customization_profile_id: ID of the customization profile to apply to the Access Grant and its access methods.
 
@@ -918,6 +932,8 @@ class AsyncAccessGrants(AbstractAsyncAccessGrants):
             json_payload["access_grant_key"] = access_grant_key
         if acs_entrance_ids is not None:
             json_payload["acs_entrance_ids"] = acs_entrance_ids
+        if customer_key is not None:
+            json_payload["customer_key"] = customer_key
         if customization_profile_id is not None:
             json_payload["customization_profile_id"] = customization_profile_id
         if device_ids is not None:

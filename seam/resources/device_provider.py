@@ -130,6 +130,7 @@ class DeviceProvider:
         "nexia",
         "trane_home",
         "american_standard_home",
+        "mysa",
         "first_alert",
         "latch",
         "akiles",
@@ -170,6 +171,7 @@ class DeviceProvider:
         "jandy_iaqualink",
         "pentair_intellicenter",
         "hikvision",
+        "hikvision_camera",
         "tuya",
     ]
     display_name: str

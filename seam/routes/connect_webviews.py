@@ -77,6 +77,7 @@ class AbstractConnectWebviews(abc.ABC):
                     "nexia",
                     "trane_home",
                     "american_standard_home",
+                    "mysa",
                     "first_alert",
                     "latch",
                     "akiles",
@@ -117,6 +118,7 @@ class AbstractConnectWebviews(abc.ABC):
                     "jandy_iaqualink",
                     "pentair_intellicenter",
                     "hikvision",
+                    "hikvision_camera",
                     "tuya",
                     "hid_cm",
                     "google_nest",
@@ -155,7 +157,7 @@ class AbstractConnectWebviews(abc.ABC):
 
         :param accepted_capabilities: List of accepted device capabilities that restrict the types of devices that can be connected through the Connect Webview. If not provided, defaults will be determined based on the accepted providers.
 
-        :param accepted_providers: Accepted device provider keys as an alternative to ``provider_category``. Use this parameter to specify accepted providers explicitly. See `Customize the Brands to Display in Your Connect Webviews <https://www.seam.co/docs/core-concepts/connect-webviews/customizing-connect-webviews#customize-the-brands-to-display-in-your-connect-webviews>`_. To list all provider keys, use ```/devices/list_device_providers`` <https://www.seam.co/docs/api/devices/list_device_providers>`_ with no filters.
+        :param accepted_providers: Deprecated: Will be removed. Use ``provider_category`` to choose which providers the Connect Webview shows. Accepted device provider keys as an alternative to ``provider_category``. Use this parameter to specify accepted providers explicitly. To list all provider keys, use ```/devices/list_device_providers`` <https://www.seam.co/docs/api/devices/list_device_providers>`_ with no filters.
 
         :param automatically_manage_new_devices: Indicates whether newly-added devices should appear as `managed devices <https://www.seam.co/docs/core-concepts/devices/managed-and-unmanaged-devices>`_. See also: `Customize the Behavior Settings of Your Connect Webviews <https://www.seam.co/docs/core-concepts/connect-webviews/customizing-connect-webviews#customize-the-behavior-settings-of-your-connect-webviews>`_.
 
@@ -167,7 +169,7 @@ class AbstractConnectWebviews(abc.ABC):
 
         :param customer_key: Associate the Connect Webview, the connected account, and all resources under the connected account with a customer. If the connected account already exists, it will be associated with the customer. If the connected account already exists, but is already associated with a customer, the Connect Webview will show an error.
 
-        :param excluded_providers: List of provider keys to exclude from the Connect Webview. These providers will not be shown when the user tries to connect an account.
+        :param excluded_providers: Deprecated: Will be removed. Use ``provider_category`` to choose which providers the Connect Webview shows. List of provider keys to exclude from the Connect Webview. These providers will not be shown when the user tries to connect an account.
 
         :param provider_category: Specifies the category of providers that you want to include. To list all providers within a category, use ```/devices/list_device_providers`` <https://www.seam.co/docs/api/devices/list_device_providers>`_ with the desired ``provider_category`` filter.
 
@@ -220,6 +222,27 @@ class AbstractConnectWebviews(abc.ABC):
         :param search: String for which to search. Filters returned Connect Webviews to include all records that satisfy a partial match using ``connect_webview_id``, ``accepted_providers``, ``custom_metadata``, or ``customer_key``.
 
         :param user_identifier_key: Your user ID for the user by which you want to filter Connect Webviews.
+
+        :returns: OK"""
+        raise NotImplementedError()
+
+    @abc.abstractmethod
+    def reconnect(
+        self,
+        *,
+        connected_account_id: str,
+        custom_redirect_failure_url: Optional[str] = None,
+        custom_redirect_url: Optional[str] = None,
+    ) -> ConnectWebview:
+        """Creates a new `Connect Webview <https://www.seam.co/docs/core-concepts/connect-webviews>`_ that lets a user sign in again to the provider of an existing `connected account <https://www.seam.co/docs/core-concepts/connected-accounts>`_, for example after the account was disconnected.
+
+        The Connect Webview opens directly on the connected account's provider and is associated with the connected account's customer. When the user signs in to the same provider account, Seam reconnects the existing connected account instead of creating a new one.
+
+        :param connected_account_id: ID of the connected account that you want to reconnect.
+
+        :param custom_redirect_failure_url: Alternative URL that you want to redirect the user to on an error. If you do not set this parameter, the Connect Webview falls back to the ``custom_redirect_url``.
+
+        :param custom_redirect_url: URL that you want to redirect the user to after the provider login is complete.
 
         :returns: OK"""
         raise NotImplementedError()
@@ -293,6 +316,7 @@ class AbstractAsyncConnectWebviews(abc.ABC):
                     "nexia",
                     "trane_home",
                     "american_standard_home",
+                    "mysa",
                     "first_alert",
                     "latch",
                     "akiles",
@@ -333,6 +357,7 @@ class AbstractAsyncConnectWebviews(abc.ABC):
                     "jandy_iaqualink",
                     "pentair_intellicenter",
                     "hikvision",
+                    "hikvision_camera",
                     "tuya",
                     "hid_cm",
                     "google_nest",
@@ -371,7 +396,7 @@ class AbstractAsyncConnectWebviews(abc.ABC):
 
         :param accepted_capabilities: List of accepted device capabilities that restrict the types of devices that can be connected through the Connect Webview. If not provided, defaults will be determined based on the accepted providers.
 
-        :param accepted_providers: Accepted device provider keys as an alternative to ``provider_category``. Use this parameter to specify accepted providers explicitly. See `Customize the Brands to Display in Your Connect Webviews <https://www.seam.co/docs/core-concepts/connect-webviews/customizing-connect-webviews#customize-the-brands-to-display-in-your-connect-webviews>`_. To list all provider keys, use ```/devices/list_device_providers`` <https://www.seam.co/docs/api/devices/list_device_providers>`_ with no filters.
+        :param accepted_providers: Deprecated: Will be removed. Use ``provider_category`` to choose which providers the Connect Webview shows. Accepted device provider keys as an alternative to ``provider_category``. Use this parameter to specify accepted providers explicitly. To list all provider keys, use ```/devices/list_device_providers`` <https://www.seam.co/docs/api/devices/list_device_providers>`_ with no filters.
 
         :param automatically_manage_new_devices: Indicates whether newly-added devices should appear as `managed devices <https://www.seam.co/docs/core-concepts/devices/managed-and-unmanaged-devices>`_. See also: `Customize the Behavior Settings of Your Connect Webviews <https://www.seam.co/docs/core-concepts/connect-webviews/customizing-connect-webviews#customize-the-behavior-settings-of-your-connect-webviews>`_.
 
@@ -383,7 +408,7 @@ class AbstractAsyncConnectWebviews(abc.ABC):
 
         :param customer_key: Associate the Connect Webview, the connected account, and all resources under the connected account with a customer. If the connected account already exists, it will be associated with the customer. If the connected account already exists, but is already associated with a customer, the Connect Webview will show an error.
 
-        :param excluded_providers: List of provider keys to exclude from the Connect Webview. These providers will not be shown when the user tries to connect an account.
+        :param excluded_providers: Deprecated: Will be removed. Use ``provider_category`` to choose which providers the Connect Webview shows. List of provider keys to exclude from the Connect Webview. These providers will not be shown when the user tries to connect an account.
 
         :param provider_category: Specifies the category of providers that you want to include. To list all providers within a category, use ```/devices/list_device_providers`` <https://www.seam.co/docs/api/devices/list_device_providers>`_ with the desired ``provider_category`` filter.
 
@@ -436,6 +461,27 @@ class AbstractAsyncConnectWebviews(abc.ABC):
         :param search: String for which to search. Filters returned Connect Webviews to include all records that satisfy a partial match using ``connect_webview_id``, ``accepted_providers``, ``custom_metadata``, or ``customer_key``.
 
         :param user_identifier_key: Your user ID for the user by which you want to filter Connect Webviews.
+
+        :returns: OK"""
+        raise NotImplementedError()
+
+    @abc.abstractmethod
+    async def reconnect(
+        self,
+        *,
+        connected_account_id: str,
+        custom_redirect_failure_url: Optional[str] = None,
+        custom_redirect_url: Optional[str] = None,
+    ) -> ConnectWebview:
+        """Creates a new `Connect Webview <https://www.seam.co/docs/core-concepts/connect-webviews>`_ that lets a user sign in again to the provider of an existing `connected account <https://www.seam.co/docs/core-concepts/connected-accounts>`_, for example after the account was disconnected.
+
+        The Connect Webview opens directly on the connected account's provider and is associated with the connected account's customer. When the user signs in to the same provider account, Seam reconnects the existing connected account instead of creating a new one.
+
+        :param connected_account_id: ID of the connected account that you want to reconnect.
+
+        :param custom_redirect_failure_url: Alternative URL that you want to redirect the user to on an error. If you do not set this parameter, the Connect Webview falls back to the ``custom_redirect_url``.
+
+        :param custom_redirect_url: URL that you want to redirect the user to after the provider login is complete.
 
         :returns: OK"""
         raise NotImplementedError()
@@ -516,6 +562,7 @@ class ConnectWebviews(AbstractConnectWebviews):
                     "nexia",
                     "trane_home",
                     "american_standard_home",
+                    "mysa",
                     "first_alert",
                     "latch",
                     "akiles",
@@ -556,6 +603,7 @@ class ConnectWebviews(AbstractConnectWebviews):
                     "jandy_iaqualink",
                     "pentair_intellicenter",
                     "hikvision",
+                    "hikvision_camera",
                     "tuya",
                     "hid_cm",
                     "google_nest",
@@ -594,7 +642,7 @@ class ConnectWebviews(AbstractConnectWebviews):
 
         :param accepted_capabilities: List of accepted device capabilities that restrict the types of devices that can be connected through the Connect Webview. If not provided, defaults will be determined based on the accepted providers.
 
-        :param accepted_providers: Accepted device provider keys as an alternative to ``provider_category``. Use this parameter to specify accepted providers explicitly. See `Customize the Brands to Display in Your Connect Webviews <https://www.seam.co/docs/core-concepts/connect-webviews/customizing-connect-webviews#customize-the-brands-to-display-in-your-connect-webviews>`_. To list all provider keys, use ```/devices/list_device_providers`` <https://www.seam.co/docs/api/devices/list_device_providers>`_ with no filters.
+        :param accepted_providers: Deprecated: Will be removed. Use ``provider_category`` to choose which providers the Connect Webview shows. Accepted device provider keys as an alternative to ``provider_category``. Use this parameter to specify accepted providers explicitly. To list all provider keys, use ```/devices/list_device_providers`` <https://www.seam.co/docs/api/devices/list_device_providers>`_ with no filters.
 
         :param automatically_manage_new_devices: Indicates whether newly-added devices should appear as `managed devices <https://www.seam.co/docs/core-concepts/devices/managed-and-unmanaged-devices>`_. See also: `Customize the Behavior Settings of Your Connect Webviews <https://www.seam.co/docs/core-concepts/connect-webviews/customizing-connect-webviews#customize-the-behavior-settings-of-your-connect-webviews>`_.
 
@@ -606,7 +654,7 @@ class ConnectWebviews(AbstractConnectWebviews):
 
         :param customer_key: Associate the Connect Webview, the connected account, and all resources under the connected account with a customer. If the connected account already exists, it will be associated with the customer. If the connected account already exists, but is already associated with a customer, the Connect Webview will show an error.
 
-        :param excluded_providers: List of provider keys to exclude from the Connect Webview. These providers will not be shown when the user tries to connect an account.
+        :param excluded_providers: Deprecated: Will be removed. Use ``provider_category`` to choose which providers the Connect Webview shows. List of provider keys to exclude from the Connect Webview. These providers will not be shown when the user tries to connect an account.
 
         :param provider_category: Specifies the category of providers that you want to include. To list all providers within a category, use ```/devices/list_device_providers`` <https://www.seam.co/docs/api/devices/list_device_providers>`_ with the desired ``provider_category`` filter.
 
@@ -741,6 +789,43 @@ class ConnectWebviews(AbstractConnectWebviews):
             pagination=res.get("pagination"),
         )
 
+    @route_metadata(
+        path="/connect_webviews/reconnect",
+        at_least_one_parameter_names=(),
+        has_pagination=False,
+    )
+    def reconnect(
+        self,
+        *,
+        connected_account_id: str,
+        custom_redirect_failure_url: Optional[str] = None,
+        custom_redirect_url: Optional[str] = None,
+    ) -> ConnectWebview:
+        """Creates a new `Connect Webview <https://www.seam.co/docs/core-concepts/connect-webviews>`_ that lets a user sign in again to the provider of an existing `connected account <https://www.seam.co/docs/core-concepts/connected-accounts>`_, for example after the account was disconnected.
+
+        The Connect Webview opens directly on the connected account's provider and is associated with the connected account's customer. When the user signs in to the same provider account, Seam reconnects the existing connected account instead of creating a new one.
+
+        :param connected_account_id: ID of the connected account that you want to reconnect.
+
+        :param custom_redirect_failure_url: Alternative URL that you want to redirect the user to on an error. If you do not set this parameter, the Connect Webview falls back to the ``custom_redirect_url``.
+
+        :param custom_redirect_url: URL that you want to redirect the user to after the provider login is complete.
+
+        :returns: OK"""
+        json_payload: Dict[str, Any] = {}
+
+        if connected_account_id is not None:
+            json_payload["connected_account_id"] = connected_account_id
+        if custom_redirect_failure_url is not None:
+            json_payload["custom_redirect_failure_url"] = custom_redirect_failure_url
+        if custom_redirect_url is not None:
+            json_payload["custom_redirect_url"] = custom_redirect_url
+        res = self.client.post("/connect_webviews/reconnect", json=json_payload)
+
+        return ConnectWebview.from_dict(
+            unwrap(res, "connect_webview", "/connect_webviews/reconnect")
+        )
+
 
 class AsyncConnectWebviews(AbstractAsyncConnectWebviews):
     def __init__(self, client: AsyncSeamHttpClient, defaults: Dict[str, Any]):
@@ -817,6 +902,7 @@ class AsyncConnectWebviews(AbstractAsyncConnectWebviews):
                     "nexia",
                     "trane_home",
                     "american_standard_home",
+                    "mysa",
                     "first_alert",
                     "latch",
                     "akiles",
@@ -857,6 +943,7 @@ class AsyncConnectWebviews(AbstractAsyncConnectWebviews):
                     "jandy_iaqualink",
                     "pentair_intellicenter",
                     "hikvision",
+                    "hikvision_camera",
                     "tuya",
                     "hid_cm",
                     "google_nest",
@@ -895,7 +982,7 @@ class AsyncConnectWebviews(AbstractAsyncConnectWebviews):
 
         :param accepted_capabilities: List of accepted device capabilities that restrict the types of devices that can be connected through the Connect Webview. If not provided, defaults will be determined based on the accepted providers.
 
-        :param accepted_providers: Accepted device provider keys as an alternative to ``provider_category``. Use this parameter to specify accepted providers explicitly. See `Customize the Brands to Display in Your Connect Webviews <https://www.seam.co/docs/core-concepts/connect-webviews/customizing-connect-webviews#customize-the-brands-to-display-in-your-connect-webviews>`_. To list all provider keys, use ```/devices/list_device_providers`` <https://www.seam.co/docs/api/devices/list_device_providers>`_ with no filters.
+        :param accepted_providers: Deprecated: Will be removed. Use ``provider_category`` to choose which providers the Connect Webview shows. Accepted device provider keys as an alternative to ``provider_category``. Use this parameter to specify accepted providers explicitly. To list all provider keys, use ```/devices/list_device_providers`` <https://www.seam.co/docs/api/devices/list_device_providers>`_ with no filters.
 
         :param automatically_manage_new_devices: Indicates whether newly-added devices should appear as `managed devices <https://www.seam.co/docs/core-concepts/devices/managed-and-unmanaged-devices>`_. See also: `Customize the Behavior Settings of Your Connect Webviews <https://www.seam.co/docs/core-concepts/connect-webviews/customizing-connect-webviews#customize-the-behavior-settings-of-your-connect-webviews>`_.
 
@@ -907,7 +994,7 @@ class AsyncConnectWebviews(AbstractAsyncConnectWebviews):
 
         :param customer_key: Associate the Connect Webview, the connected account, and all resources under the connected account with a customer. If the connected account already exists, it will be associated with the customer. If the connected account already exists, but is already associated with a customer, the Connect Webview will show an error.
 
-        :param excluded_providers: List of provider keys to exclude from the Connect Webview. These providers will not be shown when the user tries to connect an account.
+        :param excluded_providers: Deprecated: Will be removed. Use ``provider_category`` to choose which providers the Connect Webview shows. List of provider keys to exclude from the Connect Webview. These providers will not be shown when the user tries to connect an account.
 
         :param provider_category: Specifies the category of providers that you want to include. To list all providers within a category, use ```/devices/list_device_providers`` <https://www.seam.co/docs/api/devices/list_device_providers>`_ with the desired ``provider_category`` filter.
 
@@ -1040,4 +1127,41 @@ class AsyncConnectWebviews(AbstractAsyncConnectWebviews):
                 )
             ],
             pagination=res.get("pagination"),
+        )
+
+    @route_metadata(
+        path="/connect_webviews/reconnect",
+        at_least_one_parameter_names=(),
+        has_pagination=False,
+    )
+    async def reconnect(
+        self,
+        *,
+        connected_account_id: str,
+        custom_redirect_failure_url: Optional[str] = None,
+        custom_redirect_url: Optional[str] = None,
+    ) -> ConnectWebview:
+        """Creates a new `Connect Webview <https://www.seam.co/docs/core-concepts/connect-webviews>`_ that lets a user sign in again to the provider of an existing `connected account <https://www.seam.co/docs/core-concepts/connected-accounts>`_, for example after the account was disconnected.
+
+        The Connect Webview opens directly on the connected account's provider and is associated with the connected account's customer. When the user signs in to the same provider account, Seam reconnects the existing connected account instead of creating a new one.
+
+        :param connected_account_id: ID of the connected account that you want to reconnect.
+
+        :param custom_redirect_failure_url: Alternative URL that you want to redirect the user to on an error. If you do not set this parameter, the Connect Webview falls back to the ``custom_redirect_url``.
+
+        :param custom_redirect_url: URL that you want to redirect the user to after the provider login is complete.
+
+        :returns: OK"""
+        json_payload: Dict[str, Any] = {}
+
+        if connected_account_id is not None:
+            json_payload["connected_account_id"] = connected_account_id
+        if custom_redirect_failure_url is not None:
+            json_payload["custom_redirect_failure_url"] = custom_redirect_failure_url
+        if custom_redirect_url is not None:
+            json_payload["custom_redirect_url"] = custom_redirect_url
+        res = await self.client.post("/connect_webviews/reconnect", json=json_payload)
+
+        return ConnectWebview.from_dict(
+            unwrap(res, "connect_webview", "/connect_webviews/reconnect")
         )
