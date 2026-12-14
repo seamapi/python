@@ -89,7 +89,11 @@ class AccessCodeChangedEvent:
 
     :ivar occurred_at: Date and time at which the event occurred.
 
-    :ivar workspace_id: ID of the workspace associated with the event."""
+    :ivar workspace_id: ID of the workspace associated with the event.
+
+    .. deprecated::
+       Stops being emitted when legacy access code lifecycle retirement and the new access code lifecycle are both enabled for the workspace. Use ``access_code.code_changed``, ``access_code.name_changed``, and ``access_code.time_frame_changed`` to confirm the corresponding property changes, not as one-to-one replacements.
+    """
 
     @dataclass
     class ChangedProperties(ResourceMapping):
@@ -576,7 +580,11 @@ class AccessCodeScheduledOnDeviceEvent:
 
     :ivar occurred_at: Date and time at which the event occurred.
 
-    :ivar workspace_id: ID of the workspace associated with the event."""
+    :ivar workspace_id: ID of the workspace associated with the event.
+
+    .. deprecated::
+       Stops being emitted when legacy access code lifecycle retirement and the new access code lifecycle are both enabled for the workspace. Use ``access_code.issued`` instead.
+    """
 
     access_code_id: str
     code: str
@@ -637,7 +645,11 @@ class AccessCodeSetOnDeviceEvent:
 
     :ivar occurred_at: Date and time at which the event occurred.
 
-    :ivar workspace_id: ID of the workspace associated with the event."""
+    :ivar workspace_id: ID of the workspace associated with the event.
+
+    .. deprecated::
+       Stops being emitted when legacy access code lifecycle retirement and the new access code lifecycle are both enabled for the workspace. Use ``access_code.issued`` instead, or the change events for an update.
+    """
 
     access_code_id: str
     code: str
@@ -696,7 +708,11 @@ class AccessCodeRemovedFromDeviceEvent:
 
     :ivar occurred_at: Date and time at which the event occurred.
 
-    :ivar workspace_id: ID of the workspace associated with the event."""
+    :ivar workspace_id: ID of the workspace associated with the event.
+
+    .. deprecated::
+       Stops being emitted when legacy access code lifecycle retirement and the new access code lifecycle are both enabled for the workspace. Use ``access_code.deleted`` to learn that the access code was deleted. A deleted access code is not always removed from the device.
+    """
 
     access_code_id: str
     connected_account_custom_metadata: Optional[Dict[str, Union[str, bool]]]
@@ -765,7 +781,11 @@ class AccessCodeDelayInSettingOnDeviceEvent:
 
     :ivar occurred_at: Date and time at which the event occurred.
 
-    :ivar workspace_id: ID of the workspace associated with the event."""
+    :ivar workspace_id: ID of the workspace associated with the event.
+
+    .. deprecated::
+       Stops being emitted when legacy access code lifecycle retirement and the new access code lifecycle are both enabled for the workspace. Use ``access_code.delay_in_issuing`` instead, or ``access_code.failed_to_update`` for an update.
+    """
 
     @dataclass
     class AccessCodeErrors(ResourceMapping):
@@ -1000,7 +1020,11 @@ class AccessCodeFailedToSetOnDeviceEvent:
 
     :ivar occurred_at: Date and time at which the event occurred.
 
-    :ivar workspace_id: ID of the workspace associated with the event."""
+    :ivar workspace_id: ID of the workspace associated with the event.
+
+    .. deprecated::
+       Stops being emitted when legacy access code lifecycle retirement and the new access code lifecycle are both enabled for the workspace. Use ``access_code.failed_to_issue`` instead, or ``access_code.failed_to_update`` for an update.
+    """
 
     @dataclass
     class AccessCodeErrors(ResourceMapping):
@@ -1194,6 +1218,1079 @@ class AccessCodeFailedToSetOnDeviceEvent:
             event_description=d.get("event_description", None),
             event_id=d.get("event_id", None),
             event_type=d.get("event_type", None),
+            occurred_at=d.get("occurred_at", None),
+            workspace_id=d.get("workspace_id", None),
+        )
+
+
+@dataclass
+class AccessCodeIssuedEvent:
+    """An `access code <https://www.seam.co/docs/low-level-apis/smart-locks/access-codes>`_ was issued.
+
+    :ivar access_code_id: ID of the affected access code.
+
+    :ivar code: Code for the affected access code.
+
+    :ivar connected_account_custom_metadata: Custom metadata of the connected account, present when connected_account_id is provided.
+
+    :ivar connected_account_id: ID of the connected account associated with the affected access code.
+
+    :ivar created_at: Date and time at which the event was created.
+
+    :ivar device_custom_metadata: Custom metadata of the device, present when device_id is provided.
+
+    :ivar device_id: ID of the device associated with the affected access code.
+
+    :ivar event_description: Human-readable description of the event. Persisted when the event is created (so the creating code, including a provider, can supply a tailored description) and otherwise derived from the event.
+
+    :ivar event_id: ID of the event.
+
+    :ivar event_type:
+
+    :ivar occurred_at: Date and time at which the event occurred.
+
+    :ivar workspace_id: ID of the workspace associated with the event."""
+
+    access_code_id: str
+    code: str
+    connected_account_custom_metadata: Optional[Dict[str, Union[str, bool]]]
+    connected_account_id: str
+    created_at: str
+    device_custom_metadata: Optional[Dict[str, Union[str, bool]]]
+    device_id: str
+    event_description: str
+    event_id: str
+    event_type: Literal["access_code.issued"]
+    occurred_at: str
+    workspace_id: str
+
+    @classmethod
+    def from_dict(cls, d: Any):
+        return cls(
+            access_code_id=d.get("access_code_id", None),
+            code=d.get("code", None),
+            connected_account_custom_metadata=DeepAttrDict(
+                d.get("connected_account_custom_metadata", None)
+            ),
+            connected_account_id=d.get("connected_account_id", None),
+            created_at=d.get("created_at", None),
+            device_custom_metadata=DeepAttrDict(d.get("device_custom_metadata", None)),
+            device_id=d.get("device_id", None),
+            event_description=d.get("event_description", None),
+            event_id=d.get("event_id", None),
+            event_type=d.get("event_type", None),
+            occurred_at=d.get("occurred_at", None),
+            workspace_id=d.get("workspace_id", None),
+        )
+
+
+@dataclass
+class AccessCodeDelayInIssuingEvent:
+    """Seam has not yet issued this `access code <https://www.seam.co/docs/low-level-apis/smart-locks/access-codes>`_, even though its start time is approaching, so access may not be ready when the recipient arrives. Seam is still attempting to issue it, and the accompanying ``delay_in_issuing`` warning clears automatically once issuance succeeds.
+
+    :ivar access_code_errors: Errors associated with the access code.
+
+    :ivar access_code_id: ID of the affected access code.
+
+    :ivar access_code_warnings: Warnings associated with the access code.
+
+    :ivar connected_account_custom_metadata: Custom metadata of the connected account, present when connected_account_id is provided.
+
+    :ivar connected_account_errors: Errors associated with the connected account.
+
+    :ivar connected_account_id: ID of the connected account associated with the affected access code.
+
+    :ivar connected_account_warnings: Warnings associated with the connected account.
+
+    :ivar created_at: Date and time at which the event was created.
+
+    :ivar device_custom_metadata: Custom metadata of the device, present when device_id is provided.
+
+    :ivar device_errors: Errors associated with the device.
+
+    :ivar device_id: ID of the device associated with the affected access code.
+
+    :ivar device_warnings: Warnings associated with the device.
+
+    :ivar event_description: Human-readable description of the event. Persisted when the event is created (so the creating code, including a provider, can supply a tailored description) and otherwise derived from the event.
+
+    :ivar event_id: ID of the event.
+
+    :ivar event_type:
+
+    :ivar occurred_at: Date and time at which the event occurred.
+
+    :ivar workspace_id: ID of the workspace associated with the event."""
+
+    @dataclass
+    class AccessCodeErrors(ResourceMapping):
+        """Errors associated with the access code.
+
+        :ivar created_at: Date and time at which Seam created the error.
+
+        :ivar error_code: Unique identifier of the type of error. Enables quick recognition and categorization of the issue.
+
+        :ivar message: Detailed description of the error. Provides insights into the issue and potentially how to rectify it.
+        """
+
+        created_at: str
+        error_code: str
+        message: str
+
+        @classmethod
+        def from_dict(cls, d: Any):
+            return cls(
+                created_at=d.get("created_at", None),
+                error_code=d.get("error_code", None),
+                message=d.get("message", None),
+            )
+
+    @dataclass
+    class AccessCodeWarnings(ResourceMapping):
+        """Warnings associated with the access code.
+
+        :ivar created_at: Date and time at which Seam created the warning.
+
+        :ivar message: Detailed description of the warning. Provides insights into the issue and potentially how to rectify it.
+
+        :ivar warning_code: Unique identifier of the type of warning. Enables quick recognition and categorization of the issue.
+        """
+
+        created_at: str
+        message: str
+        warning_code: str
+
+        @classmethod
+        def from_dict(cls, d: Any):
+            return cls(
+                created_at=d.get("created_at", None),
+                message=d.get("message", None),
+                warning_code=d.get("warning_code", None),
+            )
+
+    @dataclass
+    class ConnectedAccountErrors(ResourceMapping):
+        """Errors associated with the connected account.
+
+        :ivar created_at: Date and time at which Seam created the error.
+
+        :ivar error_code: Unique identifier of the type of error. Enables quick recognition and categorization of the issue.
+
+        :ivar message: Detailed description of the error. Provides insights into the issue and potentially how to rectify it.
+        """
+
+        created_at: str
+        error_code: str
+        message: str
+
+        @classmethod
+        def from_dict(cls, d: Any):
+            return cls(
+                created_at=d.get("created_at", None),
+                error_code=d.get("error_code", None),
+                message=d.get("message", None),
+            )
+
+    @dataclass
+    class ConnectedAccountWarnings(ResourceMapping):
+        """Warnings associated with the connected account.
+
+        :ivar created_at: Date and time at which Seam created the warning.
+
+        :ivar message: Detailed description of the warning. Provides insights into the issue and potentially how to rectify it.
+
+        :ivar warning_code: Unique identifier of the type of warning. Enables quick recognition and categorization of the issue.
+        """
+
+        created_at: str
+        message: str
+        warning_code: str
+
+        @classmethod
+        def from_dict(cls, d: Any):
+            return cls(
+                created_at=d.get("created_at", None),
+                message=d.get("message", None),
+                warning_code=d.get("warning_code", None),
+            )
+
+    @dataclass
+    class DeviceErrors(ResourceMapping):
+        """Errors associated with the device.
+
+        :ivar created_at: Date and time at which Seam created the error.
+
+        :ivar error_code: Unique identifier of the type of error. Enables quick recognition and categorization of the issue.
+
+        :ivar message: Detailed description of the error. Provides insights into the issue and potentially how to rectify it.
+        """
+
+        created_at: str
+        error_code: str
+        message: str
+
+        @classmethod
+        def from_dict(cls, d: Any):
+            return cls(
+                created_at=d.get("created_at", None),
+                error_code=d.get("error_code", None),
+                message=d.get("message", None),
+            )
+
+    @dataclass
+    class DeviceWarnings(ResourceMapping):
+        """Warnings associated with the device.
+
+        :ivar created_at: Date and time at which Seam created the warning.
+
+        :ivar message: Detailed description of the warning. Provides insights into the issue and potentially how to rectify it.
+
+        :ivar warning_code: Unique identifier of the type of warning. Enables quick recognition and categorization of the issue.
+        """
+
+        created_at: str
+        message: str
+        warning_code: str
+
+        @classmethod
+        def from_dict(cls, d: Any):
+            return cls(
+                created_at=d.get("created_at", None),
+                message=d.get("message", None),
+                warning_code=d.get("warning_code", None),
+            )
+
+    access_code_errors: List[AccessCodeErrors]
+    access_code_id: str
+    access_code_warnings: List[AccessCodeWarnings]
+    connected_account_custom_metadata: Optional[Dict[str, Union[str, bool]]]
+    connected_account_errors: List[ConnectedAccountErrors]
+    connected_account_id: str
+    connected_account_warnings: List[ConnectedAccountWarnings]
+    created_at: str
+    device_custom_metadata: Optional[Dict[str, Union[str, bool]]]
+    device_errors: List[DeviceErrors]
+    device_id: str
+    device_warnings: List[DeviceWarnings]
+    event_description: str
+    event_id: str
+    event_type: Literal["access_code.delay_in_issuing"]
+    occurred_at: str
+    workspace_id: str
+
+    @classmethod
+    def from_dict(cls, d: Any):
+        return cls(
+            access_code_errors=[
+                cls.AccessCodeErrors.from_dict(i)
+                for i in d.get("access_code_errors") or []
+            ],
+            access_code_id=d.get("access_code_id", None),
+            access_code_warnings=[
+                cls.AccessCodeWarnings.from_dict(i)
+                for i in d.get("access_code_warnings") or []
+            ],
+            connected_account_custom_metadata=DeepAttrDict(
+                d.get("connected_account_custom_metadata", None)
+            ),
+            connected_account_errors=[
+                cls.ConnectedAccountErrors.from_dict(i)
+                for i in d.get("connected_account_errors") or []
+            ],
+            connected_account_id=d.get("connected_account_id", None),
+            connected_account_warnings=[
+                cls.ConnectedAccountWarnings.from_dict(i)
+                for i in d.get("connected_account_warnings") or []
+            ],
+            created_at=d.get("created_at", None),
+            device_custom_metadata=DeepAttrDict(d.get("device_custom_metadata", None)),
+            device_errors=[
+                cls.DeviceErrors.from_dict(i) for i in d.get("device_errors") or []
+            ],
+            device_id=d.get("device_id", None),
+            device_warnings=[
+                cls.DeviceWarnings.from_dict(i) for i in d.get("device_warnings") or []
+            ],
+            event_description=d.get("event_description", None),
+            event_id=d.get("event_id", None),
+            event_type=d.get("event_type", None),
+            occurred_at=d.get("occurred_at", None),
+            workspace_id=d.get("workspace_id", None),
+        )
+
+
+@dataclass
+class AccessCodeFailedToIssueEvent:
+    """Seam was unable to issue this `access code <https://www.seam.co/docs/low-level-apis/smart-locks/access-codes>`_ before its start time, so the recipient may be unable to unlock the device. This usually points to a problem that needs attention, such as an offline or disconnected device. The accompanying ``failed_to_issue`` error clears automatically if the access code is eventually issued.
+
+    :ivar access_code_errors: Errors associated with the access code.
+
+    :ivar access_code_id: ID of the affected access code.
+
+    :ivar access_code_warnings: Warnings associated with the access code.
+
+    :ivar connected_account_custom_metadata: Custom metadata of the connected account, present when connected_account_id is provided.
+
+    :ivar connected_account_errors: Errors associated with the connected account.
+
+    :ivar connected_account_id: ID of the connected account associated with the affected access code.
+
+    :ivar connected_account_warnings: Warnings associated with the connected account.
+
+    :ivar created_at: Date and time at which the event was created.
+
+    :ivar device_custom_metadata: Custom metadata of the device, present when device_id is provided.
+
+    :ivar device_errors: Errors associated with the device.
+
+    :ivar device_id: ID of the device associated with the affected access code.
+
+    :ivar device_warnings: Warnings associated with the device.
+
+    :ivar event_description: Human-readable description of the event. Persisted when the event is created (so the creating code, including a provider, can supply a tailored description) and otherwise derived from the event.
+
+    :ivar event_id: ID of the event.
+
+    :ivar event_type:
+
+    :ivar occurred_at: Date and time at which the event occurred.
+
+    :ivar workspace_id: ID of the workspace associated with the event."""
+
+    @dataclass
+    class AccessCodeErrors(ResourceMapping):
+        """Errors associated with the access code.
+
+        :ivar created_at: Date and time at which Seam created the error.
+
+        :ivar error_code: Unique identifier of the type of error. Enables quick recognition and categorization of the issue.
+
+        :ivar message: Detailed description of the error. Provides insights into the issue and potentially how to rectify it.
+        """
+
+        created_at: str
+        error_code: str
+        message: str
+
+        @classmethod
+        def from_dict(cls, d: Any):
+            return cls(
+                created_at=d.get("created_at", None),
+                error_code=d.get("error_code", None),
+                message=d.get("message", None),
+            )
+
+    @dataclass
+    class AccessCodeWarnings(ResourceMapping):
+        """Warnings associated with the access code.
+
+        :ivar created_at: Date and time at which Seam created the warning.
+
+        :ivar message: Detailed description of the warning. Provides insights into the issue and potentially how to rectify it.
+
+        :ivar warning_code: Unique identifier of the type of warning. Enables quick recognition and categorization of the issue.
+        """
+
+        created_at: str
+        message: str
+        warning_code: str
+
+        @classmethod
+        def from_dict(cls, d: Any):
+            return cls(
+                created_at=d.get("created_at", None),
+                message=d.get("message", None),
+                warning_code=d.get("warning_code", None),
+            )
+
+    @dataclass
+    class ConnectedAccountErrors(ResourceMapping):
+        """Errors associated with the connected account.
+
+        :ivar created_at: Date and time at which Seam created the error.
+
+        :ivar error_code: Unique identifier of the type of error. Enables quick recognition and categorization of the issue.
+
+        :ivar message: Detailed description of the error. Provides insights into the issue and potentially how to rectify it.
+        """
+
+        created_at: str
+        error_code: str
+        message: str
+
+        @classmethod
+        def from_dict(cls, d: Any):
+            return cls(
+                created_at=d.get("created_at", None),
+                error_code=d.get("error_code", None),
+                message=d.get("message", None),
+            )
+
+    @dataclass
+    class ConnectedAccountWarnings(ResourceMapping):
+        """Warnings associated with the connected account.
+
+        :ivar created_at: Date and time at which Seam created the warning.
+
+        :ivar message: Detailed description of the warning. Provides insights into the issue and potentially how to rectify it.
+
+        :ivar warning_code: Unique identifier of the type of warning. Enables quick recognition and categorization of the issue.
+        """
+
+        created_at: str
+        message: str
+        warning_code: str
+
+        @classmethod
+        def from_dict(cls, d: Any):
+            return cls(
+                created_at=d.get("created_at", None),
+                message=d.get("message", None),
+                warning_code=d.get("warning_code", None),
+            )
+
+    @dataclass
+    class DeviceErrors(ResourceMapping):
+        """Errors associated with the device.
+
+        :ivar created_at: Date and time at which Seam created the error.
+
+        :ivar error_code: Unique identifier of the type of error. Enables quick recognition and categorization of the issue.
+
+        :ivar message: Detailed description of the error. Provides insights into the issue and potentially how to rectify it.
+        """
+
+        created_at: str
+        error_code: str
+        message: str
+
+        @classmethod
+        def from_dict(cls, d: Any):
+            return cls(
+                created_at=d.get("created_at", None),
+                error_code=d.get("error_code", None),
+                message=d.get("message", None),
+            )
+
+    @dataclass
+    class DeviceWarnings(ResourceMapping):
+        """Warnings associated with the device.
+
+        :ivar created_at: Date and time at which Seam created the warning.
+
+        :ivar message: Detailed description of the warning. Provides insights into the issue and potentially how to rectify it.
+
+        :ivar warning_code: Unique identifier of the type of warning. Enables quick recognition and categorization of the issue.
+        """
+
+        created_at: str
+        message: str
+        warning_code: str
+
+        @classmethod
+        def from_dict(cls, d: Any):
+            return cls(
+                created_at=d.get("created_at", None),
+                message=d.get("message", None),
+                warning_code=d.get("warning_code", None),
+            )
+
+    access_code_errors: List[AccessCodeErrors]
+    access_code_id: str
+    access_code_warnings: List[AccessCodeWarnings]
+    connected_account_custom_metadata: Optional[Dict[str, Union[str, bool]]]
+    connected_account_errors: List[ConnectedAccountErrors]
+    connected_account_id: str
+    connected_account_warnings: List[ConnectedAccountWarnings]
+    created_at: str
+    device_custom_metadata: Optional[Dict[str, Union[str, bool]]]
+    device_errors: List[DeviceErrors]
+    device_id: str
+    device_warnings: List[DeviceWarnings]
+    event_description: str
+    event_id: str
+    event_type: Literal["access_code.failed_to_issue"]
+    occurred_at: str
+    workspace_id: str
+
+    @classmethod
+    def from_dict(cls, d: Any):
+        return cls(
+            access_code_errors=[
+                cls.AccessCodeErrors.from_dict(i)
+                for i in d.get("access_code_errors") or []
+            ],
+            access_code_id=d.get("access_code_id", None),
+            access_code_warnings=[
+                cls.AccessCodeWarnings.from_dict(i)
+                for i in d.get("access_code_warnings") or []
+            ],
+            connected_account_custom_metadata=DeepAttrDict(
+                d.get("connected_account_custom_metadata", None)
+            ),
+            connected_account_errors=[
+                cls.ConnectedAccountErrors.from_dict(i)
+                for i in d.get("connected_account_errors") or []
+            ],
+            connected_account_id=d.get("connected_account_id", None),
+            connected_account_warnings=[
+                cls.ConnectedAccountWarnings.from_dict(i)
+                for i in d.get("connected_account_warnings") or []
+            ],
+            created_at=d.get("created_at", None),
+            device_custom_metadata=DeepAttrDict(d.get("device_custom_metadata", None)),
+            device_errors=[
+                cls.DeviceErrors.from_dict(i) for i in d.get("device_errors") or []
+            ],
+            device_id=d.get("device_id", None),
+            device_warnings=[
+                cls.DeviceWarnings.from_dict(i) for i in d.get("device_warnings") or []
+            ],
+            event_description=d.get("event_description", None),
+            event_id=d.get("event_id", None),
+            event_type=d.get("event_type", None),
+            occurred_at=d.get("occurred_at", None),
+            workspace_id=d.get("workspace_id", None),
+        )
+
+
+@dataclass
+class AccessCodeFailedToUpdateEvent:
+    """Seam was unable to apply this `access code <https://www.seam.co/docs/low-level-apis/smart-locks/access-codes>`_'s requested update to the device, so the code on the device does not match its requested state. Seam keeps retrying, and the accompanying ``failed_to_update`` error clears automatically once the update is applied.
+
+    :ivar access_code_errors: Errors associated with the access code.
+
+    :ivar access_code_id: ID of the affected access code.
+
+    :ivar access_code_warnings: Warnings associated with the access code.
+
+    :ivar connected_account_custom_metadata: Custom metadata of the connected account, present when connected_account_id is provided.
+
+    :ivar connected_account_errors: Errors associated with the connected account.
+
+    :ivar connected_account_id: ID of the connected account associated with the affected access code.
+
+    :ivar connected_account_warnings: Warnings associated with the connected account.
+
+    :ivar created_at: Date and time at which the event was created.
+
+    :ivar device_custom_metadata: Custom metadata of the device, present when device_id is provided.
+
+    :ivar device_errors: Errors associated with the device.
+
+    :ivar device_id: ID of the device associated with the affected access code.
+
+    :ivar device_warnings: Warnings associated with the device.
+
+    :ivar event_description: Human-readable description of the event. Persisted when the event is created (so the creating code, including a provider, can supply a tailored description) and otherwise derived from the event.
+
+    :ivar event_id: ID of the event.
+
+    :ivar event_type:
+
+    :ivar occurred_at: Date and time at which the event occurred.
+
+    :ivar workspace_id: ID of the workspace associated with the event."""
+
+    @dataclass
+    class AccessCodeErrors(ResourceMapping):
+        """Errors associated with the access code.
+
+        :ivar created_at: Date and time at which Seam created the error.
+
+        :ivar error_code: Unique identifier of the type of error. Enables quick recognition and categorization of the issue.
+
+        :ivar message: Detailed description of the error. Provides insights into the issue and potentially how to rectify it.
+        """
+
+        created_at: str
+        error_code: str
+        message: str
+
+        @classmethod
+        def from_dict(cls, d: Any):
+            return cls(
+                created_at=d.get("created_at", None),
+                error_code=d.get("error_code", None),
+                message=d.get("message", None),
+            )
+
+    @dataclass
+    class AccessCodeWarnings(ResourceMapping):
+        """Warnings associated with the access code.
+
+        :ivar created_at: Date and time at which Seam created the warning.
+
+        :ivar message: Detailed description of the warning. Provides insights into the issue and potentially how to rectify it.
+
+        :ivar warning_code: Unique identifier of the type of warning. Enables quick recognition and categorization of the issue.
+        """
+
+        created_at: str
+        message: str
+        warning_code: str
+
+        @classmethod
+        def from_dict(cls, d: Any):
+            return cls(
+                created_at=d.get("created_at", None),
+                message=d.get("message", None),
+                warning_code=d.get("warning_code", None),
+            )
+
+    @dataclass
+    class ConnectedAccountErrors(ResourceMapping):
+        """Errors associated with the connected account.
+
+        :ivar created_at: Date and time at which Seam created the error.
+
+        :ivar error_code: Unique identifier of the type of error. Enables quick recognition and categorization of the issue.
+
+        :ivar message: Detailed description of the error. Provides insights into the issue and potentially how to rectify it.
+        """
+
+        created_at: str
+        error_code: str
+        message: str
+
+        @classmethod
+        def from_dict(cls, d: Any):
+            return cls(
+                created_at=d.get("created_at", None),
+                error_code=d.get("error_code", None),
+                message=d.get("message", None),
+            )
+
+    @dataclass
+    class ConnectedAccountWarnings(ResourceMapping):
+        """Warnings associated with the connected account.
+
+        :ivar created_at: Date and time at which Seam created the warning.
+
+        :ivar message: Detailed description of the warning. Provides insights into the issue and potentially how to rectify it.
+
+        :ivar warning_code: Unique identifier of the type of warning. Enables quick recognition and categorization of the issue.
+        """
+
+        created_at: str
+        message: str
+        warning_code: str
+
+        @classmethod
+        def from_dict(cls, d: Any):
+            return cls(
+                created_at=d.get("created_at", None),
+                message=d.get("message", None),
+                warning_code=d.get("warning_code", None),
+            )
+
+    @dataclass
+    class DeviceErrors(ResourceMapping):
+        """Errors associated with the device.
+
+        :ivar created_at: Date and time at which Seam created the error.
+
+        :ivar error_code: Unique identifier of the type of error. Enables quick recognition and categorization of the issue.
+
+        :ivar message: Detailed description of the error. Provides insights into the issue and potentially how to rectify it.
+        """
+
+        created_at: str
+        error_code: str
+        message: str
+
+        @classmethod
+        def from_dict(cls, d: Any):
+            return cls(
+                created_at=d.get("created_at", None),
+                error_code=d.get("error_code", None),
+                message=d.get("message", None),
+            )
+
+    @dataclass
+    class DeviceWarnings(ResourceMapping):
+        """Warnings associated with the device.
+
+        :ivar created_at: Date and time at which Seam created the warning.
+
+        :ivar message: Detailed description of the warning. Provides insights into the issue and potentially how to rectify it.
+
+        :ivar warning_code: Unique identifier of the type of warning. Enables quick recognition and categorization of the issue.
+        """
+
+        created_at: str
+        message: str
+        warning_code: str
+
+        @classmethod
+        def from_dict(cls, d: Any):
+            return cls(
+                created_at=d.get("created_at", None),
+                message=d.get("message", None),
+                warning_code=d.get("warning_code", None),
+            )
+
+    access_code_errors: List[AccessCodeErrors]
+    access_code_id: str
+    access_code_warnings: List[AccessCodeWarnings]
+    connected_account_custom_metadata: Optional[Dict[str, Union[str, bool]]]
+    connected_account_errors: List[ConnectedAccountErrors]
+    connected_account_id: str
+    connected_account_warnings: List[ConnectedAccountWarnings]
+    created_at: str
+    device_custom_metadata: Optional[Dict[str, Union[str, bool]]]
+    device_errors: List[DeviceErrors]
+    device_id: str
+    device_warnings: List[DeviceWarnings]
+    event_description: str
+    event_id: str
+    event_type: Literal["access_code.failed_to_update"]
+    occurred_at: str
+    workspace_id: str
+
+    @classmethod
+    def from_dict(cls, d: Any):
+        return cls(
+            access_code_errors=[
+                cls.AccessCodeErrors.from_dict(i)
+                for i in d.get("access_code_errors") or []
+            ],
+            access_code_id=d.get("access_code_id", None),
+            access_code_warnings=[
+                cls.AccessCodeWarnings.from_dict(i)
+                for i in d.get("access_code_warnings") or []
+            ],
+            connected_account_custom_metadata=DeepAttrDict(
+                d.get("connected_account_custom_metadata", None)
+            ),
+            connected_account_errors=[
+                cls.ConnectedAccountErrors.from_dict(i)
+                for i in d.get("connected_account_errors") or []
+            ],
+            connected_account_id=d.get("connected_account_id", None),
+            connected_account_warnings=[
+                cls.ConnectedAccountWarnings.from_dict(i)
+                for i in d.get("connected_account_warnings") or []
+            ],
+            created_at=d.get("created_at", None),
+            device_custom_metadata=DeepAttrDict(d.get("device_custom_metadata", None)),
+            device_errors=[
+                cls.DeviceErrors.from_dict(i) for i in d.get("device_errors") or []
+            ],
+            device_id=d.get("device_id", None),
+            device_warnings=[
+                cls.DeviceWarnings.from_dict(i) for i in d.get("device_warnings") or []
+            ],
+            event_description=d.get("event_description", None),
+            event_id=d.get("event_id", None),
+            event_type=d.get("event_type", None),
+            occurred_at=d.get("occurred_at", None),
+            workspace_id=d.get("workspace_id", None),
+        )
+
+
+@dataclass
+class AccessCodeFailedToRevertExternalModificationsEvent:
+    """Seam was unable to revert changes made outside Seam to an `access code <https://www.seam.co/docs/low-level-apis/smart-locks/access-codes>`_ that does not allow external modifications, so the code on the device does not match its requested state. Seam keeps retrying, and the accompanying ``failed_to_revert_external_modifications`` error clears automatically once the device matches.
+
+    :ivar access_code_errors: Errors associated with the access code.
+
+    :ivar access_code_id: ID of the affected access code.
+
+    :ivar access_code_warnings: Warnings associated with the access code.
+
+    :ivar connected_account_custom_metadata: Custom metadata of the connected account, present when connected_account_id is provided.
+
+    :ivar connected_account_errors: Errors associated with the connected account.
+
+    :ivar connected_account_id: ID of the connected account associated with the affected access code.
+
+    :ivar connected_account_warnings: Warnings associated with the connected account.
+
+    :ivar created_at: Date and time at which the event was created.
+
+    :ivar device_custom_metadata: Custom metadata of the device, present when device_id is provided.
+
+    :ivar device_errors: Errors associated with the device.
+
+    :ivar device_id: ID of the device associated with the affected access code.
+
+    :ivar device_warnings: Warnings associated with the device.
+
+    :ivar event_description: Human-readable description of the event. Persisted when the event is created (so the creating code, including a provider, can supply a tailored description) and otherwise derived from the event.
+
+    :ivar event_id: ID of the event.
+
+    :ivar event_type:
+
+    :ivar is_access_code_deactivated_externally: Indicates whether the access code was deactivated outside Seam. The code is still on the device but was disabled or suspended.
+
+    :ivar is_access_code_deleted_externally: Indicates whether the access code was removed from the device outside Seam.
+
+    :ivar modified_from: Values Seam set for the properties that were changed outside Seam. These are the values that should be on the device.
+
+    :ivar modified_to: Values found on the device for the properties that were changed outside Seam.
+
+    :ivar occurred_at: Date and time at which the event occurred.
+
+    :ivar workspace_id: ID of the workspace associated with the event."""
+
+    @dataclass
+    class AccessCodeErrors(ResourceMapping):
+        """Errors associated with the access code.
+
+        :ivar created_at: Date and time at which Seam created the error.
+
+        :ivar error_code: Unique identifier of the type of error. Enables quick recognition and categorization of the issue.
+
+        :ivar message: Detailed description of the error. Provides insights into the issue and potentially how to rectify it.
+        """
+
+        created_at: str
+        error_code: str
+        message: str
+
+        @classmethod
+        def from_dict(cls, d: Any):
+            return cls(
+                created_at=d.get("created_at", None),
+                error_code=d.get("error_code", None),
+                message=d.get("message", None),
+            )
+
+    @dataclass
+    class AccessCodeWarnings(ResourceMapping):
+        """Warnings associated with the access code.
+
+        :ivar created_at: Date and time at which Seam created the warning.
+
+        :ivar message: Detailed description of the warning. Provides insights into the issue and potentially how to rectify it.
+
+        :ivar warning_code: Unique identifier of the type of warning. Enables quick recognition and categorization of the issue.
+        """
+
+        created_at: str
+        message: str
+        warning_code: str
+
+        @classmethod
+        def from_dict(cls, d: Any):
+            return cls(
+                created_at=d.get("created_at", None),
+                message=d.get("message", None),
+                warning_code=d.get("warning_code", None),
+            )
+
+    @dataclass
+    class ConnectedAccountErrors(ResourceMapping):
+        """Errors associated with the connected account.
+
+        :ivar created_at: Date and time at which Seam created the error.
+
+        :ivar error_code: Unique identifier of the type of error. Enables quick recognition and categorization of the issue.
+
+        :ivar message: Detailed description of the error. Provides insights into the issue and potentially how to rectify it.
+        """
+
+        created_at: str
+        error_code: str
+        message: str
+
+        @classmethod
+        def from_dict(cls, d: Any):
+            return cls(
+                created_at=d.get("created_at", None),
+                error_code=d.get("error_code", None),
+                message=d.get("message", None),
+            )
+
+    @dataclass
+    class ConnectedAccountWarnings(ResourceMapping):
+        """Warnings associated with the connected account.
+
+        :ivar created_at: Date and time at which Seam created the warning.
+
+        :ivar message: Detailed description of the warning. Provides insights into the issue and potentially how to rectify it.
+
+        :ivar warning_code: Unique identifier of the type of warning. Enables quick recognition and categorization of the issue.
+        """
+
+        created_at: str
+        message: str
+        warning_code: str
+
+        @classmethod
+        def from_dict(cls, d: Any):
+            return cls(
+                created_at=d.get("created_at", None),
+                message=d.get("message", None),
+                warning_code=d.get("warning_code", None),
+            )
+
+    @dataclass
+    class DeviceErrors(ResourceMapping):
+        """Errors associated with the device.
+
+        :ivar created_at: Date and time at which Seam created the error.
+
+        :ivar error_code: Unique identifier of the type of error. Enables quick recognition and categorization of the issue.
+
+        :ivar message: Detailed description of the error. Provides insights into the issue and potentially how to rectify it.
+        """
+
+        created_at: str
+        error_code: str
+        message: str
+
+        @classmethod
+        def from_dict(cls, d: Any):
+            return cls(
+                created_at=d.get("created_at", None),
+                error_code=d.get("error_code", None),
+                message=d.get("message", None),
+            )
+
+    @dataclass
+    class DeviceWarnings(ResourceMapping):
+        """Warnings associated with the device.
+
+        :ivar created_at: Date and time at which Seam created the warning.
+
+        :ivar message: Detailed description of the warning. Provides insights into the issue and potentially how to rectify it.
+
+        :ivar warning_code: Unique identifier of the type of warning. Enables quick recognition and categorization of the issue.
+        """
+
+        created_at: str
+        message: str
+        warning_code: str
+
+        @classmethod
+        def from_dict(cls, d: Any):
+            return cls(
+                created_at=d.get("created_at", None),
+                message=d.get("message", None),
+                warning_code=d.get("warning_code", None),
+            )
+
+    @dataclass
+    class ModifiedFrom(ResourceMapping):
+        """Values Seam set for the properties that were changed outside Seam. These are the values that should be on the device.
+
+        :ivar code: PIN code.
+
+        :ivar ends_at: End time.
+
+        :ivar starts_at: Start time."""
+
+        code: Optional[str]
+        ends_at: Optional[str]
+        starts_at: Optional[str]
+
+        @classmethod
+        def from_dict(cls, d: Any):
+            return cls(
+                code=d.get("code", None),
+                ends_at=d.get("ends_at", None),
+                starts_at=d.get("starts_at", None),
+            )
+
+    @dataclass
+    class ModifiedTo(ResourceMapping):
+        """Values found on the device for the properties that were changed outside Seam.
+
+        :ivar code: PIN code.
+
+        :ivar ends_at: End time.
+
+        :ivar starts_at: Start time."""
+
+        code: Optional[str]
+        ends_at: Optional[str]
+        starts_at: Optional[str]
+
+        @classmethod
+        def from_dict(cls, d: Any):
+            return cls(
+                code=d.get("code", None),
+                ends_at=d.get("ends_at", None),
+                starts_at=d.get("starts_at", None),
+            )
+
+    access_code_errors: List[AccessCodeErrors]
+    access_code_id: str
+    access_code_warnings: List[AccessCodeWarnings]
+    connected_account_custom_metadata: Optional[Dict[str, Union[str, bool]]]
+    connected_account_errors: List[ConnectedAccountErrors]
+    connected_account_id: str
+    connected_account_warnings: List[ConnectedAccountWarnings]
+    created_at: str
+    device_custom_metadata: Optional[Dict[str, Union[str, bool]]]
+    device_errors: List[DeviceErrors]
+    device_id: str
+    device_warnings: List[DeviceWarnings]
+    event_description: str
+    event_id: str
+    event_type: Literal["access_code.failed_to_revert_external_modifications"]
+    is_access_code_deactivated_externally: Optional[bool]
+    is_access_code_deleted_externally: Optional[bool]
+    modified_from: Optional[ModifiedFrom]
+    modified_to: Optional[ModifiedTo]
+    occurred_at: str
+    workspace_id: str
+
+    @classmethod
+    def from_dict(cls, d: Any):
+        return cls(
+            access_code_errors=[
+                cls.AccessCodeErrors.from_dict(i)
+                for i in d.get("access_code_errors") or []
+            ],
+            access_code_id=d.get("access_code_id", None),
+            access_code_warnings=[
+                cls.AccessCodeWarnings.from_dict(i)
+                for i in d.get("access_code_warnings") or []
+            ],
+            connected_account_custom_metadata=DeepAttrDict(
+                d.get("connected_account_custom_metadata", None)
+            ),
+            connected_account_errors=[
+                cls.ConnectedAccountErrors.from_dict(i)
+                for i in d.get("connected_account_errors") or []
+            ],
+            connected_account_id=d.get("connected_account_id", None),
+            connected_account_warnings=[
+                cls.ConnectedAccountWarnings.from_dict(i)
+                for i in d.get("connected_account_warnings") or []
+            ],
+            created_at=d.get("created_at", None),
+            device_custom_metadata=DeepAttrDict(d.get("device_custom_metadata", None)),
+            device_errors=[
+                cls.DeviceErrors.from_dict(i) for i in d.get("device_errors") or []
+            ],
+            device_id=d.get("device_id", None),
+            device_warnings=[
+                cls.DeviceWarnings.from_dict(i) for i in d.get("device_warnings") or []
+            ],
+            event_description=d.get("event_description", None),
+            event_id=d.get("event_id", None),
+            event_type=d.get("event_type", None),
+            is_access_code_deactivated_externally=d.get(
+                "is_access_code_deactivated_externally", None
+            ),
+            is_access_code_deleted_externally=d.get(
+                "is_access_code_deleted_externally", None
+            ),
+            modified_from=(
+                cls.ModifiedFrom.from_dict(d.get("modified_from"))
+                if d.get("modified_from") is not None
+                else None
+            ),
+            modified_to=(
+                cls.ModifiedTo.from_dict(d.get("modified_to"))
+                if d.get("modified_to") is not None
+                else None
+            ),
             occurred_at=d.get("occurred_at", None),
             workspace_id=d.get("workspace_id", None),
         )
@@ -1538,8 +2635,7 @@ class AccessCodeDelayInRemovingFromDeviceEvent:
     :ivar workspace_id: ID of the workspace associated with the event.
 
     .. deprecated::
-       Seam no longer emits this event. Use ``access_code.failed_to_remove_from_device`` instead.
-    """
+       Seam no longer emits this event. Use ``access_code.failed_to_delete`` instead."""
 
     @dataclass
     class AccessCodeErrors(ResourceMapping):
@@ -1774,7 +2870,11 @@ class AccessCodeFailedToRemoveFromDeviceEvent:
 
     :ivar occurred_at: Date and time at which the event occurred.
 
-    :ivar workspace_id: ID of the workspace associated with the event."""
+    :ivar workspace_id: ID of the workspace associated with the event.
+
+    .. deprecated::
+       Stops being emitted when legacy access code lifecycle retirement and the new access code lifecycle are both enabled for the workspace. Use ``access_code.failed_to_delete`` instead.
+    """
 
     @dataclass
     class AccessCodeErrors(ResourceMapping):
@@ -8361,6 +9461,8 @@ class CameraActivatedEvent:
 
     :ivar customer_key: The customer key associated with the device, if any.
 
+    :ivar detected_objects: Unique objects detected by the camera. Omitted when no recognized object type was detected.
+
     :ivar device_custom_metadata: Custom metadata of the device, present when device_id is provided.
 
     :ivar device_id: ID of the affected device.
@@ -8377,8 +9479,6 @@ class CameraActivatedEvent:
 
     :ivar media_ids: IDs of the media, such as a video clip and a thumbnail image, captured for this activation. Use ``/media/get`` to retrieve each one.
 
-    :ivar motion_sub_type: Sub-type of motion detected, if available.
-
     :ivar occurred_at: Date and time at which the event occurred.
 
     :ivar video_url: URL to a short video clip captured at the time of activation.
@@ -8389,6 +9489,7 @@ class CameraActivatedEvent:
     connected_account_id: str
     created_at: str
     customer_key: Optional[str]
+    detected_objects: Optional[List[Literal["human", "vehicle", "package"]]]
     device_custom_metadata: Optional[Dict[str, Union[str, bool]]]
     device_id: str
     event_description: str
@@ -8397,7 +9498,6 @@ class CameraActivatedEvent:
     image_url: Optional[str]
     is_motion_detected: Optional[bool]
     media_ids: Optional[List[str]]
-    motion_sub_type: Optional[Literal["human", "vehicle", "package", "other"]]
     occurred_at: str
     video_url: Optional[str]
     workspace_id: str
@@ -8411,6 +9511,7 @@ class CameraActivatedEvent:
             connected_account_id=d.get("connected_account_id", None),
             created_at=d.get("created_at", None),
             customer_key=d.get("customer_key", None),
+            detected_objects=d.get("detected_objects", None),
             device_custom_metadata=DeepAttrDict(d.get("device_custom_metadata", None)),
             device_id=d.get("device_id", None),
             event_description=d.get("event_description", None),
@@ -8419,7 +9520,6 @@ class CameraActivatedEvent:
             image_url=d.get("image_url", None),
             is_motion_detected=d.get("is_motion_detected", None),
             media_ids=d.get("media_ids", None),
-            motion_sub_type=d.get("motion_sub_type", None),
             occurred_at=d.get("occurred_at", None),
             video_url=d.get("video_url", None),
             workspace_id=d.get("workspace_id", None),
@@ -8703,6 +9803,11 @@ SeamEvent = Union[
     AccessCodeRemovedFromDeviceEvent,
     AccessCodeDelayInSettingOnDeviceEvent,
     AccessCodeFailedToSetOnDeviceEvent,
+    AccessCodeIssuedEvent,
+    AccessCodeDelayInIssuingEvent,
+    AccessCodeFailedToIssueEvent,
+    AccessCodeFailedToUpdateEvent,
+    AccessCodeFailedToRevertExternalModificationsEvent,
     AccessCodeFailedToDeleteEvent,
     AccessCodeDeletedEvent,
     AccessCodeDelayInRemovingFromDeviceEvent,
@@ -8820,6 +9925,11 @@ _SEAM_EVENT_VARIANTS: Dict[str, Any] = {
     "access_code.removed_from_device": AccessCodeRemovedFromDeviceEvent,
     "access_code.delay_in_setting_on_device": AccessCodeDelayInSettingOnDeviceEvent,
     "access_code.failed_to_set_on_device": AccessCodeFailedToSetOnDeviceEvent,
+    "access_code.issued": AccessCodeIssuedEvent,
+    "access_code.delay_in_issuing": AccessCodeDelayInIssuingEvent,
+    "access_code.failed_to_issue": AccessCodeFailedToIssueEvent,
+    "access_code.failed_to_update": AccessCodeFailedToUpdateEvent,
+    "access_code.failed_to_revert_external_modifications": AccessCodeFailedToRevertExternalModificationsEvent,
     "access_code.failed_to_delete": AccessCodeFailedToDeleteEvent,
     "access_code.deleted": AccessCodeDeletedEvent,
     "access_code.delay_in_removing_from_device": AccessCodeDelayInRemovingFromDeviceEvent,

@@ -217,7 +217,7 @@ class AbstractSpaces(abc.ABC):
 
         :param device_ids: IDs of the devices that you want to set for the space. If specified, this will replace all existing devices.
 
-        :param geolocation: Geographic coordinates of the space. Pass null to clear them. Seam keeps this value until the connected PMS reports different coordinates for the space.
+        :param geolocation: Geographic coordinates of the space. Pass null to clear them. Seam keeps this value until a connector syncs different coordinates for the space.
 
         :param name: Name of the space.
 
@@ -439,7 +439,7 @@ class AbstractAsyncSpaces(abc.ABC):
 
         :param device_ids: IDs of the devices that you want to set for the space. If specified, this will replace all existing devices.
 
-        :param geolocation: Geographic coordinates of the space. Pass null to clear them. Seam keeps this value until the connected PMS reports different coordinates for the space.
+        :param geolocation: Geographic coordinates of the space. Pass null to clear them. Seam keeps this value until a connector syncs different coordinates for the space.
 
         :param name: Name of the space.
 
@@ -822,7 +822,7 @@ class Spaces(AbstractSpaces):
 
         :param device_ids: IDs of the devices that you want to set for the space. If specified, this will replace all existing devices.
 
-        :param geolocation: Geographic coordinates of the space. Pass null to clear them. Seam keeps this value until the connected PMS reports different coordinates for the space.
+        :param geolocation: Geographic coordinates of the space. Pass null to clear them. Seam keeps this value until a connector syncs different coordinates for the space.
 
         :param name: Name of the space.
 
@@ -1225,7 +1225,7 @@ class AsyncSpaces(AbstractAsyncSpaces):
 
         :param device_ids: IDs of the devices that you want to set for the space. If specified, this will replace all existing devices.
 
-        :param geolocation: Geographic coordinates of the space. Pass null to clear them. Seam keeps this value until the connected PMS reports different coordinates for the space.
+        :param geolocation: Geographic coordinates of the space. Pass null to clear them. Seam keeps this value until a connector syncs different coordinates for the space.
 
         :param name: Name of the space.
 

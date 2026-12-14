@@ -49,15 +49,17 @@ class AccessCode:
 
     :ivar is_external_modification_allowed: Deprecated: Use ``allow_external_modifications`` instead.
 
+    :ivar is_issued: Indicates whether the access code has been issued.
+
     :ivar is_managed: Indicates whether Seam manages the access code.
 
     :ivar is_offline_access_code: Indicates whether the access code is intended for use in offline scenarios. If ``true``, this code can be created on a device without a network connection.
 
     :ivar is_one_time_use: Indicates whether the access code can only be used once. If ``true``, the code becomes invalid after the first use.
 
-    :ivar is_scheduled_on_device: Indicates whether the code is set on the device according to a preconfigured schedule.
+    :ivar is_scheduled_on_device: Deprecated: Use ``is_issued`` instead. Indicates whether the code is set on the device according to a preconfigured schedule.
 
-    :ivar is_waiting_for_code_assignment: Indicates whether the access code is waiting for a code assignment.
+    :ivar is_waiting_for_code_assignment: Deprecated: Check whether ``code`` is ``null``. Use ``pending_mutations`` to track outstanding changes. Indicates whether the access code is waiting for a code assignment.
 
     :ivar name: Name of the access code. Enables administrators and users to identify the access code easily, especially when there are numerous access codes. Note that the name provided on Seam is used to identify the code on Seam and is not necessarily the name that will appear in the lock provider's app or on the device. This is because lock providers may have constraints on names, such as length, uniqueness, or characters that can be used. In addition, some lock providers may break down names into components such as ``first_name`` and ``last_name``. To provide a consistent experience, Seam identifies the code on Seam by its name but may modify the name that appears on the lock provider's app or on the device. For example, Seam may add additional characters or truncate the name to meet provider constraints. To help your users identify codes set by Seam, Seam provides the name exactly as it appears on the lock provider's app or on the device as a separate property called ``appearance``. This is an object with a ``name`` property and, optionally, ``first_name`` and ``last_name`` properties (for providers that break down a name into components).
 
@@ -377,6 +379,60 @@ class AccessCode:
             )
 
     @dataclass
+    class FailedToIssueError(ResourceMapping):
+        """Seam was unable to issue this access code before its start time, so the recipient may be unable to unlock the device. This usually points to a problem that needs attention, such as an offline or disconnected device. This error clears automatically if the access code is eventually issued.
+
+        :ivar created_at: Date and time at which Seam created the error.
+
+        :ivar error_code: Unique identifier of the type of error. Enables quick recognition and categorization of the issue.
+
+        :ivar is_access_code_error: Indicates that this is an access code error.
+
+        :ivar message: Detailed description of the error. Provides insights into the issue and potentially how to rectify it.
+        """
+
+        created_at: Optional[str]
+        error_code: Literal["failed_to_issue"]
+        is_access_code_error: Literal[True]
+        message: str
+
+        @classmethod
+        def from_dict(cls, d: Any):
+            return cls(
+                created_at=d.get("created_at", None),
+                error_code=d.get("error_code", None),
+                is_access_code_error=d.get("is_access_code_error", None),
+                message=d.get("message", None),
+            )
+
+    @dataclass
+    class FailedToUpdateError(ResourceMapping):
+        """Seam was unable to apply this access code's requested update to the device, so the code on the device does not match its requested state. Seam keeps retrying, and this error clears automatically once the update is applied.
+
+        :ivar created_at: Date and time at which Seam created the error.
+
+        :ivar error_code: Unique identifier of the type of error. Enables quick recognition and categorization of the issue.
+
+        :ivar is_access_code_error: Indicates that this is an access code error.
+
+        :ivar message: Detailed description of the error. Provides insights into the issue and potentially how to rectify it.
+        """
+
+        created_at: Optional[str]
+        error_code: Literal["failed_to_update"]
+        is_access_code_error: Literal[True]
+        message: str
+
+        @classmethod
+        def from_dict(cls, d: Any):
+            return cls(
+                created_at=d.get("created_at", None),
+                error_code=d.get("error_code", None),
+                is_access_code_error=d.get("is_access_code_error", None),
+                message=d.get("message", None),
+            )
+
+    @dataclass
     class FailedToDeleteError(ResourceMapping):
         """Seam was unable to remove this access code from the device in time after it was deleted or its ``ends_at`` passed, so the recipient may still be able to unlock the device. Seam keeps trying to delete it, and this error clears automatically once the access code is no longer usable on the device.
 
@@ -391,6 +447,33 @@ class AccessCode:
 
         created_at: Optional[str]
         error_code: Literal["failed_to_delete"]
+        is_access_code_error: Literal[True]
+        message: str
+
+        @classmethod
+        def from_dict(cls, d: Any):
+            return cls(
+                created_at=d.get("created_at", None),
+                error_code=d.get("error_code", None),
+                is_access_code_error=d.get("is_access_code_error", None),
+                message=d.get("message", None),
+            )
+
+    @dataclass
+    class FailedToRevertExternalModificationsError(ResourceMapping):
+        """Seam was unable to revert changes made outside Seam to this access code, which does not allow external modifications, so the code on the device does not match its requested state. Seam keeps retrying, and this error clears automatically once the device matches.
+
+        :ivar created_at: Date and time at which Seam created the error.
+
+        :ivar error_code: Unique identifier of the type of error. Enables quick recognition and categorization of the issue.
+
+        :ivar is_access_code_error: Indicates that this is an access code error.
+
+        :ivar message: Detailed description of the error. Provides insights into the issue and potentially how to rectify it.
+        """
+
+        created_at: Optional[str]
+        error_code: Literal["failed_to_revert_external_modifications"]
         is_access_code_error: Literal[True]
         message: str
 
@@ -1248,6 +1331,29 @@ class AccessCode:
             )
 
     @dataclass
+    class DelayInIssuingWarning(ResourceMapping):
+        """Seam has not yet issued this access code, even though its start time is approaching, so access may not be ready when the recipient arrives. Seam is still attempting to issue it, and this warning clears automatically once issuance succeeds.
+
+        :ivar created_at: Date and time at which Seam created the warning.
+
+        :ivar message: Detailed description of the warning. Provides insights into the issue and potentially how to rectify it.
+
+        :ivar warning_code: Unique identifier of the type of warning. Enables quick recognition and categorization of the issue.
+        """
+
+        created_at: Optional[str]
+        message: str
+        warning_code: Literal["delay_in_issuing"]
+
+        @classmethod
+        def from_dict(cls, d: Any):
+            return cls(
+                created_at=d.get("created_at", None),
+                message=d.get("message", None),
+                warning_code=d.get("warning_code", None),
+            )
+
+    @dataclass
     class ThirdPartyIntegrationDetectedWarning(ResourceMapping):
         """Third-party integration detected that may cause access codes to fail.
 
@@ -1421,7 +1527,10 @@ class AccessCode:
         ConflictingExternalModificationsError,
         AccessCodeInactiveError,
         CodeConstraintsViolatedError,
+        FailedToIssueError,
+        FailedToUpdateError,
         FailedToDeleteError,
+        FailedToRevertExternalModificationsError,
         AccountDisconnectedError,
         SaltoKsSubscriptionLimitExceededError,
         InsufficientPermissionsError,
@@ -1447,7 +1556,10 @@ class AccessCode:
         "conflicting_external_modifications": ConflictingExternalModificationsError,
         "access_code_inactive": AccessCodeInactiveError,
         "code_constraints_violated": CodeConstraintsViolatedError,
+        "failed_to_issue": FailedToIssueError,
+        "failed_to_update": FailedToUpdateError,
         "failed_to_delete": FailedToDeleteError,
+        "failed_to_revert_external_modifications": FailedToRevertExternalModificationsError,
         "account_disconnected": AccountDisconnectedError,
         "salto_ks_subscription_limit_exceeded": SaltoKsSubscriptionLimitExceededError,
         "insufficient_permissions": InsufficientPermissionsError,
@@ -1488,6 +1600,7 @@ class AccessCode:
         ExternalModificationInEffectWarning,
         DelayInSettingOnDeviceWarning,
         DelayInRemovingFromDeviceWarning,
+        DelayInIssuingWarning,
         ThirdPartyIntegrationDetectedWarning,
         IglooAlgopinMustBeUsedWithin24HoursWarning,
         ManagementTransferredWarning,
@@ -1502,6 +1615,7 @@ class AccessCode:
         "external_modification_in_effect": ExternalModificationInEffectWarning,
         "delay_in_setting_on_device": DelayInSettingOnDeviceWarning,
         "delay_in_removing_from_device": DelayInRemovingFromDeviceWarning,
+        "delay_in_issuing": DelayInIssuingWarning,
         "third_party_integration_detected": ThirdPartyIntegrationDetectedWarning,
         "igloo_algopin_must_be_used_within_24_hours": IglooAlgopinMustBeUsedWithin24HoursWarning,
         "management_transferred": ManagementTransferredWarning,
@@ -1524,6 +1638,7 @@ class AccessCode:
     is_backup: Optional[bool]
     is_backup_access_code_available: bool
     is_external_modification_allowed: Optional[bool]
+    is_issued: bool
     is_managed: Literal[True]
     is_offline_access_code: bool
     is_one_time_use: bool
@@ -1533,7 +1648,7 @@ class AccessCode:
     pending_mutations: List[PendingMutations]
     pulled_backup_access_code_id: Optional[str]
     starts_at: Optional[str]
-    status: Literal["setting", "set", "unset", "removing", "unknown"]
+    status: Optional[Literal["setting", "set", "unset", "removing", "unknown"]]
     type: Literal["time_bound", "ongoing"]
     warnings: List[Warnings]
     workspace_id: str
@@ -1567,6 +1682,7 @@ class AccessCode:
             is_external_modification_allowed=d.get(
                 "is_external_modification_allowed", None
             ),
+            is_issued=d.get("is_issued", None),
             is_managed=d.get("is_managed", None),
             is_offline_access_code=d.get("is_offline_access_code", None),
             is_one_time_use=d.get("is_one_time_use", None),

@@ -19,7 +19,7 @@ class Space:
 
     :ivar created_at: Date and time at which the space was created.
 
-    :ivar customer_data: Reservation/stay-related defaults for the space. Also carries the provider/PMS-supplied name under a ``<connector_type>_name`` key (e.g. ``guesty_name``), which Seam preserves when you rename the space (read-only — managed by Seam).
+    :ivar customer_data: Reservation/stay-related defaults for the space. Also carries the connector-supplied name under a ``<connector_type>_name`` key, which Seam preserves when you rename the space (read-only — managed by Seam).
 
     :ivar customer_key: Customer key associated with the space.
 
@@ -41,7 +41,7 @@ class Space:
 
     @dataclass
     class CustomerData(ResourceMapping):
-        """Reservation/stay-related defaults for the space. Also carries the provider/PMS-supplied name under a ``<connector_type>_name`` key (e.g. ``guesty_name``), which Seam preserves when you rename the space (read-only — managed by Seam).
+        """Reservation/stay-related defaults for the space. Also carries the connector-supplied name under a ``<connector_type>_name`` key, which Seam preserves when you rename the space (read-only — managed by Seam).
 
         :ivar address: Postal address for the space.
 

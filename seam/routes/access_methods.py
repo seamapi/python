@@ -34,7 +34,7 @@ class AbstractAccessMethods(abc.ABC):
         card_number: str,
         wait_for_action_attempt: Optional[Union[bool, Dict[str, float]]] = None,
     ) -> ActionAttempt:
-        """Assigns a pre-registered card credential, identified by ``card_number``, to a card-mode access method. Use this endpoint for access systems that use pre-registered cards, where a physical card must be associated with an access method before it can be used for access. Assigning a card credential also triggers issuance of the access method.
+        """Assigns a card, identified by ``card_number``, to a card-mode access method. On access systems that use pre-registered cards, the card must already be registered on the access system. On access systems that accept any card number, Seam records the number on the access system for the access method's card. Assigning a card credential also triggers issuance of the access method.
 
         :param access_method_id: ID of the ``access_method`` to assign the credential to.
 
@@ -215,7 +215,7 @@ class AbstractAsyncAccessMethods(abc.ABC):
         card_number: str,
         wait_for_action_attempt: Optional[Union[bool, Dict[str, float]]] = None,
     ) -> ActionAttempt:
-        """Assigns a pre-registered card credential, identified by ``card_number``, to a card-mode access method. Use this endpoint for access systems that use pre-registered cards, where a physical card must be associated with an access method before it can be used for access. Assigning a card credential also triggers issuance of the access method.
+        """Assigns a card, identified by ``card_number``, to a card-mode access method. On access systems that use pre-registered cards, the card must already be registered on the access system. On access systems that accept any card number, Seam records the number on the access system for the access method's card. Assigning a card credential also triggers issuance of the access method.
 
         :param access_method_id: ID of the ``access_method`` to assign the credential to.
 
@@ -403,7 +403,7 @@ class AccessMethods(AbstractAccessMethods):
         card_number: str,
         wait_for_action_attempt: Optional[Union[bool, Dict[str, float]]] = None,
     ) -> ActionAttempt:
-        """Assigns a pre-registered card credential, identified by ``card_number``, to a card-mode access method. Use this endpoint for access systems that use pre-registered cards, where a physical card must be associated with an access method before it can be used for access. Assigning a card credential also triggers issuance of the access method.
+        """Assigns a card, identified by ``card_number``, to a card-mode access method. On access systems that use pre-registered cards, the card must already be registered on the access system. On access systems that accept any card number, Seam records the number on the access system for the access method's card. Assigning a card credential also triggers issuance of the access method.
 
         :param access_method_id: ID of the ``access_method`` to assign the credential to.
 
@@ -743,7 +743,7 @@ class AsyncAccessMethods(AbstractAsyncAccessMethods):
         card_number: str,
         wait_for_action_attempt: Optional[Union[bool, Dict[str, float]]] = None,
     ) -> ActionAttempt:
-        """Assigns a pre-registered card credential, identified by ``card_number``, to a card-mode access method. Use this endpoint for access systems that use pre-registered cards, where a physical card must be associated with an access method before it can be used for access. Assigning a card credential also triggers issuance of the access method.
+        """Assigns a card, identified by ``card_number``, to a card-mode access method. On access systems that use pre-registered cards, the card must already be registered on the access system. On access systems that accept any card number, Seam records the number on the access system for the access method's card. Assigning a card credential also triggers issuance of the access method.
 
         :param access_method_id: ID of the ``access_method`` to assign the credential to.
 

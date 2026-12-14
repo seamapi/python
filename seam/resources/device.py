@@ -764,7 +764,11 @@ class Device:
 
         :ivar genie_metadata: Metadata for a Genie device.
 
+        :ivar hikvision_camera_metadata: Metadata for a Hikvision camera.
+
         :ivar honeywell_resideo_metadata: Metadata for a Honeywell Resideo device.
+
+        :ivar honeywell_tcc_metadata: Metadata for a Honeywell Total Connect Comfort thermostat.
 
         :ivar igloo_metadata: Metadata for an igloo device.
 
@@ -1617,6 +1621,28 @@ class Device:
                 )
 
         @dataclass
+        class HikvisionCameraMetadata(ResourceMapping):
+            """Metadata for a Hikvision camera.
+
+            :ivar device_name: Device name configured on the camera.
+
+            :ivar firmware_version: Firmware version reported by the camera.
+
+            :ivar model: Model reported by the Hikvision camera."""
+
+            device_name: Optional[str]
+            firmware_version: Optional[str]
+            model: Optional[str]
+
+            @classmethod
+            def from_dict(cls, d: Any):
+                return cls(
+                    device_name=d.get("device_name", None),
+                    firmware_version=d.get("firmware_version", None),
+                    model=d.get("model", None),
+                )
+
+        @dataclass
         class HoneywellResideoMetadata(ResourceMapping):
             """Metadata for a Honeywell Resideo device.
 
@@ -1635,6 +1661,33 @@ class Device:
                     honeywell_resideo_device_id=d.get(
                         "honeywell_resideo_device_id", None
                     ),
+                )
+
+        @dataclass
+        class HoneywellTccMetadata(ResourceMapping):
+            """Metadata for a Honeywell Total Connect Comfort thermostat.
+
+            :ivar device_id: Device ID of the thermostat in Honeywell Total Connect Comfort.
+
+            :ivar device_name: Name of the thermostat in Honeywell Total Connect Comfort.
+
+            :ivar location_id: ID of the Honeywell Total Connect Comfort location that the thermostat belongs to.
+
+            :ivar mac_address: MAC address of the thermostat, as Honeywell Total Connect Comfort reports it.
+            """
+
+            device_id: Optional[str]
+            device_name: Optional[str]
+            location_id: Optional[str]
+            mac_address: Optional[str]
+
+            @classmethod
+            def from_dict(cls, d: Any):
+                return cls(
+                    device_id=d.get("device_id", None),
+                    device_name=d.get("device_name", None),
+                    location_id=d.get("location_id", None),
+                    mac_address=d.get("mac_address", None),
                 )
 
         @dataclass
@@ -3432,7 +3485,9 @@ class Device:
         eufy_metadata: Optional[EufyMetadata]
         four_suites_metadata: Optional[FourSuitesMetadata]
         genie_metadata: Optional[GenieMetadata]
+        hikvision_camera_metadata: Optional[HikvisionCameraMetadata]
         honeywell_resideo_metadata: Optional[HoneywellResideoMetadata]
+        honeywell_tcc_metadata: Optional[HoneywellTccMetadata]
         igloo_metadata: Optional[IglooMetadata]
         igloohome_metadata: Optional[IgloohomeMetadata]
         keynest_metadata: Optional[KeynestMetadata]
@@ -3650,11 +3705,23 @@ class Device:
                     if d.get("genie_metadata") is not None
                     else None
                 ),
+                hikvision_camera_metadata=(
+                    cls.HikvisionCameraMetadata.from_dict(
+                        d.get("hikvision_camera_metadata")
+                    )
+                    if d.get("hikvision_camera_metadata") is not None
+                    else None
+                ),
                 honeywell_resideo_metadata=(
                     cls.HoneywellResideoMetadata.from_dict(
                         d.get("honeywell_resideo_metadata")
                     )
                     if d.get("honeywell_resideo_metadata") is not None
+                    else None
+                ),
+                honeywell_tcc_metadata=(
+                    cls.HoneywellTccMetadata.from_dict(d.get("honeywell_tcc_metadata"))
+                    if d.get("honeywell_tcc_metadata") is not None
                     else None
                 ),
                 igloo_metadata=(
@@ -4852,6 +4919,7 @@ class Device:
         "cielo_thermostat",
         "honeywell_tcc_thermostat",
         "nexia_thermostat",
+        "mysa_thermostat",
         "smartthings_thermostat",
         "ios_phone",
         "android_phone",
@@ -4859,6 +4927,7 @@ class Device:
         "tapo_camera",
         "arlo_camera",
         "reolink_camera",
+        "hikvision_camera",
         "unifi_protect_camera",
         "sonos_speaker",
         "alertify_sensor",
