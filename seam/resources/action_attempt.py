@@ -3483,6 +3483,138 @@ class ConvertAccessCodeToManagedErrorActionAttempt:
 
 
 @dataclass
+class SetTemperatureControllerModeSuccessActionAttempt:
+    """Setting the temperature controller mode is pending. The controller has not yet reported the requested state back.
+
+    :ivar action_attempt_id: ID of the action attempt.
+
+    :ivar action_type: Action attempt to track the status of setting the mode of a temperature controller, such as heating pool or spa water to a set point or turning its heating off. The attempt succeeds only once the controller reports the requested state back.
+
+    :ivar created_at: Date and time at which the action attempt was created.
+
+    :ivar error: Error associated with the action.
+
+    :ivar result: Result of the action.
+
+    :ivar status:"""
+
+    @dataclass
+    class Result(ResourceMapping):
+        """Result of the action."""
+
+        @classmethod
+        def from_dict(cls, d: Any):
+            # pylint: disable=unused-argument
+            return cls()
+
+    action_attempt_id: str
+    action_type: Literal["SET_TEMPERATURE_CONTROLLER_MODE"]
+    created_at: str
+    error: None
+    result: Result
+    status: Literal["success"]
+
+    @classmethod
+    def from_dict(cls, d: Any):
+        return cls(
+            action_attempt_id=d.get("action_attempt_id", None),
+            action_type=d.get("action_type", None),
+            created_at=d.get("created_at", None),
+            error=d.get("error", None),
+            result=cls.Result.from_dict(d.get("result") or {}),
+            status=d.get("status", None),
+        )
+
+
+@dataclass
+class SetTemperatureControllerModePendingActionAttempt:
+    """Setting the temperature controller mode is pending. The controller has not yet reported the requested state back.
+
+    :ivar action_attempt_id: ID of the action attempt.
+
+    :ivar action_type: Action attempt to track the status of setting the mode of a temperature controller, such as heating pool or spa water to a set point or turning its heating off. The attempt succeeds only once the controller reports the requested state back.
+
+    :ivar created_at: Date and time at which the action attempt was created.
+
+    :ivar error: Error associated with the action.
+
+    :ivar result: Result of the action.
+
+    :ivar status:"""
+
+    action_attempt_id: str
+    action_type: Literal["SET_TEMPERATURE_CONTROLLER_MODE"]
+    created_at: str
+    error: None
+    result: None
+    status: Literal["pending"]
+
+    @classmethod
+    def from_dict(cls, d: Any):
+        return cls(
+            action_attempt_id=d.get("action_attempt_id", None),
+            action_type=d.get("action_type", None),
+            created_at=d.get("created_at", None),
+            error=d.get("error", None),
+            result=d.get("result", None),
+            status=d.get("status", None),
+        )
+
+
+@dataclass
+class SetTemperatureControllerModeErrorActionAttempt:
+    """Setting the temperature controller mode is pending. The controller has not yet reported the requested state back.
+
+    :ivar action_attempt_id: ID of the action attempt.
+
+    :ivar action_type: Action attempt to track the status of setting the mode of a temperature controller, such as heating pool or spa water to a set point or turning its heating off. The attempt succeeds only once the controller reports the requested state back.
+
+    :ivar created_at: Date and time at which the action attempt was created.
+
+    :ivar error: Error associated with the action.
+
+    :ivar result: Result of the action.
+
+    :ivar status:"""
+
+    @dataclass
+    class Error(ResourceMapping):
+        """Error associated with the action.
+
+        :ivar message: Detailed description of the error. Provides insights into the issue and potentially how to rectify it.
+
+        :ivar type: Type of the error."""
+
+        message: str
+        type: str
+
+        @classmethod
+        def from_dict(cls, d: Any):
+            return cls(
+                message=d.get("message", None),
+                type=d.get("type", None),
+            )
+
+    action_attempt_id: str
+    action_type: Literal["SET_TEMPERATURE_CONTROLLER_MODE"]
+    created_at: str
+    error: Error
+    result: None
+    status: Literal["error"]
+
+    @classmethod
+    def from_dict(cls, d: Any):
+        return cls(
+            action_attempt_id=d.get("action_attempt_id", None),
+            action_type=d.get("action_type", None),
+            created_at=d.get("created_at", None),
+            error=cls.Error.from_dict(d.get("error") or {}),
+            result=d.get("result", None),
+            status=d.get("status", None),
+        )
+
+
+@dataclass
 class SyncAccessCodesSuccessActionAttempt:
     """
 
@@ -4475,6 +4607,9 @@ ActionAttempt = Union[
     ConvertAccessCodeToManagedSuccessActionAttempt,
     ConvertAccessCodeToManagedPendingActionAttempt,
     ConvertAccessCodeToManagedErrorActionAttempt,
+    SetTemperatureControllerModeSuccessActionAttempt,
+    SetTemperatureControllerModePendingActionAttempt,
+    SetTemperatureControllerModeErrorActionAttempt,
     SyncAccessCodesSuccessActionAttempt,
     SyncAccessCodesPendingActionAttempt,
     SyncAccessCodesErrorActionAttempt,
@@ -4594,6 +4729,12 @@ ConvertAccessCodeToManagedActionAttempt = Union[
     ConvertAccessCodeToManagedErrorActionAttempt,
 ]
 
+SetTemperatureControllerModeActionAttempt = Union[
+    SetTemperatureControllerModeSuccessActionAttempt,
+    SetTemperatureControllerModePendingActionAttempt,
+    SetTemperatureControllerModeErrorActionAttempt,
+]
+
 SyncAccessCodesActionAttempt = Union[
     SyncAccessCodesSuccessActionAttempt,
     SyncAccessCodesPendingActionAttempt,
@@ -4653,6 +4794,7 @@ SuccessActionAttempt = Union[
     PushThermostatProgramsSuccessActionAttempt,
     ConfigureAutoLockSuccessActionAttempt,
     ConvertAccessCodeToManagedSuccessActionAttempt,
+    SetTemperatureControllerModeSuccessActionAttempt,
     SyncAccessCodesSuccessActionAttempt,
     CreateAccessCodeSuccessActionAttempt,
     DeleteAccessCodeSuccessActionAttempt,
@@ -4679,6 +4821,7 @@ PendingActionAttempt = Union[
     PushThermostatProgramsPendingActionAttempt,
     ConfigureAutoLockPendingActionAttempt,
     ConvertAccessCodeToManagedPendingActionAttempt,
+    SetTemperatureControllerModePendingActionAttempt,
     SyncAccessCodesPendingActionAttempt,
     CreateAccessCodePendingActionAttempt,
     DeleteAccessCodePendingActionAttempt,
@@ -4705,6 +4848,7 @@ ErrorActionAttempt = Union[
     PushThermostatProgramsErrorActionAttempt,
     ConfigureAutoLockErrorActionAttempt,
     ConvertAccessCodeToManagedErrorActionAttempt,
+    SetTemperatureControllerModeErrorActionAttempt,
     SyncAccessCodesErrorActionAttempt,
     CreateAccessCodeErrorActionAttempt,
     DeleteAccessCodeErrorActionAttempt,
@@ -4793,6 +4937,18 @@ _ACTION_ATTEMPT_VARIANTS: Dict[Tuple[str, str], Any] = {
         "CONVERT_ACCESS_CODE_TO_MANAGED",
         "error",
     ): ConvertAccessCodeToManagedErrorActionAttempt,
+    (
+        "SET_TEMPERATURE_CONTROLLER_MODE",
+        "success",
+    ): SetTemperatureControllerModeSuccessActionAttempt,
+    (
+        "SET_TEMPERATURE_CONTROLLER_MODE",
+        "pending",
+    ): SetTemperatureControllerModePendingActionAttempt,
+    (
+        "SET_TEMPERATURE_CONTROLLER_MODE",
+        "error",
+    ): SetTemperatureControllerModeErrorActionAttempt,
     ("SYNC_ACCESS_CODES", "success"): SyncAccessCodesSuccessActionAttempt,
     ("SYNC_ACCESS_CODES", "pending"): SyncAccessCodesPendingActionAttempt,
     ("SYNC_ACCESS_CODES", "error"): SyncAccessCodesErrorActionAttempt,

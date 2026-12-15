@@ -19,6 +19,8 @@ class UnmanagedDevice:
 
     :ivar can_configure_auto_lock: Indicates whether the lock supports configuring automatic locking.
 
+    :ivar can_control_temperature: Indicates whether the device supports controlling its primary target temperature.
+
     :ivar can_hvac_cool: Indicates whether the thermostat supports cooling.
 
     :ivar can_hvac_heat: Indicates whether the thermostat supports heating.
@@ -1185,6 +1187,29 @@ class UnmanagedDevice:
             )
 
     @dataclass
+    class ServiceModeWarning(ResourceMapping):
+        """Indicates that a technician has put the pool controller in service mode. Schedules and remote changes will not run until it is switched back.
+
+        :ivar created_at: Date and time at which Seam created the warning.
+
+        :ivar message: Detailed description of the warning. Provides insights into the issue and potentially how to rectify it.
+
+        :ivar warning_code: Unique identifier of the type of warning. Enables quick recognition and categorization of the issue.
+        """
+
+        created_at: str
+        message: str
+        warning_code: Literal["service_mode"]
+
+        @classmethod
+        def from_dict(cls, d: Any):
+            return cls(
+                created_at=d.get("created_at", None),
+                message=d.get("message", None),
+                warning_code=d.get("warning_code", None),
+            )
+
+    @dataclass
     class ProviderIssueWarning(ResourceMapping):
         """Indicates a provider-specific issue that may affect device functionality.
 
@@ -1459,6 +1484,7 @@ class UnmanagedDevice:
         TimeZoneMismatchWarning,
         TwoNDeviceMissingTimezoneWarning,
         HubRequiredForAdditionalCapabilitiesWarning,
+        ServiceModeWarning,
         ProviderIssueWarning,
         KeynestUnsupportedLockerWarning,
         AccessoryKeypadSetupRequiredWarning,
@@ -1492,6 +1518,7 @@ class UnmanagedDevice:
         "time_zone_mismatch": TimeZoneMismatchWarning,
         "two_n_device_missing_timezone": TwoNDeviceMissingTimezoneWarning,
         "hub_required_for_additional_capabilities": HubRequiredForAdditionalCapabilitiesWarning,
+        "service_mode": ServiceModeWarning,
         "provider_issue": ProviderIssueWarning,
         "keynest_unsupported_locker": KeynestUnsupportedLockerWarning,
         "accessory_keypad_setup_required": AccessoryKeypadSetupRequiredWarning,
@@ -1505,6 +1532,7 @@ class UnmanagedDevice:
 
     can_activate_weekly_program: Optional[bool]
     can_configure_auto_lock: Optional[bool]
+    can_control_temperature: Optional[bool]
     can_hvac_cool: Optional[bool]
     can_hvac_heat: Optional[bool]
     can_hvac_heat_cool: Optional[bool]
@@ -1602,6 +1630,12 @@ class UnmanagedDevice:
         "unifi_protect_camera",
         "sonos_speaker",
         "alertify_sensor",
+        "hayward_pool_controller",
+        "jandy_pool_controller",
+        "pentair_pool_controller",
+        "hayward_pool",
+        "jandy_pool",
+        "pentair_pool",
     ]
     display_name: str
     errors: List[Errors]
@@ -1617,6 +1651,7 @@ class UnmanagedDevice:
         return cls(
             can_activate_weekly_program=d.get("can_activate_weekly_program", None),
             can_configure_auto_lock=d.get("can_configure_auto_lock", None),
+            can_control_temperature=d.get("can_control_temperature", None),
             can_hvac_cool=d.get("can_hvac_cool", None),
             can_hvac_heat=d.get("can_hvac_heat", None),
             can_hvac_heat_cool=d.get("can_hvac_heat_cool", None),

@@ -21,6 +21,8 @@ class Device:
 
     :ivar can_configure_auto_lock: Indicates whether the lock supports configuring automatic locking.
 
+    :ivar can_control_temperature: Indicates whether the device supports controlling its primary target temperature.
+
     :ivar can_hvac_cool: Indicates whether the thermostat supports cooling.
 
     :ivar can_hvac_heat: Indicates whether the thermostat supports heating.
@@ -63,6 +65,8 @@ class Device:
 
     :ivar capabilities_supported: Collection of capabilities that the device supports when connected to Seam. Values are ``access_code``, which indicates that the device can manage and utilize digital PIN codes for secure access; ``lock``, which indicates that the device controls a door locking mechanism, enabling the remote opening and closing of doors and other entry points; ``noise_detection``, which indicates that the device supports monitoring and responding to ambient noise levels; ``thermostat``, which indicates that the device can regulate and adjust indoor temperatures; ``battery``, which indicates that the device can manage battery life and health; and ``phone``, which indicates that the device is a mobile device, such as a smartphone. **Important:** Superseded by `capability flags <https://www.seam.co/docs/capability-guides/device-and-system-capabilities#capability-flags>`_.
 
+    :ivar child_device_ids: IDs of the child devices that belong to this device. Only present when the device has at least one child.
+
     :ivar co2_ppm: Carbon dioxide concentration in parts per million, if the device measures it.
 
     :ivar co_ppm: Carbon monoxide concentration in parts per million, if the device measures it.
@@ -99,6 +103,10 @@ class Device:
 
     :ivar is_smoking_detected: Indicates whether the device detects smoking, if the device measures it.
 
+    :ivar is_spa: Indicates whether the device represents spa water rather than pool water. Present only on pool and spa devices.
+
+    :ivar is_water_circulating: Indicates whether the water is circulating. Temperature readings are only live while it is circulating. Omitted if the controller does not report it.
+
     :ivar location: Location information for the device.
 
     :ivar mold_display_risk: Display wording for the current mold risk, as reported by the provider or derived by Seam. The values are not stable and are only for display; use mold_risk_index for logic.
@@ -113,15 +121,21 @@ class Device:
 
     :ivar noise_level_nrs: Noise level as a Noise Risk Score (NRS), if the device reports one.
 
+    :ivar parent_device_id: ID of the parent device that this device belongs to, such as the pool controller of a pool or spa body of water. Omitted if the device does not have a parent.
+
     :ivar properties: Properties of the device.
 
     :ivar relative_humidity: Relative humidity, as a value between 0 and 1, inclusive, if the device measures humidity.
+
+    :ivar salt_ppm: Salt level reported by the chlorinator, in parts per million. Omitted if the system has no salt chlorinator.
 
     :ivar space_ids: IDs of the spaces the device is in.
 
     :ivar temperature_celsius: Temperature in °C, if the device measures temperature.
 
     :ivar temperature_fahrenheit: Temperature in °F, if the device measures temperature.
+
+    :ivar temperature_setting: Current setting of the device's primary temperature controller.
 
     :ivar warnings: Array of warnings associated with the device. Each warning object within the array contains two fields: ``warning_code`` and ``message``. ``warning_code`` is a string that uniquely identifies the type of warning, enabling quick recognition and categorization of the issue. ``message`` provides a more detailed description of the warning, offering insights into the issue and potentially how to rectify it.
 
@@ -764,6 +778,8 @@ class Device:
 
         :ivar genie_metadata: Metadata for a Genie device.
 
+        :ivar hayward_omnilogic_metadata: Metadata for a Hayward OmniLogic pool controller, pool, or spa.
+
         :ivar hikvision_camera_metadata: Metadata for a Hikvision camera.
 
         :ivar honeywell_resideo_metadata: Metadata for a Honeywell Resideo device.
@@ -773,6 +789,8 @@ class Device:
         :ivar igloo_metadata: Metadata for an igloo device.
 
         :ivar igloohome_metadata: Metadata for an igloohome device.
+
+        :ivar jandy_iaqualink_metadata: Metadata for a Jandy iAquaLink pool controller, pool, or spa.
 
         :ivar keynest_metadata: Metadata for a KeyNest device.
 
@@ -793,6 +811,8 @@ class Device:
         :ivar nuki_metadata: Metadata for a Nuki device.
 
         :ivar omnitec_metadata: Metadata for an Omnitec device.
+
+        :ivar pentair_intellicenter_metadata: Metadata for a Pentair IntelliCenter pool controller, pool, or spa.
 
         :ivar reolink_metadata: Metadata for a Reolink camera.
 
@@ -1621,6 +1641,33 @@ class Device:
                 )
 
         @dataclass
+        class HaywardOmnilogicMetadata(ResourceMapping):
+            """Metadata for a Hayward OmniLogic pool controller, pool, or spa.
+
+            :ivar backyard_name: Name of the controller, as set in the Hayward OmniLogic app.
+
+            :ivar msp_system_id: ID of the Hayward OmniLogic controller that the device belongs to.
+
+            :ivar system_id: ID of the pool or spa within its controller. Only present on a pool or spa.
+
+            :ivar system_name: Name of the pool or spa, as set in the Hayward OmniLogic app. Only present on a pool or spa.
+            """
+
+            backyard_name: Optional[str]
+            msp_system_id: Optional[str]
+            system_id: Optional[str]
+            system_name: Optional[str]
+
+            @classmethod
+            def from_dict(cls, d: Any):
+                return cls(
+                    backyard_name=d.get("backyard_name", None),
+                    msp_system_id=d.get("msp_system_id", None),
+                    system_id=d.get("system_id", None),
+                    system_name=d.get("system_name", None),
+                )
+
+        @dataclass
         class HikvisionCameraMetadata(ResourceMapping):
             """Metadata for a Hikvision camera.
 
@@ -1746,6 +1793,25 @@ class Device:
                         "is_accessory_keypad_linked_to_bridge", None
                     ),
                     keypad_id=d.get("keypad_id", None),
+                )
+
+        @dataclass
+        class JandyIaqualinkMetadata(ResourceMapping):
+            """Metadata for a Jandy iAquaLink pool controller, pool, or spa.
+
+            :ivar serial_number: Serial number of the Jandy iAquaLink controller that the device belongs to.
+
+            :ivar system_name: Name of the device: the controller's name as set in the Jandy iAquaLink app (or its serial number if none is set), followed by Pool or Spa on a pool or spa.
+            """
+
+            serial_number: Optional[str]
+            system_name: Optional[str]
+
+            @classmethod
+            def from_dict(cls, d: Any):
+                return cls(
+                    serial_number=d.get("serial_number", None),
+                    system_name=d.get("system_name", None),
                 )
 
         @dataclass
@@ -2253,6 +2319,33 @@ class Device:
                     lock_name=d.get("lock_name", None),
                     time_zone=d.get("time_zone", None),
                     timezone_raw_offset_ms=d.get("timezone_raw_offset_ms", None),
+                )
+
+        @dataclass
+        class PentairIntellicenterMetadata(ResourceMapping):
+            """Metadata for a Pentair IntelliCenter pool controller, pool, or spa.
+
+            :ivar body_id: ID of the pool or spa within its installation. Only present on a pool or spa.
+
+            :ivar body_name: Name of the pool or spa, as set in the Pentair app. Only present on a pool or spa.
+
+            :ivar installation_id: ID of the Pentair IntelliCenter installation that the device belongs to.
+
+            :ivar installation_name: Name of the installation, as set in the Pentair app.
+            """
+
+            body_id: Optional[str]
+            body_name: Optional[str]
+            installation_id: Optional[str]
+            installation_name: Optional[str]
+
+            @classmethod
+            def from_dict(cls, d: Any):
+                return cls(
+                    body_id=d.get("body_id", None),
+                    body_name=d.get("body_name", None),
+                    installation_id=d.get("installation_id", None),
+                    installation_name=d.get("installation_name", None),
                 )
 
         @dataclass
@@ -3485,11 +3578,13 @@ class Device:
         eufy_metadata: Optional[EufyMetadata]
         four_suites_metadata: Optional[FourSuitesMetadata]
         genie_metadata: Optional[GenieMetadata]
+        hayward_omnilogic_metadata: Optional[HaywardOmnilogicMetadata]
         hikvision_camera_metadata: Optional[HikvisionCameraMetadata]
         honeywell_resideo_metadata: Optional[HoneywellResideoMetadata]
         honeywell_tcc_metadata: Optional[HoneywellTccMetadata]
         igloo_metadata: Optional[IglooMetadata]
         igloohome_metadata: Optional[IgloohomeMetadata]
+        jandy_iaqualink_metadata: Optional[JandyIaqualinkMetadata]
         keynest_metadata: Optional[KeynestMetadata]
         kisi_metadata: Optional[KisiMetadata]
         korelock_metadata: Optional[KorelockMetadata]
@@ -3500,6 +3595,7 @@ class Device:
         noiseaware_metadata: Optional[NoiseawareMetadata]
         nuki_metadata: Optional[NukiMetadata]
         omnitec_metadata: Optional[OmnitecMetadata]
+        pentair_intellicenter_metadata: Optional[PentairIntellicenterMetadata]
         reolink_metadata: Optional[ReolinkMetadata]
         ring_metadata: Optional[RingMetadata]
         salto_ks_metadata: Optional[SaltoKsMetadata]
@@ -3705,6 +3801,13 @@ class Device:
                     if d.get("genie_metadata") is not None
                     else None
                 ),
+                hayward_omnilogic_metadata=(
+                    cls.HaywardOmnilogicMetadata.from_dict(
+                        d.get("hayward_omnilogic_metadata")
+                    )
+                    if d.get("hayward_omnilogic_metadata") is not None
+                    else None
+                ),
                 hikvision_camera_metadata=(
                     cls.HikvisionCameraMetadata.from_dict(
                         d.get("hikvision_camera_metadata")
@@ -3732,6 +3835,13 @@ class Device:
                 igloohome_metadata=(
                     cls.IgloohomeMetadata.from_dict(d.get("igloohome_metadata"))
                     if d.get("igloohome_metadata") is not None
+                    else None
+                ),
+                jandy_iaqualink_metadata=(
+                    cls.JandyIaqualinkMetadata.from_dict(
+                        d.get("jandy_iaqualink_metadata")
+                    )
+                    if d.get("jandy_iaqualink_metadata") is not None
                     else None
                 ),
                 keynest_metadata=(
@@ -3782,6 +3892,13 @@ class Device:
                 omnitec_metadata=(
                     cls.OmnitecMetadata.from_dict(d.get("omnitec_metadata"))
                     if d.get("omnitec_metadata") is not None
+                    else None
+                ),
+                pentair_intellicenter_metadata=(
+                    cls.PentairIntellicenterMetadata.from_dict(
+                        d.get("pentair_intellicenter_metadata")
+                    )
+                    if d.get("pentair_intellicenter_metadata") is not None
                     else None
                 ),
                 reolink_metadata=(
@@ -3999,6 +4116,31 @@ class Device:
                     )
                     if d.get("thermostat_weekly_program") is not None
                     else None
+                ),
+            )
+
+    @dataclass
+    class TemperatureSetting(ResourceMapping):
+        """Current setting of the device's primary temperature controller.
+
+        :ivar controller_mode: Operating mode requested from the device's primary temperature controller.
+
+        :ivar heating_set_point_celsius: Temperature to which the controller should heat, in °C. The controller can retain this value while it is off.
+
+        :ivar heating_set_point_fahrenheit: Temperature to which the controller should heat, in °F. The controller can retain this value while it is off.
+        """
+
+        controller_mode: Literal["heat", "off"]
+        heating_set_point_celsius: Optional[float]
+        heating_set_point_fahrenheit: Optional[float]
+
+        @classmethod
+        def from_dict(cls, d: Any):
+            return cls(
+                controller_mode=d.get("controller_mode", None),
+                heating_set_point_celsius=d.get("heating_set_point_celsius", None),
+                heating_set_point_fahrenheit=d.get(
+                    "heating_set_point_fahrenheit", None
                 ),
             )
 
@@ -4509,6 +4651,29 @@ class Device:
             )
 
     @dataclass
+    class ServiceModeWarning(ResourceMapping):
+        """Indicates that a technician has put the pool controller in service mode. Schedules and remote changes will not run until it is switched back.
+
+        :ivar created_at: Date and time at which Seam created the warning.
+
+        :ivar message: Detailed description of the warning. Provides insights into the issue and potentially how to rectify it.
+
+        :ivar warning_code: Unique identifier of the type of warning. Enables quick recognition and categorization of the issue.
+        """
+
+        created_at: str
+        message: str
+        warning_code: Literal["service_mode"]
+
+        @classmethod
+        def from_dict(cls, d: Any):
+            return cls(
+                created_at=d.get("created_at", None),
+                message=d.get("message", None),
+                warning_code=d.get("warning_code", None),
+            )
+
+    @dataclass
     class ProviderIssueWarning(ResourceMapping):
         """Indicates a provider-specific issue that may affect device functionality.
 
@@ -4783,6 +4948,7 @@ class Device:
         TimeZoneMismatchWarning,
         TwoNDeviceMissingTimezoneWarning,
         HubRequiredForAdditionalCapabilitiesWarning,
+        ServiceModeWarning,
         ProviderIssueWarning,
         KeynestUnsupportedLockerWarning,
         AccessoryKeypadSetupRequiredWarning,
@@ -4816,6 +4982,7 @@ class Device:
         "time_zone_mismatch": TimeZoneMismatchWarning,
         "two_n_device_missing_timezone": TwoNDeviceMissingTimezoneWarning,
         "hub_required_for_additional_capabilities": HubRequiredForAdditionalCapabilitiesWarning,
+        "service_mode": ServiceModeWarning,
         "provider_issue": ProviderIssueWarning,
         "keynest_unsupported_locker": KeynestUnsupportedLockerWarning,
         "accessory_keypad_setup_required": AccessoryKeypadSetupRequiredWarning,
@@ -4830,6 +4997,7 @@ class Device:
     air_quality_index: Optional[float]
     can_activate_weekly_program: Optional[bool]
     can_configure_auto_lock: Optional[bool]
+    can_control_temperature: Optional[bool]
     can_hvac_cool: Optional[bool]
     can_hvac_heat: Optional[bool]
     can_hvac_heat_cool: Optional[bool]
@@ -4861,6 +5029,7 @@ class Device:
             "pool",
         ]
     ]
+    child_device_ids: Optional[List[str]]
     co2_ppm: Optional[float]
     co_ppm: Optional[float]
     connected_account_id: str
@@ -4931,6 +5100,12 @@ class Device:
         "unifi_protect_camera",
         "sonos_speaker",
         "alertify_sensor",
+        "hayward_pool_controller",
+        "jandy_pool_controller",
+        "pentair_pool_controller",
+        "hayward_pool",
+        "jandy_pool",
+        "pentair_pool",
     ]
     display_name: str
     errors: List[Errors]
@@ -4941,6 +5116,8 @@ class Device:
     is_occupancy_detected: Optional[bool]
     is_online: bool
     is_smoking_detected: Optional[bool]
+    is_spa: Optional[bool]
+    is_water_circulating: Optional[bool]
     location: Optional[Location]
     mold_display_risk: Optional[str]
     mold_risk_index: Optional[float]
@@ -4948,11 +5125,14 @@ class Device:
     nickname: Optional[str]
     noise_level_decibels: Optional[float]
     noise_level_nrs: Optional[float]
+    parent_device_id: Optional[str]
     properties: Optional[Properties]
     relative_humidity: Optional[float]
+    salt_ppm: Optional[float]
     space_ids: List[str]
     temperature_celsius: Optional[float]
     temperature_fahrenheit: Optional[float]
+    temperature_setting: Optional[TemperatureSetting]
     warnings: List[Warnings]
     workspace_id: str
 
@@ -4962,6 +5142,7 @@ class Device:
             air_quality_index=d.get("air_quality_index", None),
             can_activate_weekly_program=d.get("can_activate_weekly_program", None),
             can_configure_auto_lock=d.get("can_configure_auto_lock", None),
+            can_control_temperature=d.get("can_control_temperature", None),
             can_hvac_cool=d.get("can_hvac_cool", None),
             can_hvac_heat=d.get("can_hvac_heat", None),
             can_hvac_heat_cool=d.get("can_hvac_heat_cool", None),
@@ -4997,6 +5178,7 @@ class Device:
             can_turn_off_hvac=d.get("can_turn_off_hvac", None),
             can_unlock_with_code=d.get("can_unlock_with_code", None),
             capabilities_supported=d.get("capabilities_supported", None),
+            child_device_ids=d.get("child_device_ids", None),
             co2_ppm=d.get("co2_ppm", None),
             co_ppm=d.get("co_ppm", None),
             connected_account_id=d.get("connected_account_id", None),
@@ -5028,6 +5210,8 @@ class Device:
             is_occupancy_detected=d.get("is_occupancy_detected", None),
             is_online=d.get("is_online", None),
             is_smoking_detected=d.get("is_smoking_detected", None),
+            is_spa=d.get("is_spa", None),
+            is_water_circulating=d.get("is_water_circulating", None),
             location=(
                 cls.Location.from_dict(d.get("location"))
                 if d.get("location") is not None
@@ -5041,15 +5225,22 @@ class Device:
             nickname=d.get("nickname", None),
             noise_level_decibels=d.get("noise_level_decibels", None),
             noise_level_nrs=d.get("noise_level_nrs", None),
+            parent_device_id=d.get("parent_device_id", None),
             properties=(
                 cls.Properties.from_dict(d.get("properties"))
                 if d.get("properties") is not None
                 else None
             ),
             relative_humidity=d.get("relative_humidity", None),
+            salt_ppm=d.get("salt_ppm", None),
             space_ids=d.get("space_ids", None),
             temperature_celsius=d.get("temperature_celsius", None),
             temperature_fahrenheit=d.get("temperature_fahrenheit", None),
+            temperature_setting=(
+                cls.TemperatureSetting.from_dict(d.get("temperature_setting"))
+                if d.get("temperature_setting") is not None
+                else None
+            ),
             warnings=[
                 _from_discriminated_dict(i, cls._WarningsVariants, "warning_code")
                 for i in d.get("warnings") or []

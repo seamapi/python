@@ -124,6 +124,12 @@ class AbstractDevices(abc.ABC):
                 "unifi_protect_camera",
                 "sonos_speaker",
                 "alertify_sensor",
+                "hayward_pool_controller",
+                "jandy_pool_controller",
+                "pentair_pool_controller",
+                "hayward_pool",
+                "jandy_pool",
+                "pentair_pool",
             ]
         ] = None,
         device_types: Optional[
@@ -190,6 +196,12 @@ class AbstractDevices(abc.ABC):
                     "unifi_protect_camera",
                     "sonos_speaker",
                     "alertify_sensor",
+                    "hayward_pool_controller",
+                    "jandy_pool_controller",
+                    "pentair_pool_controller",
+                    "hayward_pool",
+                    "jandy_pool",
+                    "pentair_pool",
                 ]
             ]
         ] = None,
@@ -385,6 +397,7 @@ class AbstractDevices(abc.ABC):
                 "noise_sensors",
                 "access_control_systems",
                 "cameras",
+                "pools",
                 "connectors",
             ]
         ] = None,
@@ -539,6 +552,12 @@ class AbstractAsyncDevices(abc.ABC):
                 "unifi_protect_camera",
                 "sonos_speaker",
                 "alertify_sensor",
+                "hayward_pool_controller",
+                "jandy_pool_controller",
+                "pentair_pool_controller",
+                "hayward_pool",
+                "jandy_pool",
+                "pentair_pool",
             ]
         ] = None,
         device_types: Optional[
@@ -605,6 +624,12 @@ class AbstractAsyncDevices(abc.ABC):
                     "unifi_protect_camera",
                     "sonos_speaker",
                     "alertify_sensor",
+                    "hayward_pool_controller",
+                    "jandy_pool_controller",
+                    "pentair_pool_controller",
+                    "hayward_pool",
+                    "jandy_pool",
+                    "pentair_pool",
                 ]
             ]
         ] = None,
@@ -800,6 +825,7 @@ class AbstractAsyncDevices(abc.ABC):
                 "noise_sensors",
                 "access_control_systems",
                 "cameras",
+                "pools",
                 "connectors",
             ]
         ] = None,
@@ -974,6 +1000,12 @@ class Devices(AbstractDevices):
                 "unifi_protect_camera",
                 "sonos_speaker",
                 "alertify_sensor",
+                "hayward_pool_controller",
+                "jandy_pool_controller",
+                "pentair_pool_controller",
+                "hayward_pool",
+                "jandy_pool",
+                "pentair_pool",
             ]
         ] = None,
         device_types: Optional[
@@ -1040,6 +1072,12 @@ class Devices(AbstractDevices):
                     "unifi_protect_camera",
                     "sonos_speaker",
                     "alertify_sensor",
+                    "hayward_pool_controller",
+                    "jandy_pool_controller",
+                    "pentair_pool_controller",
+                    "hayward_pool",
+                    "jandy_pool",
+                    "pentair_pool",
                 ]
             ]
         ] = None,
@@ -1283,6 +1321,7 @@ class Devices(AbstractDevices):
                 "noise_sensors",
                 "access_control_systems",
                 "cameras",
+                "pools",
                 "connectors",
             ]
         ] = None,
@@ -1498,6 +1537,12 @@ class AsyncDevices(AbstractAsyncDevices):
                 "unifi_protect_camera",
                 "sonos_speaker",
                 "alertify_sensor",
+                "hayward_pool_controller",
+                "jandy_pool_controller",
+                "pentair_pool_controller",
+                "hayward_pool",
+                "jandy_pool",
+                "pentair_pool",
             ]
         ] = None,
         device_types: Optional[
@@ -1564,6 +1609,12 @@ class AsyncDevices(AbstractAsyncDevices):
                     "unifi_protect_camera",
                     "sonos_speaker",
                     "alertify_sensor",
+                    "hayward_pool_controller",
+                    "jandy_pool_controller",
+                    "pentair_pool_controller",
+                    "hayward_pool",
+                    "jandy_pool",
+                    "pentair_pool",
                 ]
             ]
         ] = None,
@@ -1807,6 +1858,7 @@ class AsyncDevices(AbstractAsyncDevices):
                 "noise_sensors",
                 "access_control_systems",
                 "cameras",
+                "pools",
                 "connectors",
             ]
         ] = None,
