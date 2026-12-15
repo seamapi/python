@@ -9389,6 +9389,150 @@ class ThermostatTemperatureChangedEvent:
 
 
 @dataclass
+class PoolTemperatureReachedSetPointEvent:
+    """A heated pool or spa reached its heating set point: heating is on and the water temperature is within 1 °C of the set point or above it. Fires once per heating set point. It fires again only after heating is turned off and on again, or the heating set point changes.
+
+    :ivar connected_account_custom_metadata: Custom metadata of the connected account, present when connected_account_id is provided.
+
+    :ivar connected_account_id: ID of the connected account associated with the event.
+
+    :ivar created_at: Date and time at which the event was created.
+
+    :ivar customer_key: The customer key associated with the device, if any.
+
+    :ivar desired_temperature_celsius: Desired water temperature, in °C, defined by the heating set point of the affected pool or spa.
+
+    :ivar desired_temperature_fahrenheit: Desired water temperature, in °F, defined by the heating set point of the affected pool or spa.
+
+    :ivar device_custom_metadata: Custom metadata of the device, present when device_id is provided.
+
+    :ivar device_id: ID of the affected device.
+
+    :ivar event_description: Human-readable description of the event. Persisted when the event is created (so the creating code, including a provider, can supply a tailored description) and otherwise derived from the event.
+
+    :ivar event_id: ID of the event.
+
+    :ivar event_type:
+
+    :ivar occurred_at: Date and time at which the event occurred.
+
+    :ivar temperature_celsius: Water temperature, in °C, reported by the affected pool or spa.
+
+    :ivar temperature_fahrenheit: Water temperature, in °F, reported by the affected pool or spa.
+
+    :ivar workspace_id: ID of the workspace associated with the event."""
+
+    connected_account_custom_metadata: Optional[Dict[str, Union[str, bool]]]
+    connected_account_id: str
+    created_at: str
+    customer_key: Optional[str]
+    desired_temperature_celsius: float
+    desired_temperature_fahrenheit: float
+    device_custom_metadata: Optional[Dict[str, Union[str, bool]]]
+    device_id: str
+    event_description: str
+    event_id: str
+    event_type: Literal["pool.temperature_reached_set_point"]
+    occurred_at: str
+    temperature_celsius: float
+    temperature_fahrenheit: float
+    workspace_id: str
+
+    @classmethod
+    def from_dict(cls, d: Any):
+        return cls(
+            connected_account_custom_metadata=DeepAttrDict(
+                d.get("connected_account_custom_metadata", None)
+            ),
+            connected_account_id=d.get("connected_account_id", None),
+            created_at=d.get("created_at", None),
+            customer_key=d.get("customer_key", None),
+            desired_temperature_celsius=d.get("desired_temperature_celsius", None),
+            desired_temperature_fahrenheit=d.get(
+                "desired_temperature_fahrenheit", None
+            ),
+            device_custom_metadata=DeepAttrDict(d.get("device_custom_metadata", None)),
+            device_id=d.get("device_id", None),
+            event_description=d.get("event_description", None),
+            event_id=d.get("event_id", None),
+            event_type=d.get("event_type", None),
+            occurred_at=d.get("occurred_at", None),
+            temperature_celsius=d.get("temperature_celsius", None),
+            temperature_fahrenheit=d.get("temperature_fahrenheit", None),
+            workspace_id=d.get("workspace_id", None),
+        )
+
+
+@dataclass
+class PoolManuallyAdjustedEvent:
+    """The heating mode or heating set point of a pool or spa was changed outside Seam, such as in the manufacturer's app or at the controller. Changes made through ``/pools/heat``, ``/pools/turn_off``, or a reservation automation do not emit this event.
+
+    :ivar connected_account_custom_metadata: Custom metadata of the connected account, present when connected_account_id is provided.
+
+    :ivar connected_account_id: ID of the connected account associated with the event.
+
+    :ivar controller_mode: New heating mode of the affected pool or spa. Present only if the mode changed.
+
+    :ivar created_at: Date and time at which the event was created.
+
+    :ivar customer_key: The customer key associated with the device, if any.
+
+    :ivar device_custom_metadata: Custom metadata of the device, present when device_id is provided.
+
+    :ivar device_id: ID of the affected device.
+
+    :ivar event_description: Human-readable description of the event. Persisted when the event is created (so the creating code, including a provider, can supply a tailored description) and otherwise derived from the event.
+
+    :ivar event_id: ID of the event.
+
+    :ivar event_type:
+
+    :ivar heating_set_point_celsius: New heating set point, in °C, of the affected pool or spa. Present only if the set point changed.
+
+    :ivar heating_set_point_fahrenheit: New heating set point, in °F, of the affected pool or spa. Present only if the set point changed.
+
+    :ivar occurred_at: Date and time at which the event occurred.
+
+    :ivar workspace_id: ID of the workspace associated with the event."""
+
+    connected_account_custom_metadata: Optional[Dict[str, Union[str, bool]]]
+    connected_account_id: str
+    controller_mode: Optional[Literal["heat", "off"]]
+    created_at: str
+    customer_key: Optional[str]
+    device_custom_metadata: Optional[Dict[str, Union[str, bool]]]
+    device_id: str
+    event_description: str
+    event_id: str
+    event_type: Literal["pool.manually_adjusted"]
+    heating_set_point_celsius: Optional[float]
+    heating_set_point_fahrenheit: Optional[float]
+    occurred_at: str
+    workspace_id: str
+
+    @classmethod
+    def from_dict(cls, d: Any):
+        return cls(
+            connected_account_custom_metadata=DeepAttrDict(
+                d.get("connected_account_custom_metadata", None)
+            ),
+            connected_account_id=d.get("connected_account_id", None),
+            controller_mode=d.get("controller_mode", None),
+            created_at=d.get("created_at", None),
+            customer_key=d.get("customer_key", None),
+            device_custom_metadata=DeepAttrDict(d.get("device_custom_metadata", None)),
+            device_id=d.get("device_id", None),
+            event_description=d.get("event_description", None),
+            event_id=d.get("event_id", None),
+            event_type=d.get("event_type", None),
+            heating_set_point_celsius=d.get("heating_set_point_celsius", None),
+            heating_set_point_fahrenheit=d.get("heating_set_point_fahrenheit", None),
+            occurred_at=d.get("occurred_at", None),
+            workspace_id=d.get("workspace_id", None),
+        )
+
+
+@dataclass
 class DeviceNameChangedEvent:
     """The name of a device was changed.
 
@@ -9904,6 +10048,8 @@ SeamEvent = Union[
     ThermostatTemperatureThresholdNoLongerExceededEvent,
     ThermostatTemperatureReachedSetPointEvent,
     ThermostatTemperatureChangedEvent,
+    PoolTemperatureReachedSetPointEvent,
+    PoolManuallyAdjustedEvent,
     DeviceNameChangedEvent,
     CameraActivatedEvent,
     DeviceDoorbellRangEvent,
@@ -10026,6 +10172,8 @@ _SEAM_EVENT_VARIANTS: Dict[str, Any] = {
     "thermostat.temperature_threshold_no_longer_exceeded": ThermostatTemperatureThresholdNoLongerExceededEvent,
     "thermostat.temperature_reached_set_point": ThermostatTemperatureReachedSetPointEvent,
     "thermostat.temperature_changed": ThermostatTemperatureChangedEvent,
+    "pool.temperature_reached_set_point": PoolTemperatureReachedSetPointEvent,
+    "pool.manually_adjusted": PoolManuallyAdjustedEvent,
     "device.name_changed": DeviceNameChangedEvent,
     "camera.activated": CameraActivatedEvent,
     "device.doorbell_rang": DeviceDoorbellRangEvent,

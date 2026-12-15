@@ -141,6 +141,7 @@ class AbstractConnectWebviews(abc.ABC):
                 "noise_sensors",
                 "access_control_systems",
                 "cameras",
+                "pools",
                 "connectors",
                 "internal_beta",
             ]
@@ -380,6 +381,7 @@ class AbstractAsyncConnectWebviews(abc.ABC):
                 "noise_sensors",
                 "access_control_systems",
                 "cameras",
+                "pools",
                 "connectors",
                 "internal_beta",
             ]
@@ -626,6 +628,7 @@ class ConnectWebviews(AbstractConnectWebviews):
                 "noise_sensors",
                 "access_control_systems",
                 "cameras",
+                "pools",
                 "connectors",
                 "internal_beta",
             ]
@@ -966,6 +969,7 @@ class AsyncConnectWebviews(AbstractAsyncConnectWebviews):
                 "noise_sensors",
                 "access_control_systems",
                 "cameras",
+                "pools",
                 "connectors",
                 "internal_beta",
             ]

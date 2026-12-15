@@ -12,6 +12,8 @@ class DeviceProvider:
 
     :ivar can_configure_auto_lock: Indicates whether the lock supports configuring automatic locking.
 
+    :ivar can_control_temperature: Indicates whether the device supports controlling its primary target temperature.
+
     :ivar can_hvac_cool: Indicates whether the thermostat supports cooling.
 
     :ivar can_hvac_heat: Indicates whether the thermostat supports heating.
@@ -63,6 +65,7 @@ class DeviceProvider:
 
     can_activate_weekly_program: Optional[bool]
     can_configure_auto_lock: Optional[bool]
+    can_control_temperature: Optional[bool]
     can_hvac_cool: Optional[bool]
     can_hvac_heat: Optional[bool]
     can_hvac_heat_cool: Optional[bool]
@@ -185,6 +188,7 @@ class DeviceProvider:
             "noise_sensors",
             "access_control_systems",
             "cameras",
+            "pools",
             "connectors",
         ]
     ]
@@ -194,6 +198,7 @@ class DeviceProvider:
         return cls(
             can_activate_weekly_program=d.get("can_activate_weekly_program", None),
             can_configure_auto_lock=d.get("can_configure_auto_lock", None),
+            can_control_temperature=d.get("can_control_temperature", None),
             can_hvac_cool=d.get("can_hvac_cool", None),
             can_hvac_heat=d.get("can_hvac_heat", None),
             can_hvac_heat_cool=d.get("can_hvac_heat_cool", None),

@@ -69,6 +69,7 @@ from .noise_sensors import (
     AsyncNoiseSensors,
 )
 from .phones import AbstractPhones, Phones, AbstractAsyncPhones, AsyncPhones
+from .pools import AbstractPools, Pools, AbstractAsyncPools, AsyncPools
 from .spaces import AbstractSpaces, Spaces, AbstractAsyncSpaces, AsyncSpaces
 from .thermostats import (
     AbstractThermostats,
@@ -110,6 +111,7 @@ class AbstractRoutes(abc.ABC):
     media: AbstractMedia
     noise_sensors: AbstractNoiseSensors
     phones: AbstractPhones
+    pools: AbstractPools
     spaces: AbstractSpaces
     thermostats: AbstractThermostats
     user_identities: AbstractUserIdentities
@@ -136,6 +138,7 @@ class AbstractAsyncRoutes(abc.ABC):
     media: AbstractAsyncMedia
     noise_sensors: AbstractAsyncNoiseSensors
     phones: AbstractAsyncPhones
+    pools: AbstractAsyncPools
     spaces: AbstractAsyncSpaces
     thermostats: AbstractAsyncThermostats
     user_identities: AbstractAsyncUserIdentities
@@ -162,6 +165,7 @@ class Routes(AbstractRoutes):
         self.media = Media(client=client, defaults=defaults)
         self.noise_sensors = NoiseSensors(client=client, defaults=defaults)
         self.phones = Phones(client=client, defaults=defaults)
+        self.pools = Pools(client=client, defaults=defaults)
         self.spaces = Spaces(client=client, defaults=defaults)
         self.thermostats = Thermostats(client=client, defaults=defaults)
         self.user_identities = UserIdentities(client=client, defaults=defaults)
@@ -190,6 +194,7 @@ class AsyncRoutes(AbstractAsyncRoutes):
         self.media = AsyncMedia(client=client, defaults=defaults)
         self.noise_sensors = AsyncNoiseSensors(client=client, defaults=defaults)
         self.phones = AsyncPhones(client=client, defaults=defaults)
+        self.pools = AsyncPools(client=client, defaults=defaults)
         self.spaces = AsyncSpaces(client=client, defaults=defaults)
         self.thermostats = AsyncThermostats(client=client, defaults=defaults)
         self.user_identities = AsyncUserIdentities(client=client, defaults=defaults)
