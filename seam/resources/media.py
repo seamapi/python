@@ -28,7 +28,10 @@ class Media:
 
     :ivar video_codec: Video codec used to encode the media. Only present for video media. ``hevc`` (H.265) playback support varies by browser and device, so check compatibility before assuming a clip plays inline.
 
-    :ivar workspace_id: ID of the workspace that contains the media."""
+    :ivar workspace_id: ID of the workspace that contains the media.
+
+    .. deprecated::
+       Use ``/cameras/get_clip`` or ``/cameras/get_image`` with ``event_id`` instead."""
 
     content_type: Optional[str]
     created_at: str

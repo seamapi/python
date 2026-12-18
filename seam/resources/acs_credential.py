@@ -21,7 +21,7 @@ class AcsCredential:
 
     For granting a person access to a space, `Access Grants <https://www.seam.co/docs/use-cases/granting-access>`_ are the default and recommended approach. Use the lower-level ACS credential API directly only when you specifically need to manage individual credentials.
 
-    :ivar access_method: Access method for the `credential <https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials>`_. Supported values: ``code``, ``card``, ``mobile_key``, ``cloud_key``.
+    :ivar access_method: Access method for the `credential <https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials>`_. Supported values: ``code``, ``card``, ``mobile_key``, ``cloud_key``, ``qr_code``.
 
     :ivar acs_credential_id: ID of the `credential <https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials>`_.
 
@@ -409,7 +409,7 @@ class AcsCredential:
         "schedule_rounded_up": ScheduleRoundedUpWarning,
     }
 
-    access_method: Literal["code", "card", "mobile_key", "cloud_key"]
+    access_method: Literal["code", "card", "mobile_key", "cloud_key", "qr_code"]
     acs_credential_id: str
     acs_credential_pool_id: Optional[str]
     acs_system_id: str

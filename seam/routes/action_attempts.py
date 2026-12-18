@@ -39,6 +39,8 @@ class AbstractActionAttempts(abc.ABC):
         action_types: Optional[
             List[
                 Literal[
+                    "GET_CAMERA_CLIP",
+                    "GET_CAMERA_IMAGE",
                     "LOCK_DOOR",
                     "UNLOCK_DOOR",
                     "SCAN_CREDENTIAL",
@@ -120,6 +122,8 @@ class AbstractAsyncActionAttempts(abc.ABC):
         action_types: Optional[
             List[
                 Literal[
+                    "GET_CAMERA_CLIP",
+                    "GET_CAMERA_IMAGE",
                     "LOCK_DOOR",
                     "UNLOCK_DOOR",
                     "SCAN_CREDENTIAL",
@@ -230,6 +234,8 @@ class ActionAttempts(AbstractActionAttempts):
         action_types: Optional[
             List[
                 Literal[
+                    "GET_CAMERA_CLIP",
+                    "GET_CAMERA_IMAGE",
                     "LOCK_DOOR",
                     "UNLOCK_DOOR",
                     "SCAN_CREDENTIAL",
@@ -360,6 +366,8 @@ class AsyncActionAttempts(AbstractAsyncActionAttempts):
         action_types: Optional[
             List[
                 Literal[
+                    "GET_CAMERA_CLIP",
+                    "GET_CAMERA_IMAGE",
                     "LOCK_DOOR",
                     "UNLOCK_DOOR",
                     "SCAN_CREDENTIAL",

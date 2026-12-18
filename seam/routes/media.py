@@ -7,6 +7,8 @@ from ..response import unwrap
 
 
 class AbstractMedia(abc.ABC):
+    """.. deprecated::
+    This route is deprecated."""
 
     @abc.abstractmethod
     def get(
@@ -18,11 +20,17 @@ class AbstractMedia(abc.ABC):
 
         :param format: Response format. ``json`` returns the media object. ``redirect`` responds with a ``302`` redirect to the media's download URL, so you can use this endpoint directly as the source of an image or video.
 
-        :returns: OK"""
+        :returns: OK
+
+        .. deprecated::
+           Use ``/cameras/get_clip`` or ``/cameras/get_image`` with ``event_id`` instead.
+        """
         raise NotImplementedError()
 
 
 class AbstractAsyncMedia(abc.ABC):
+    """.. deprecated::
+    This route is deprecated."""
 
     @abc.abstractmethod
     async def get(
@@ -34,11 +42,18 @@ class AbstractAsyncMedia(abc.ABC):
 
         :param format: Response format. ``json`` returns the media object. ``redirect`` responds with a ``302`` redirect to the media's download URL, so you can use this endpoint directly as the source of an image or video.
 
-        :returns: OK"""
+        :returns: OK
+
+        .. deprecated::
+           Use ``/cameras/get_clip`` or ``/cameras/get_image`` with ``event_id`` instead.
+        """
         raise NotImplementedError()
 
 
 class Media(AbstractMedia):
+    """.. deprecated::
+    This route is deprecated."""
+
     def __init__(self, client: SeamHttpClient, defaults: Dict[str, Any]):
         self.client = client
         self.defaults = defaults
@@ -55,7 +70,11 @@ class Media(AbstractMedia):
 
         :param format: Response format. ``json`` returns the media object. ``redirect`` responds with a ``302`` redirect to the media's download URL, so you can use this endpoint directly as the source of an image or video.
 
-        :returns: OK"""
+        :returns: OK
+
+        .. deprecated::
+           Use ``/cameras/get_clip`` or ``/cameras/get_image`` with ``event_id`` instead.
+        """
         params: Dict[str, Any] = {}
 
         if media_id is not None:
@@ -68,6 +87,9 @@ class Media(AbstractMedia):
 
 
 class AsyncMedia(AbstractAsyncMedia):
+    """.. deprecated::
+    This route is deprecated."""
+
     def __init__(self, client: AsyncSeamHttpClient, defaults: Dict[str, Any]):
         self.client = client
         self.defaults = defaults
@@ -84,7 +106,11 @@ class AsyncMedia(AbstractAsyncMedia):
 
         :param format: Response format. ``json`` returns the media object. ``redirect`` responds with a ``302`` redirect to the media's download URL, so you can use this endpoint directly as the source of an image or video.
 
-        :returns: OK"""
+        :returns: OK
+
+        .. deprecated::
+           Use ``/cameras/get_clip`` or ``/cameras/get_image`` with ``event_id`` instead.
+        """
         params: Dict[str, Any] = {}
 
         if media_id is not None:

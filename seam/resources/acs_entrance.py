@@ -39,6 +39,8 @@ class AcsEntrance:
 
     :ivar can_unlock_with_mobile_key: Indicates whether the ACS entrance can be unlocked with mobile key credentials.
 
+    :ivar can_unlock_with_qr_code: Indicates whether the ACS entrance can be unlocked with QR code credentials.
+
     :ivar connected_account_id: ID of the `connected account <https://www.seam.co/docs/low-level-apis/access-systems/retrieving-entrance-details>`_ associated with the `entrance <https://www.seam.co/docs/low-level-apis/access-systems/retrieving-entrance-details>`_.
 
     :ivar created_at: Date and time at which the `entrance <https://www.seam.co/docs/low-level-apis/access-systems/retrieving-entrance-details>`_ was created.
@@ -577,6 +579,7 @@ class AcsEntrance:
     can_unlock_with_cloud_key: Optional[bool]
     can_unlock_with_code: Optional[bool]
     can_unlock_with_mobile_key: Optional[bool]
+    can_unlock_with_qr_code: Optional[bool]
     connected_account_id: str
     created_at: str
     display_name: str
@@ -624,6 +627,7 @@ class AcsEntrance:
             can_unlock_with_cloud_key=d.get("can_unlock_with_cloud_key", None),
             can_unlock_with_code=d.get("can_unlock_with_code", None),
             can_unlock_with_mobile_key=d.get("can_unlock_with_mobile_key", None),
+            can_unlock_with_qr_code=d.get("can_unlock_with_qr_code", None),
             connected_account_id=d.get("connected_account_id", None),
             created_at=d.get("created_at", None),
             display_name=d.get("display_name", None),

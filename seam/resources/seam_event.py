@@ -3985,7 +3985,7 @@ class AccessMethodIssuedEvent:
 
     :ivar is_backup_code: Indicates whether the code is a backup code (only present when mode is 'code' and a backup code was used).
 
-    :ivar mode: Mode of the affected access method: ``code``, ``card``, ``mobile_key``, or ``cloud_key``.
+    :ivar mode: Mode of the affected access method: ``code``, ``card``, ``mobile_key``, ``cloud_key``, or ``qr_code``.
 
     :ivar occurred_at: Date and time at which the event occurred.
 
@@ -4000,7 +4000,7 @@ class AccessMethodIssuedEvent:
     event_id: str
     event_type: Literal["access_method.issued"]
     is_backup_code: Optional[bool]
-    mode: Optional[Literal["code", "card", "mobile_key", "cloud_key"]]
+    mode: Optional[Literal["code", "card", "mobile_key", "cloud_key", "qr_code"]]
     occurred_at: str
     workspace_id: str
 
@@ -4040,7 +4040,7 @@ class AccessMethodRevokedEvent:
 
     :ivar event_type:
 
-    :ivar mode: Mode of the affected access method: ``code``, ``card``, ``mobile_key``, or ``cloud_key``.
+    :ivar mode: Mode of the affected access method: ``code``, ``card``, ``mobile_key``, ``cloud_key``, or ``qr_code``.
 
     :ivar occurred_at: Date and time at which the event occurred.
 
@@ -4053,7 +4053,7 @@ class AccessMethodRevokedEvent:
     event_description: str
     event_id: str
     event_type: Literal["access_method.revoked"]
-    mode: Optional[Literal["code", "card", "mobile_key", "cloud_key"]]
+    mode: Optional[Literal["code", "card", "mobile_key", "cloud_key", "qr_code"]]
     occurred_at: str
     workspace_id: str
 
@@ -4091,7 +4091,7 @@ class AccessMethodCardEncodingRequiredEvent:
 
     :ivar event_type:
 
-    :ivar mode: Mode of the affected access method: ``code``, ``card``, ``mobile_key``, or ``cloud_key``.
+    :ivar mode: Mode of the affected access method: ``code``, ``card``, ``mobile_key``, ``cloud_key``, or ``qr_code``.
 
     :ivar occurred_at: Date and time at which the event occurred.
 
@@ -4104,7 +4104,7 @@ class AccessMethodCardEncodingRequiredEvent:
     event_description: str
     event_id: str
     event_type: Literal["access_method.card_encoding_required"]
-    mode: Optional[Literal["code", "card", "mobile_key", "cloud_key"]]
+    mode: Optional[Literal["code", "card", "mobile_key", "cloud_key", "qr_code"]]
     occurred_at: str
     workspace_id: str
 
@@ -4144,7 +4144,7 @@ class AccessMethodDeletedEvent:
 
     :ivar failed_to_delete_access_code_ids: IDs of the access codes that were still set on a device when the access method was deleted. Access may still be possible with these codes until Seam removes them from the device. Each access code keeps its own deletion lifecycle, so watch it for ``access_code.deleted`` or ``access_code.failed_to_delete``. Only present when at least one access code was still set on a device.
 
-    :ivar mode: Mode of the affected access method: ``code``, ``card``, ``mobile_key``, or ``cloud_key``.
+    :ivar mode: Mode of the affected access method: ``code``, ``card``, ``mobile_key``, ``cloud_key``, or ``qr_code``.
 
     :ivar occurred_at: Date and time at which the event occurred.
 
@@ -4158,7 +4158,7 @@ class AccessMethodDeletedEvent:
     event_id: str
     event_type: Literal["access_method.deleted"]
     failed_to_delete_access_code_ids: Optional[List[str]]
-    mode: Optional[Literal["code", "card", "mobile_key", "cloud_key"]]
+    mode: Optional[Literal["code", "card", "mobile_key", "cloud_key", "qr_code"]]
     occurred_at: str
     workspace_id: str
 
@@ -4203,7 +4203,7 @@ class AccessMethodReissuedEvent:
 
     :ivar is_backup_code: Indicates whether the code is a backup code (only present when mode is 'code' and a backup code was used).
 
-    :ivar mode: Mode of the affected access method: ``code``, ``card``, ``mobile_key``, or ``cloud_key``.
+    :ivar mode: Mode of the affected access method: ``code``, ``card``, ``mobile_key``, ``cloud_key``, or ``qr_code``.
 
     :ivar occurred_at: Date and time at which the event occurred.
 
@@ -4218,7 +4218,7 @@ class AccessMethodReissuedEvent:
     event_id: str
     event_type: Literal["access_method.reissued"]
     is_backup_code: Optional[bool]
-    mode: Optional[Literal["code", "card", "mobile_key", "cloud_key"]]
+    mode: Optional[Literal["code", "card", "mobile_key", "cloud_key", "qr_code"]]
     occurred_at: str
     workspace_id: str
 
@@ -4258,7 +4258,7 @@ class AccessMethodCreatedEvent:
 
     :ivar event_type:
 
-    :ivar mode: Mode of the affected access method: ``code``, ``card``, ``mobile_key``, or ``cloud_key``.
+    :ivar mode: Mode of the affected access method: ``code``, ``card``, ``mobile_key``, ``cloud_key``, or ``qr_code``.
 
     :ivar occurred_at: Date and time at which the event occurred.
 
@@ -4271,7 +4271,7 @@ class AccessMethodCreatedEvent:
     event_description: str
     event_id: str
     event_type: Literal["access_method.created"]
-    mode: Optional[Literal["code", "card", "mobile_key", "cloud_key"]]
+    mode: Optional[Literal["code", "card", "mobile_key", "cloud_key", "qr_code"]]
     occurred_at: str
     workspace_id: str
 
@@ -4309,7 +4309,7 @@ class AccessMethodDelayInIssuingEvent:
 
     :ivar event_type:
 
-    :ivar mode: Mode of the affected access method: ``code``, ``card``, ``mobile_key``, or ``cloud_key``.
+    :ivar mode: Mode of the affected access method: ``code``, ``card``, ``mobile_key``, ``cloud_key``, or ``qr_code``.
 
     :ivar occurred_at: Date and time at which the event occurred.
 
@@ -4322,7 +4322,7 @@ class AccessMethodDelayInIssuingEvent:
     event_description: str
     event_id: str
     event_type: Literal["access_method.delay_in_issuing"]
-    mode: Optional[Literal["code", "card", "mobile_key", "cloud_key"]]
+    mode: Optional[Literal["code", "card", "mobile_key", "cloud_key", "qr_code"]]
     occurred_at: str
     workspace_id: str
 
@@ -4360,7 +4360,7 @@ class AccessMethodFailedToIssueEvent:
 
     :ivar event_type:
 
-    :ivar mode: Mode of the affected access method: ``code``, ``card``, ``mobile_key``, or ``cloud_key``.
+    :ivar mode: Mode of the affected access method: ``code``, ``card``, ``mobile_key``, ``cloud_key``, or ``qr_code``.
 
     :ivar occurred_at: Date and time at which the event occurred.
 
@@ -4373,7 +4373,7 @@ class AccessMethodFailedToIssueEvent:
     event_description: str
     event_id: str
     event_type: Literal["access_method.failed_to_issue"]
-    mode: Optional[Literal["code", "card", "mobile_key", "cloud_key"]]
+    mode: Optional[Literal["code", "card", "mobile_key", "cloud_key", "qr_code"]]
     occurred_at: str
     workspace_id: str
 
@@ -4411,7 +4411,7 @@ class AccessMethodFailedToDeleteEvent:
 
     :ivar event_type:
 
-    :ivar mode: Mode of the affected access method: ``code``, ``card``, ``mobile_key``, or ``cloud_key``.
+    :ivar mode: Mode of the affected access method: ``code``, ``card``, ``mobile_key``, ``cloud_key``, or ``qr_code``.
 
     :ivar occurred_at: Date and time at which the event occurred.
 
@@ -4424,7 +4424,7 @@ class AccessMethodFailedToDeleteEvent:
     event_description: str
     event_id: str
     event_type: Literal["access_method.failed_to_delete"]
-    mode: Optional[Literal["code", "card", "mobile_key", "cloud_key"]]
+    mode: Optional[Literal["code", "card", "mobile_key", "cloud_key", "qr_code"]]
     occurred_at: str
     workspace_id: str
 
@@ -9597,6 +9597,10 @@ class DeviceNameChangedEvent:
 class CameraActivatedEvent:
     """A camera was activated, for example, by motion detection. For Ring cameras, this event is available only in the Seam Console, not through the API or webhooks.
 
+    :ivar can_get_clip: Whether a video clip was expected to be retrievable when the event occurred. False when clips are normally supported but known to be unavailable; omitted when unsupported or not expected.
+
+    :ivar can_get_image: Whether a representative still image was expected to be retrievable when the event occurred. False when images are normally supported but known to be unavailable; omitted when unsupported or not expected.
+
     :ivar connected_account_custom_metadata: Custom metadata of the connected account, present when connected_account_id is provided.
 
     :ivar connected_account_id: ID of the connected account associated with the event.
@@ -9617,18 +9621,20 @@ class CameraActivatedEvent:
 
     :ivar event_type:
 
-    :ivar image_url: URL to a thumbnail image captured at the time of activation.
+    :ivar image_url: Deprecated: Use ``/cameras/get_image`` with ``event_id`` instead. URL to a thumbnail image captured at the time of activation.
 
     :ivar is_motion_detected: Whether motion detection activated the camera, if known.
 
-    :ivar media_ids: IDs of the media, such as a video clip and a thumbnail image, captured for this activation. Use ``/media/get`` to retrieve each one.
+    :ivar media_ids: Deprecated: Use ``/cameras/get_image`` or ``/cameras/get_clip`` with ``event_id`` instead. IDs of the media, such as a video clip and a thumbnail image, captured for this activation. Use ``/media/get`` to retrieve each one.
 
     :ivar occurred_at: Date and time at which the event occurred.
 
-    :ivar video_url: URL to a short video clip captured at the time of activation.
+    :ivar video_url: Deprecated: Use ``/cameras/get_clip`` with ``event_id`` instead. URL to a short video clip captured at the time of activation.
 
     :ivar workspace_id: ID of the workspace associated with the event."""
 
+    can_get_clip: Optional[bool]
+    can_get_image: Optional[bool]
     connected_account_custom_metadata: Optional[Dict[str, Union[str, bool]]]
     connected_account_id: str
     created_at: str
@@ -9649,6 +9655,8 @@ class CameraActivatedEvent:
     @classmethod
     def from_dict(cls, d: Any):
         return cls(
+            can_get_clip=d.get("can_get_clip", None),
+            can_get_image=d.get("can_get_image", None),
             connected_account_custom_metadata=DeepAttrDict(
                 d.get("connected_account_custom_metadata", None)
             ),
@@ -9674,6 +9682,10 @@ class CameraActivatedEvent:
 class DeviceDoorbellRangEvent:
     """A doorbell button was pressed on a device. For Ring cameras, this event is available only in the Seam Console, not through the API or webhooks.
 
+    :ivar can_get_clip: Whether a video clip was expected to be retrievable when the event occurred. False when clips are normally supported but known to be unavailable; omitted when unsupported or not expected.
+
+    :ivar can_get_image: Whether a representative still image was expected to be retrievable when the event occurred. False when images are normally supported but known to be unavailable; omitted when unsupported or not expected.
+
     :ivar connected_account_custom_metadata: Custom metadata of the connected account, present when connected_account_id is provided.
 
     :ivar connected_account_id: ID of the connected account associated with the event.
@@ -9692,16 +9704,18 @@ class DeviceDoorbellRangEvent:
 
     :ivar event_type:
 
-    :ivar image_url: URL to a thumbnail image captured at the time the doorbell was pressed.
+    :ivar image_url: Deprecated: Use ``/cameras/get_image`` with ``event_id`` instead. URL to a thumbnail image captured at the time the doorbell was pressed.
 
-    :ivar media_ids: IDs of the media, such as a video clip and a thumbnail image, captured when the doorbell was pressed. Use ``/media/get`` to retrieve each one.
+    :ivar media_ids: Deprecated: Use ``/cameras/get_image`` or ``/cameras/get_clip`` with ``event_id`` instead. IDs of the media, such as a video clip and a thumbnail image, captured when the doorbell was pressed. Use ``/media/get`` to retrieve each one.
 
     :ivar occurred_at: Date and time at which the event occurred.
 
-    :ivar video_url: URL to a short video clip captured at the time the doorbell was pressed.
+    :ivar video_url: Deprecated: Use ``/cameras/get_clip`` with ``event_id`` instead. URL to a short video clip captured at the time the doorbell was pressed.
 
     :ivar workspace_id: ID of the workspace associated with the event."""
 
+    can_get_clip: Optional[bool]
+    can_get_image: Optional[bool]
     connected_account_custom_metadata: Optional[Dict[str, Union[str, bool]]]
     connected_account_id: str
     created_at: str
@@ -9720,6 +9734,8 @@ class DeviceDoorbellRangEvent:
     @classmethod
     def from_dict(cls, d: Any):
         return cls(
+            can_get_clip=d.get("can_get_clip", None),
+            can_get_image=d.get("can_get_image", None),
             connected_account_custom_metadata=DeepAttrDict(
                 d.get("connected_account_custom_metadata", None)
             ),
