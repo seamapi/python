@@ -19,7 +19,7 @@ class AccessMethod:
 
     :ivar client_session_token: Token of the client session associated with the access method.
 
-    :ivar code: The actual PIN code for code access methods.
+    :ivar code: The PIN code for code access methods. Can be null until the access method is first issued. The PIN can change after that, for example when the access method is reissued on a new device, and the ``access_method.reissued`` event carries the new PIN.
 
     :ivar created_at: Date and time at which the access method was created.
 
@@ -45,7 +45,7 @@ class AccessMethod:
 
     :ivar issued_at: Date and time at which the access method was issued.
 
-    :ivar mode: Access method mode. Supported values: ``code``, ``card``, ``mobile_key``, ``cloud_key``.
+    :ivar mode: Access method mode. Supported values: ``code``, ``card``, ``mobile_key``, ``cloud_key``, ``qr_code``.
 
     :ivar pending_mutations: Pending mutations for the `access method <https://www.seam.co/docs/use-cases/granting-access/creating-an-access-grant>`_. Indicates operations that are in progress.
 
@@ -591,7 +591,7 @@ class AccessMethod:
     is_ready_for_assignment: Optional[bool]
     is_ready_for_encoding: Optional[bool]
     issued_at: Optional[str]
-    mode: Literal["code", "card", "mobile_key", "cloud_key"]
+    mode: Literal["code", "card", "mobile_key", "cloud_key", "qr_code"]
     pending_mutations: List[PendingMutations]
     warnings: List[Warnings]
     workspace_id: str

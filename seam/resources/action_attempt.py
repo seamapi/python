@@ -5,6 +5,306 @@ from ..resource_mapping import ResourceMapping
 
 
 @dataclass
+class GetCameraClipSuccessActionAttempt:
+    """
+
+    :ivar action_attempt_id: ID of the action attempt.
+
+    :ivar action_type:
+
+    :ivar created_at: Date and time at which the action attempt was created.
+
+    :ivar error:
+
+    :ivar result:
+
+    :ivar status:"""
+
+    @dataclass
+    class Result(ResourceMapping):
+        """
+
+        :ivar expires_at: When the download URL expires. Seam-signed URLs expire after about five minutes. Omitted when the expiry is unknown.
+
+        :ivar mime_type: MIME type of the clip, when known.
+
+        :ivar url: Short-lived download URL for the clip."""
+
+        expires_at: Optional[str]
+        mime_type: Optional[str]
+        url: str
+
+        @classmethod
+        def from_dict(cls, d: Any):
+            return cls(
+                expires_at=d.get("expires_at", None),
+                mime_type=d.get("mime_type", None),
+                url=d.get("url", None),
+            )
+
+    action_attempt_id: str
+    action_type: Literal["GET_CAMERA_CLIP"]
+    created_at: str
+    error: None
+    result: Result
+    status: Literal["success"]
+
+    @classmethod
+    def from_dict(cls, d: Any):
+        return cls(
+            action_attempt_id=d.get("action_attempt_id", None),
+            action_type=d.get("action_type", None),
+            created_at=d.get("created_at", None),
+            error=d.get("error", None),
+            result=cls.Result.from_dict(d.get("result") or {}),
+            status=d.get("status", None),
+        )
+
+
+@dataclass
+class GetCameraClipPendingActionAttempt:
+    """
+
+    :ivar action_attempt_id: ID of the action attempt.
+
+    :ivar action_type:
+
+    :ivar created_at: Date and time at which the action attempt was created.
+
+    :ivar error:
+
+    :ivar result:
+
+    :ivar status:"""
+
+    action_attempt_id: str
+    action_type: Literal["GET_CAMERA_CLIP"]
+    created_at: str
+    error: None
+    result: None
+    status: Literal["pending"]
+
+    @classmethod
+    def from_dict(cls, d: Any):
+        return cls(
+            action_attempt_id=d.get("action_attempt_id", None),
+            action_type=d.get("action_type", None),
+            created_at=d.get("created_at", None),
+            error=d.get("error", None),
+            result=d.get("result", None),
+            status=d.get("status", None),
+        )
+
+
+@dataclass
+class GetCameraClipErrorActionAttempt:
+    """
+
+    :ivar action_attempt_id: ID of the action attempt.
+
+    :ivar action_type:
+
+    :ivar created_at: Date and time at which the action attempt was created.
+
+    :ivar error:
+
+    :ivar result:
+
+    :ivar status:"""
+
+    @dataclass
+    class Error(ResourceMapping):
+        """
+
+        :ivar message:
+
+        :ivar type:"""
+
+        message: str
+        type: Literal[
+            "uncategorized_error",
+            "action_attempt_expired",
+            "clip_not_found",
+            "clip_expired",
+        ]
+
+        @classmethod
+        def from_dict(cls, d: Any):
+            return cls(
+                message=d.get("message", None),
+                type=d.get("type", None),
+            )
+
+    action_attempt_id: str
+    action_type: Literal["GET_CAMERA_CLIP"]
+    created_at: str
+    error: Error
+    result: None
+    status: Literal["error"]
+
+    @classmethod
+    def from_dict(cls, d: Any):
+        return cls(
+            action_attempt_id=d.get("action_attempt_id", None),
+            action_type=d.get("action_type", None),
+            created_at=d.get("created_at", None),
+            error=cls.Error.from_dict(d.get("error") or {}),
+            result=d.get("result", None),
+            status=d.get("status", None),
+        )
+
+
+@dataclass
+class GetCameraImageSuccessActionAttempt:
+    """
+
+    :ivar action_attempt_id: ID of the action attempt.
+
+    :ivar action_type:
+
+    :ivar created_at: Date and time at which the action attempt was created.
+
+    :ivar error:
+
+    :ivar result:
+
+    :ivar status:"""
+
+    @dataclass
+    class Result(ResourceMapping):
+        """
+
+        :ivar expires_at: When the download URL expires. Seam-signed URLs expire after about five minutes. Omitted when the expiry is unknown.
+
+        :ivar mime_type: MIME type of the image, when known.
+
+        :ivar url: Short-lived download URL for the image."""
+
+        expires_at: Optional[str]
+        mime_type: Optional[str]
+        url: str
+
+        @classmethod
+        def from_dict(cls, d: Any):
+            return cls(
+                expires_at=d.get("expires_at", None),
+                mime_type=d.get("mime_type", None),
+                url=d.get("url", None),
+            )
+
+    action_attempt_id: str
+    action_type: Literal["GET_CAMERA_IMAGE"]
+    created_at: str
+    error: None
+    result: Result
+    status: Literal["success"]
+
+    @classmethod
+    def from_dict(cls, d: Any):
+        return cls(
+            action_attempt_id=d.get("action_attempt_id", None),
+            action_type=d.get("action_type", None),
+            created_at=d.get("created_at", None),
+            error=d.get("error", None),
+            result=cls.Result.from_dict(d.get("result") or {}),
+            status=d.get("status", None),
+        )
+
+
+@dataclass
+class GetCameraImagePendingActionAttempt:
+    """
+
+    :ivar action_attempt_id: ID of the action attempt.
+
+    :ivar action_type:
+
+    :ivar created_at: Date and time at which the action attempt was created.
+
+    :ivar error:
+
+    :ivar result:
+
+    :ivar status:"""
+
+    action_attempt_id: str
+    action_type: Literal["GET_CAMERA_IMAGE"]
+    created_at: str
+    error: None
+    result: None
+    status: Literal["pending"]
+
+    @classmethod
+    def from_dict(cls, d: Any):
+        return cls(
+            action_attempt_id=d.get("action_attempt_id", None),
+            action_type=d.get("action_type", None),
+            created_at=d.get("created_at", None),
+            error=d.get("error", None),
+            result=d.get("result", None),
+            status=d.get("status", None),
+        )
+
+
+@dataclass
+class GetCameraImageErrorActionAttempt:
+    """
+
+    :ivar action_attempt_id: ID of the action attempt.
+
+    :ivar action_type:
+
+    :ivar created_at: Date and time at which the action attempt was created.
+
+    :ivar error:
+
+    :ivar result:
+
+    :ivar status:"""
+
+    @dataclass
+    class Error(ResourceMapping):
+        """
+
+        :ivar message:
+
+        :ivar type:"""
+
+        message: str
+        type: Literal[
+            "uncategorized_error",
+            "action_attempt_expired",
+            "image_not_found",
+            "image_expired",
+        ]
+
+        @classmethod
+        def from_dict(cls, d: Any):
+            return cls(
+                message=d.get("message", None),
+                type=d.get("type", None),
+            )
+
+    action_attempt_id: str
+    action_type: Literal["GET_CAMERA_IMAGE"]
+    created_at: str
+    error: Error
+    result: None
+    status: Literal["error"]
+
+    @classmethod
+    def from_dict(cls, d: Any):
+        return cls(
+            action_attempt_id=d.get("action_attempt_id", None),
+            action_type=d.get("action_type", None),
+            created_at=d.get("created_at", None),
+            error=cls.Error.from_dict(d.get("error") or {}),
+            result=d.get("result", None),
+            status=d.get("status", None),
+        )
+
+
+@dataclass
 class LockDoorSuccessActionAttempt:
     """Locking a door is pending.
 
@@ -413,7 +713,7 @@ class ScanCredentialSuccessActionAttempt:
         class AcsCredentialOnSeam(ResourceMapping):
             """Corresponding credential data as stored on Seam and the access system.
 
-            :ivar access_method: Access method for the `credential <https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials>`_. Supported values: ``code``, ``card``, ``mobile_key``, ``cloud_key``.
+            :ivar access_method: Access method for the `credential <https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials>`_. Supported values: ``code``, ``card``, ``mobile_key``, ``cloud_key``, ``qr_code``.
 
             :ivar acs_credential_id: ID of the `credential <https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials>`_.
 
@@ -630,7 +930,7 @@ class ScanCredentialSuccessActionAttempt:
                         original_code=d.get("original_code", None),
                     )
 
-            access_method: Literal["code", "card", "mobile_key", "cloud_key"]
+            access_method: Literal["code", "card", "mobile_key", "cloud_key", "qr_code"]
             acs_credential_id: str
             acs_credential_pool_id: Optional[str]
             acs_system_id: str
@@ -918,7 +1218,7 @@ class EncodeCredentialSuccessActionAttempt:
     class Result(ResourceMapping):
         """Result of an encoding attempt. If the attempt was successful, includes the credential data that was encoded onto the card.
 
-        :ivar access_method: Access method for the `credential <https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials>`_. Supported values: ``code``, ``card``, ``mobile_key``, ``cloud_key``.
+        :ivar access_method: Access method for the `credential <https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials>`_. Supported values: ``code``, ``card``, ``mobile_key``, ``cloud_key``, ``qr_code``.
 
         :ivar acs_credential_id: ID of the `credential <https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials>`_.
 
@@ -1133,7 +1433,7 @@ class EncodeCredentialSuccessActionAttempt:
                     original_code=d.get("original_code", None),
                 )
 
-        access_method: Literal["code", "card", "mobile_key", "cloud_key"]
+        access_method: Literal["code", "card", "mobile_key", "cloud_key", "qr_code"]
         acs_credential_id: str
         acs_credential_pool_id: Optional[str]
         acs_system_id: str
@@ -1373,7 +1673,7 @@ class ScanToAssignCredentialSuccessActionAttempt:
     class Result(ResourceMapping):
         """Result of a scan to assign attempt. If the attempt was successful, includes the credential data that was scanned and assigned.
 
-        :ivar access_method: Access method for the `credential <https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials>`_. Supported values: ``code``, ``card``, ``mobile_key``, ``cloud_key``.
+        :ivar access_method: Access method for the `credential <https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials>`_. Supported values: ``code``, ``card``, ``mobile_key``, ``cloud_key``, ``qr_code``.
 
         :ivar acs_credential_id: ID of the `credential <https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials>`_.
 
@@ -1588,7 +1888,7 @@ class ScanToAssignCredentialSuccessActionAttempt:
                     original_code=d.get("original_code", None),
                 )
 
-        access_method: Literal["code", "card", "mobile_key", "cloud_key"]
+        access_method: Literal["code", "card", "mobile_key", "cloud_key", "qr_code"]
         acs_credential_id: str
         acs_credential_pool_id: Optional[str]
         acs_system_id: str
@@ -1823,7 +2123,7 @@ class AssignCredentialSuccessActionAttempt:
 
         :ivar client_session_token: Token of the client session associated with the access method.
 
-        :ivar code: The actual PIN code for code access methods.
+        :ivar code: The PIN code for code access methods. Can be null until the access method is first issued. The PIN can change after that, for example when the access method is reissued on a new device, and the ``access_method.reissued`` event carries the new PIN.
 
         :ivar created_at: Date and time at which the access method was created.
 
@@ -1849,7 +2149,7 @@ class AssignCredentialSuccessActionAttempt:
 
         :ivar issued_at: Date and time at which the access method was issued.
 
-        :ivar mode: Access method mode. Supported values: ``code``, ``card``, ``mobile_key``, ``cloud_key``.
+        :ivar mode: Access method mode. Supported values: ``code``, ``card``, ``mobile_key``, ``cloud_key``, ``qr_code``.
 
         :ivar pending_mutations: Pending mutations for the `access method <https://www.seam.co/docs/use-cases/granting-access/creating-an-access-grant>`_. Indicates operations that are in progress.
 
@@ -2021,7 +2321,7 @@ class AssignCredentialSuccessActionAttempt:
         is_ready_for_assignment: Optional[bool]
         is_ready_for_encoding: Optional[bool]
         issued_at: Optional[str]
-        mode: Literal["code", "card", "mobile_key", "cloud_key"]
+        mode: Literal["code", "card", "mobile_key", "cloud_key", "qr_code"]
         pending_mutations: List[PendingMutations]
         warnings: List[Warnings]
         workspace_id: str
@@ -4559,6 +4859,12 @@ class UpdateNoiseThresholdErrorActionAttempt:
 
 
 ActionAttempt = Union[
+    GetCameraClipSuccessActionAttempt,
+    GetCameraClipPendingActionAttempt,
+    GetCameraClipErrorActionAttempt,
+    GetCameraImageSuccessActionAttempt,
+    GetCameraImagePendingActionAttempt,
+    GetCameraImageErrorActionAttempt,
     LockDoorSuccessActionAttempt,
     LockDoorPendingActionAttempt,
     LockDoorErrorActionAttempt,
@@ -4631,6 +4937,18 @@ ActionAttempt = Union[
     UpdateNoiseThresholdSuccessActionAttempt,
     UpdateNoiseThresholdPendingActionAttempt,
     UpdateNoiseThresholdErrorActionAttempt,
+]
+
+GetCameraClipActionAttempt = Union[
+    GetCameraClipSuccessActionAttempt,
+    GetCameraClipPendingActionAttempt,
+    GetCameraClipErrorActionAttempt,
+]
+
+GetCameraImageActionAttempt = Union[
+    GetCameraImageSuccessActionAttempt,
+    GetCameraImagePendingActionAttempt,
+    GetCameraImageErrorActionAttempt,
 ]
 
 LockDoorActionAttempt = Union[
@@ -4778,6 +5096,8 @@ UpdateNoiseThresholdActionAttempt = Union[
 ]
 
 SuccessActionAttempt = Union[
+    GetCameraClipSuccessActionAttempt,
+    GetCameraImageSuccessActionAttempt,
     LockDoorSuccessActionAttempt,
     UnlockDoorSuccessActionAttempt,
     ScanCredentialSuccessActionAttempt,
@@ -4805,6 +5125,8 @@ SuccessActionAttempt = Union[
 ]
 
 PendingActionAttempt = Union[
+    GetCameraClipPendingActionAttempt,
+    GetCameraImagePendingActionAttempt,
     LockDoorPendingActionAttempt,
     UnlockDoorPendingActionAttempt,
     ScanCredentialPendingActionAttempt,
@@ -4832,6 +5154,8 @@ PendingActionAttempt = Union[
 ]
 
 ErrorActionAttempt = Union[
+    GetCameraClipErrorActionAttempt,
+    GetCameraImageErrorActionAttempt,
     LockDoorErrorActionAttempt,
     UnlockDoorErrorActionAttempt,
     ScanCredentialErrorActionAttempt,
@@ -4859,6 +5183,12 @@ ErrorActionAttempt = Union[
 ]
 
 _ACTION_ATTEMPT_VARIANTS: Dict[Tuple[str, str], Any] = {
+    ("GET_CAMERA_CLIP", "success"): GetCameraClipSuccessActionAttempt,
+    ("GET_CAMERA_CLIP", "pending"): GetCameraClipPendingActionAttempt,
+    ("GET_CAMERA_CLIP", "error"): GetCameraClipErrorActionAttempt,
+    ("GET_CAMERA_IMAGE", "success"): GetCameraImageSuccessActionAttempt,
+    ("GET_CAMERA_IMAGE", "pending"): GetCameraImagePendingActionAttempt,
+    ("GET_CAMERA_IMAGE", "error"): GetCameraImageErrorActionAttempt,
     ("LOCK_DOOR", "success"): LockDoorSuccessActionAttempt,
     ("LOCK_DOOR", "pending"): LockDoorPendingActionAttempt,
     ("LOCK_DOOR", "error"): LockDoorErrorActionAttempt,

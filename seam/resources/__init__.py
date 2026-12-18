@@ -8,6 +8,12 @@ from .acs_entrance import AcsEntrance
 from .acs_system import AcsSystem
 from .acs_user import AcsUser
 from .action_attempt import (
+    GetCameraClipSuccessActionAttempt,
+    GetCameraClipPendingActionAttempt,
+    GetCameraClipErrorActionAttempt,
+    GetCameraImageSuccessActionAttempt,
+    GetCameraImagePendingActionAttempt,
+    GetCameraImageErrorActionAttempt,
     LockDoorSuccessActionAttempt,
     LockDoorPendingActionAttempt,
     LockDoorErrorActionAttempt,
@@ -80,6 +86,8 @@ from .action_attempt import (
     UpdateNoiseThresholdSuccessActionAttempt,
     UpdateNoiseThresholdPendingActionAttempt,
     UpdateNoiseThresholdErrorActionAttempt,
+    GetCameraClipActionAttempt,
+    GetCameraImageActionAttempt,
     LockDoorActionAttempt,
     UnlockDoorActionAttempt,
     ScanCredentialActionAttempt,
@@ -124,6 +132,7 @@ from .media import Media
 from .noise_threshold import NoiseThreshold
 from .pagination import Pagination
 from .phone import Phone
+from .pool_schedule import PoolSchedule
 from .seam_event import (
     AccessCodeCreatedEvent,
     AccessCodeChangedEvent,

@@ -123,7 +123,7 @@ class AccessCode:
 
     @dataclass
     class ProviderIssueError(ResourceMapping):
-        """Indicates a provider-specific issue that prevents the access code from being set or managed. Check the error message for details.
+        """Indicates an issue with the device provider that prevents Seam from setting or managing the access code. Seam sets this error only when it knows the cause. The error message describes the cause and what to do.
 
         :ivar created_at: Date and time at which Seam created the error.
 
@@ -1497,7 +1497,7 @@ class AccessCode:
 
     @dataclass
     class UnknownIssueWithAccessCodeWarning(ResourceMapping):
-        """An unknown issue occurred with the access code.
+        """Indicates that the device provider returned an error that Seam does not recognize, so Seam cannot name the cause. Appears only when an operation on the access code is also delayed or has failed.
 
         :ivar created_at: Date and time at which Seam created the warning.
 

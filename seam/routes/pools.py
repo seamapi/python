@@ -3,6 +3,12 @@ import abc
 from ..client import SeamHttpClient, AsyncSeamHttpClient
 from ..route import route_metadata
 from ..resources import ActionAttempt, Device, action_attempt_from_dict
+from .pools_schedules import (
+    AbstractPoolsSchedules,
+    PoolsSchedules,
+    AbstractAsyncPoolsSchedules,
+    AsyncPoolsSchedules,
+)
 from ..modules.action_attempts import (
     resolve_action_attempt,
     resolve_action_attempt_async,
@@ -12,6 +18,11 @@ from ..response import unwrap_list
 
 
 class AbstractPools(abc.ABC):
+
+    @property
+    @abc.abstractmethod
+    def schedules(self) -> AbstractPoolsSchedules:
+        raise NotImplementedError()
 
     @abc.abstractmethod
     def heat(
@@ -101,6 +112,11 @@ class AbstractPools(abc.ABC):
 
 
 class AbstractAsyncPools(abc.ABC):
+
+    @property
+    @abc.abstractmethod
+    def schedules(self) -> AbstractAsyncPoolsSchedules:
+        raise NotImplementedError()
 
     @abc.abstractmethod
     async def heat(
@@ -193,6 +209,11 @@ class Pools(AbstractPools):
     def __init__(self, client: SeamHttpClient, defaults: Dict[str, Any]):
         self.client = client
         self.defaults = defaults
+        self._schedules = PoolsSchedules(client=client, defaults=defaults)
+
+    @property
+    def schedules(self) -> PoolsSchedules:
+        return self._schedules
 
     @route_metadata(
         path="/pools/heat", at_least_one_parameter_names=(), has_pagination=False
@@ -350,6 +371,11 @@ class AsyncPools(AbstractAsyncPools):
     def __init__(self, client: AsyncSeamHttpClient, defaults: Dict[str, Any]):
         self.client = client
         self.defaults = defaults
+        self._schedules = AsyncPoolsSchedules(client=client, defaults=defaults)
+
+    @property
+    def schedules(self) -> AsyncPoolsSchedules:
+        return self._schedules
 
     @route_metadata(
         path="/pools/heat", at_least_one_parameter_names=(), has_pagination=False

@@ -249,7 +249,7 @@ class UnmanagedAccessGrant:
 
         :ivar instant_key_max_use_count: Maximum number of times the instant key can be used. Only applicable when mode is 'mobile_key'. Defaults to 1 if not specified.
 
-        :ivar mode: Access method mode. Supported values: ``code``, ``card``, ``mobile_key``, ``cloud_key``.
+        :ivar mode: Access method mode. Supported values: ``code``, ``card``, ``mobile_key``, ``cloud_key``, ``qr_code``.
         """
 
         code: Optional[str]
@@ -257,7 +257,7 @@ class UnmanagedAccessGrant:
         created_at: str
         display_name: str
         instant_key_max_use_count: Optional[int]
-        mode: Literal["code", "card", "mobile_key", "cloud_key"]
+        mode: Literal["code", "card", "mobile_key", "cloud_key", "qr_code"]
 
         @classmethod
         def from_dict(cls, d: Any):
