@@ -117,11 +117,12 @@ class AbstractConnectWebviews(abc.ABC):
                     "hayward_omnilogic",
                     "jandy_iaqualink",
                     "pentair_intellicenter",
-                    "hikvision",
+                    "hikvision_terminal",
                     "hikvision_camera",
                     "tuya",
                     "hid_cm",
                     "google_nest",
+                    "hikvision",
                     "slack",
                 ]
             ]
@@ -357,11 +358,12 @@ class AbstractAsyncConnectWebviews(abc.ABC):
                     "hayward_omnilogic",
                     "jandy_iaqualink",
                     "pentair_intellicenter",
-                    "hikvision",
+                    "hikvision_terminal",
                     "hikvision_camera",
                     "tuya",
                     "hid_cm",
                     "google_nest",
+                    "hikvision",
                     "slack",
                 ]
             ]
@@ -604,11 +606,12 @@ class ConnectWebviews(AbstractConnectWebviews):
                     "hayward_omnilogic",
                     "jandy_iaqualink",
                     "pentair_intellicenter",
-                    "hikvision",
+                    "hikvision_terminal",
                     "hikvision_camera",
                     "tuya",
                     "hid_cm",
                     "google_nest",
+                    "hikvision",
                     "slack",
                 ]
             ]
@@ -945,11 +948,12 @@ class AsyncConnectWebviews(AbstractAsyncConnectWebviews):
                     "hayward_omnilogic",
                     "jandy_iaqualink",
                     "pentair_intellicenter",
-                    "hikvision",
+                    "hikvision_terminal",
                     "hikvision_camera",
                     "tuya",
                     "hid_cm",
                     "google_nest",
+                    "hikvision",
                     "slack",
                 ]
             ]

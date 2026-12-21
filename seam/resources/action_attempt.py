@@ -2463,6 +2463,155 @@ class AssignCredentialErrorActionAttempt:
 
 
 @dataclass
+class GetQrCodeSuccessActionAttempt:
+    """Getting the QR code of an access method is pending.
+
+    :ivar action_attempt_id: ID of the action attempt.
+
+    :ivar action_type: Action attempt to track the status of getting the current QR code of an access method.
+
+    :ivar created_at: Date and time at which the action attempt was created.
+
+    :ivar error:
+
+    :ivar result: Result of getting the QR code of an access method.
+
+    :ivar status:"""
+
+    @dataclass
+    class Result(ResourceMapping):
+        """Result of getting the QR code of an access method.
+
+        :ivar access_method_id: ID of the access method that the QR code belongs to.
+
+        :ivar expires_at: Date and time at which the QR code stops working. Request a new QR code shortly before then. Omitted when the QR code does not change, in which case you can print or email it.
+
+        :ivar svg: QR code as SVG markup, black on white, with a logo in the middle. Anyone who has it can open the door. Returned when you get the action attempt, for at most 10 minutes after it succeeds. Omitted when you list action attempts.
+        """
+
+        access_method_id: str
+        expires_at: Optional[str]
+        svg: Optional[str]
+
+        @classmethod
+        def from_dict(cls, d: Any):
+            return cls(
+                access_method_id=d.get("access_method_id", None),
+                expires_at=d.get("expires_at", None),
+                svg=d.get("svg", None),
+            )
+
+    action_attempt_id: str
+    action_type: Literal["GET_QR_CODE"]
+    created_at: str
+    error: None
+    result: Result
+    status: Literal["success"]
+
+    @classmethod
+    def from_dict(cls, d: Any):
+        return cls(
+            action_attempt_id=d.get("action_attempt_id", None),
+            action_type=d.get("action_type", None),
+            created_at=d.get("created_at", None),
+            error=d.get("error", None),
+            result=cls.Result.from_dict(d.get("result") or {}),
+            status=d.get("status", None),
+        )
+
+
+@dataclass
+class GetQrCodePendingActionAttempt:
+    """Getting the QR code of an access method is pending.
+
+    :ivar action_attempt_id: ID of the action attempt.
+
+    :ivar action_type: Action attempt to track the status of getting the current QR code of an access method.
+
+    :ivar created_at: Date and time at which the action attempt was created.
+
+    :ivar error:
+
+    :ivar result: Result of getting the QR code of an access method.
+
+    :ivar status:"""
+
+    action_attempt_id: str
+    action_type: Literal["GET_QR_CODE"]
+    created_at: str
+    error: None
+    result: None
+    status: Literal["pending"]
+
+    @classmethod
+    def from_dict(cls, d: Any):
+        return cls(
+            action_attempt_id=d.get("action_attempt_id", None),
+            action_type=d.get("action_type", None),
+            created_at=d.get("created_at", None),
+            error=d.get("error", None),
+            result=d.get("result", None),
+            status=d.get("status", None),
+        )
+
+
+@dataclass
+class GetQrCodeErrorActionAttempt:
+    """Getting the QR code of an access method is pending.
+
+    :ivar action_attempt_id: ID of the action attempt.
+
+    :ivar action_type: Action attempt to track the status of getting the current QR code of an access method.
+
+    :ivar created_at: Date and time at which the action attempt was created.
+
+    :ivar error:
+
+    :ivar result: Result of getting the QR code of an access method.
+
+    :ivar status:"""
+
+    @dataclass
+    class Error(ResourceMapping):
+        """
+
+        :ivar message: Detailed description of the error. Provides insights into the issue and potentially how to rectify it.
+
+        :ivar type: Error type to indicate that the QR code cannot be shown. The access method is not issued yet or was revoked, its Access Grant has ended, or the QR code that this action attempt returned has expired.
+        """
+
+        message: str
+        type: Literal[
+            "uncategorized_error", "action_attempt_expired", "qr_code_unavailable"
+        ]
+
+        @classmethod
+        def from_dict(cls, d: Any):
+            return cls(
+                message=d.get("message", None),
+                type=d.get("type", None),
+            )
+
+    action_attempt_id: str
+    action_type: Literal["GET_QR_CODE"]
+    created_at: str
+    error: Error
+    result: None
+    status: Literal["error"]
+
+    @classmethod
+    def from_dict(cls, d: Any):
+        return cls(
+            action_attempt_id=d.get("action_attempt_id", None),
+            action_type=d.get("action_type", None),
+            created_at=d.get("created_at", None),
+            error=cls.Error.from_dict(d.get("error") or {}),
+            result=d.get("result", None),
+            status=d.get("status", None),
+        )
+
+
+@dataclass
 class ResetSandboxWorkspaceSuccessActionAttempt:
     """Resetting a sandbox workspace is pending.
 
@@ -4883,6 +5032,9 @@ ActionAttempt = Union[
     AssignCredentialSuccessActionAttempt,
     AssignCredentialPendingActionAttempt,
     AssignCredentialErrorActionAttempt,
+    GetQrCodeSuccessActionAttempt,
+    GetQrCodePendingActionAttempt,
+    GetQrCodeErrorActionAttempt,
     ResetSandboxWorkspaceSuccessActionAttempt,
     ResetSandboxWorkspacePendingActionAttempt,
     ResetSandboxWorkspaceErrorActionAttempt,
@@ -4985,6 +5137,12 @@ AssignCredentialActionAttempt = Union[
     AssignCredentialSuccessActionAttempt,
     AssignCredentialPendingActionAttempt,
     AssignCredentialErrorActionAttempt,
+]
+
+GetQrCodeActionAttempt = Union[
+    GetQrCodeSuccessActionAttempt,
+    GetQrCodePendingActionAttempt,
+    GetQrCodeErrorActionAttempt,
 ]
 
 ResetSandboxWorkspaceActionAttempt = Union[
@@ -5104,6 +5262,7 @@ SuccessActionAttempt = Union[
     EncodeCredentialSuccessActionAttempt,
     ScanToAssignCredentialSuccessActionAttempt,
     AssignCredentialSuccessActionAttempt,
+    GetQrCodeSuccessActionAttempt,
     ResetSandboxWorkspaceSuccessActionAttempt,
     SetFanModeSuccessActionAttempt,
     SetHvacModeSuccessActionAttempt,
@@ -5133,6 +5292,7 @@ PendingActionAttempt = Union[
     EncodeCredentialPendingActionAttempt,
     ScanToAssignCredentialPendingActionAttempt,
     AssignCredentialPendingActionAttempt,
+    GetQrCodePendingActionAttempt,
     ResetSandboxWorkspacePendingActionAttempt,
     SetFanModePendingActionAttempt,
     SetHvacModePendingActionAttempt,
@@ -5162,6 +5322,7 @@ ErrorActionAttempt = Union[
     EncodeCredentialErrorActionAttempt,
     ScanToAssignCredentialErrorActionAttempt,
     AssignCredentialErrorActionAttempt,
+    GetQrCodeErrorActionAttempt,
     ResetSandboxWorkspaceErrorActionAttempt,
     SetFanModeErrorActionAttempt,
     SetHvacModeErrorActionAttempt,
@@ -5213,6 +5374,9 @@ _ACTION_ATTEMPT_VARIANTS: Dict[Tuple[str, str], Any] = {
     ("ASSIGN_CREDENTIAL", "success"): AssignCredentialSuccessActionAttempt,
     ("ASSIGN_CREDENTIAL", "pending"): AssignCredentialPendingActionAttempt,
     ("ASSIGN_CREDENTIAL", "error"): AssignCredentialErrorActionAttempt,
+    ("GET_QR_CODE", "success"): GetQrCodeSuccessActionAttempt,
+    ("GET_QR_CODE", "pending"): GetQrCodePendingActionAttempt,
+    ("GET_QR_CODE", "error"): GetQrCodeErrorActionAttempt,
     ("RESET_SANDBOX_WORKSPACE", "success"): ResetSandboxWorkspaceSuccessActionAttempt,
     ("RESET_SANDBOX_WORKSPACE", "pending"): ResetSandboxWorkspacePendingActionAttempt,
     ("RESET_SANDBOX_WORKSPACE", "error"): ResetSandboxWorkspaceErrorActionAttempt,

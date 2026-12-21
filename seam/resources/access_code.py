@@ -1229,62 +1229,6 @@ class AccessCode:
             )
 
     @dataclass
-    class ExternalModificationInEffectWarning(ResourceMapping):
-        """Code was modified or removed externally after Seam successfully set it on the device. External modification is allowed for this code, so the externally modified state is being honored.
-
-        :ivar change_type: Indicates the type of external modification. ``modified`` means the code's PIN or schedule was changed. ``removed`` means the code was deleted from the device. ``deactivated`` means the code is still on the device but was disabled or suspended.
-
-        :ivar created_at: Date and time at which Seam created the warning.
-
-        :ivar message: Detailed description of the warning. Provides insights into the issue and potentially how to rectify it.
-
-        :ivar modified_fields: List of fields that were changed externally, with their previous and new values.
-
-        :ivar warning_code: Unique identifier of the type of warning. Enables quick recognition and categorization of the issue.
-        """
-
-        @dataclass
-        class ModifiedFields(ResourceMapping):
-            """List of fields that were changed externally, with their previous and new values.
-
-            :ivar field: The name of the field that was changed (e.g. ``code``, ``starts_at``, ``ends_at``).
-
-            :ivar from_: The previous value of the field.
-
-            :ivar to: The new value of the field."""
-
-            field: str
-            from_: Optional[str]
-            to: Optional[str]
-
-            @classmethod
-            def from_dict(cls, d: Any):
-                return cls(
-                    field=d.get("field", None),
-                    from_=d.get("from", None),
-                    to=d.get("to", None),
-                )
-
-        change_type: Optional[Literal["modified", "removed", "deactivated"]]
-        created_at: Optional[str]
-        message: str
-        modified_fields: Optional[List[ModifiedFields]]
-        warning_code: Literal["external_modification_in_effect"]
-
-        @classmethod
-        def from_dict(cls, d: Any):
-            return cls(
-                change_type=d.get("change_type", None),
-                created_at=d.get("created_at", None),
-                message=d.get("message", None),
-                modified_fields=[
-                    cls.ModifiedFields.from_dict(i)
-                    for i in d.get("modified_fields") or []
-                ],
-                warning_code=d.get("warning_code", None),
-            )
-
-    @dataclass
     class DelayInSettingOnDeviceWarning(ResourceMapping):
         """Delay in setting code on device.
 
@@ -1597,7 +1541,6 @@ class AccessCode:
     Warnings = Union[
         CodeRotatesPeriodicallyWarning,
         TimeFrameAdjustedForUnknownTimeZoneWarning,
-        ExternalModificationInEffectWarning,
         DelayInSettingOnDeviceWarning,
         DelayInRemovingFromDeviceWarning,
         DelayInIssuingWarning,
@@ -1612,7 +1555,6 @@ class AccessCode:
     _WarningsVariants = {
         "code_rotates_periodically": CodeRotatesPeriodicallyWarning,
         "time_frame_adjusted_for_unknown_time_zone": TimeFrameAdjustedForUnknownTimeZoneWarning,
-        "external_modification_in_effect": ExternalModificationInEffectWarning,
         "delay_in_setting_on_device": DelayInSettingOnDeviceWarning,
         "delay_in_removing_from_device": DelayInRemovingFromDeviceWarning,
         "delay_in_issuing": DelayInIssuingWarning,

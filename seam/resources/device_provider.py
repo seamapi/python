@@ -173,7 +173,7 @@ class DeviceProvider:
         "hayward_omnilogic",
         "jandy_iaqualink",
         "pentair_intellicenter",
-        "hikvision",
+        "hikvision_terminal",
         "hikvision_camera",
         "tuya",
     ]

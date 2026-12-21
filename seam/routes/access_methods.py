@@ -97,6 +97,22 @@ class AbstractAccessMethods(abc.ABC):
         raise NotImplementedError()
 
     @abc.abstractmethod
+    def get_qr_code(
+        self,
+        *,
+        access_method_id: str,
+        wait_for_action_attempt: Optional[Union[bool, Dict[str, float]]] = None,
+    ) -> ActionAttempt:
+        """Gets the current QR code of a specified ``qr_code`` access method. Returns an `action attempt <https://www.seam.co/docs/core-concepts/action-attempts>`_ whose result contains the QR code as an SVG image.
+
+        :param access_method_id: ID of the ``qr_code`` access method whose QR code to get.
+
+        :param wait_for_action_attempt: Whether, and for how long, to wait for the action attempt to finish.
+
+        :returns: OK"""
+        raise NotImplementedError()
+
+    @abc.abstractmethod
     def get_related(
         self,
         *,
@@ -273,6 +289,22 @@ class AbstractAsyncAccessMethods(abc.ABC):
         """Gets an access method.
 
         :param access_method_id: ID of access method to get.
+
+        :returns: OK"""
+        raise NotImplementedError()
+
+    @abc.abstractmethod
+    async def get_qr_code(
+        self,
+        *,
+        access_method_id: str,
+        wait_for_action_attempt: Optional[Union[bool, Dict[str, float]]] = None,
+    ) -> ActionAttempt:
+        """Gets the current QR code of a specified ``qr_code`` access method. Returns an `action attempt <https://www.seam.co/docs/core-concepts/action-attempts>`_ whose result contains the QR code as an SVG image.
+
+        :param access_method_id: ID of the ``qr_code`` access method whose QR code to get.
+
+        :param wait_for_action_attempt: Whether, and for how long, to wait for the action attempt to finish.
 
         :returns: OK"""
         raise NotImplementedError()
@@ -537,6 +569,44 @@ class AccessMethods(AbstractAccessMethods):
 
         return AccessMethod.from_dict(
             unwrap(res, "access_method", "/access_methods/get")
+        )
+
+    @route_metadata(
+        path="/access_methods/get_qr_code",
+        at_least_one_parameter_names=(),
+        has_pagination=False,
+    )
+    def get_qr_code(
+        self,
+        *,
+        access_method_id: str,
+        wait_for_action_attempt: Optional[Union[bool, Dict[str, float]]] = None,
+    ) -> ActionAttempt:
+        """Gets the current QR code of a specified ``qr_code`` access method. Returns an `action attempt <https://www.seam.co/docs/core-concepts/action-attempts>`_ whose result contains the QR code as an SVG image.
+
+        :param access_method_id: ID of the ``qr_code`` access method whose QR code to get.
+
+        :param wait_for_action_attempt: Whether, and for how long, to wait for the action attempt to finish.
+
+        :returns: OK"""
+        json_payload: Dict[str, Any] = {}
+
+        if access_method_id is not None:
+            json_payload["access_method_id"] = access_method_id
+        res = self.client.post("/access_methods/get_qr_code", json=json_payload)
+
+        wait_for_action_attempt = (
+            self.defaults.get("wait_for_action_attempt")
+            if wait_for_action_attempt is None
+            else wait_for_action_attempt
+        )
+
+        return resolve_action_attempt(
+            client=self.client,
+            action_attempt=action_attempt_from_dict(
+                unwrap(res, "action_attempt", "/access_methods/get_qr_code")
+            ),
+            wait_for_action_attempt=wait_for_action_attempt,
         )
 
     @route_metadata(
@@ -877,6 +947,44 @@ class AsyncAccessMethods(AbstractAsyncAccessMethods):
 
         return AccessMethod.from_dict(
             unwrap(res, "access_method", "/access_methods/get")
+        )
+
+    @route_metadata(
+        path="/access_methods/get_qr_code",
+        at_least_one_parameter_names=(),
+        has_pagination=False,
+    )
+    async def get_qr_code(
+        self,
+        *,
+        access_method_id: str,
+        wait_for_action_attempt: Optional[Union[bool, Dict[str, float]]] = None,
+    ) -> ActionAttempt:
+        """Gets the current QR code of a specified ``qr_code`` access method. Returns an `action attempt <https://www.seam.co/docs/core-concepts/action-attempts>`_ whose result contains the QR code as an SVG image.
+
+        :param access_method_id: ID of the ``qr_code`` access method whose QR code to get.
+
+        :param wait_for_action_attempt: Whether, and for how long, to wait for the action attempt to finish.
+
+        :returns: OK"""
+        json_payload: Dict[str, Any] = {}
+
+        if access_method_id is not None:
+            json_payload["access_method_id"] = access_method_id
+        res = await self.client.post("/access_methods/get_qr_code", json=json_payload)
+
+        wait_for_action_attempt = (
+            self.defaults.get("wait_for_action_attempt")
+            if wait_for_action_attempt is None
+            else wait_for_action_attempt
+        )
+
+        return await resolve_action_attempt_async(
+            client=self.client,
+            action_attempt=action_attempt_from_dict(
+                unwrap(res, "action_attempt", "/access_methods/get_qr_code")
+            ),
+            wait_for_action_attempt=wait_for_action_attempt,
         )
 
     @route_metadata(
