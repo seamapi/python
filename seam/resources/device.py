@@ -1671,12 +1671,15 @@ class Device:
         class HikvisionCameraMetadata(ResourceMapping):
             """Metadata for a Hikvision camera.
 
+            :ivar camera_name: Name given to the camera when it was connected to Seam.
+
             :ivar device_name: Device name configured on the camera.
 
             :ivar firmware_version: Firmware version reported by the camera.
 
             :ivar model: Model reported by the Hikvision camera."""
 
+            camera_name: Optional[str]
             device_name: Optional[str]
             firmware_version: Optional[str]
             model: Optional[str]
@@ -1684,6 +1687,7 @@ class Device:
             @classmethod
             def from_dict(cls, d: Any):
                 return cls(
+                    camera_name=d.get("camera_name", None),
                     device_name=d.get("device_name", None),
                     firmware_version=d.get("firmware_version", None),
                     model=d.get("model", None),
