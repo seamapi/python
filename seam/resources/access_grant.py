@@ -554,6 +554,33 @@ class AccessGrant:
                 warning_code=d.get("warning_code", None),
             )
 
+    @dataclass
+    class CredentialCapacityReachedWarning(ResourceMapping):
+        """Indicates that Seam cannot issue one of this access grant's access methods because the user already holds as many credentials of that kind as the access system allows, and Seam cannot safely replace the existing one. The access method carries an ``access_not_provisioned`` error with the reason. The other access methods are not affected. This warning clears automatically once the access method is issued.
+
+        :ivar access_method_id: ID of the access method that Seam cannot issue.
+
+        :ivar created_at: Date and time at which Seam created the warning.
+
+        :ivar message: Detailed description of the warning. Provides insights into the issue and potentially how to rectify it.
+
+        :ivar warning_code: Unique identifier of the type of warning. Enables quick recognition and categorization of the issue.
+        """
+
+        access_method_id: str
+        created_at: str
+        message: str
+        warning_code: Literal["credential_capacity_reached"]
+
+        @classmethod
+        def from_dict(cls, d: Any):
+            return cls(
+                access_method_id=d.get("access_method_id", None),
+                created_at=d.get("created_at", None),
+                message=d.get("message", None),
+                warning_code=d.get("warning_code", None),
+            )
+
     Errors = Union[CannotCreateRequestedAccessMethodsError, AccessNotProvisionedError]
     _ErrorsVariants = {
         "cannot_create_requested_access_methods": CannotCreateRequestedAccessMethodsError,
@@ -578,6 +605,7 @@ class AccessGrant:
         DeviceTimeConstraintsViolatedWarning,
         AccessRevokedWarning,
         MobileKeyWithheldWarning,
+        CredentialCapacityReachedWarning,
     ]
     _WarningsVariants = {
         "being_deleted": BeingDeletedWarning,
@@ -589,6 +617,7 @@ class AccessGrant:
         "device_time_constraints_violated": DeviceTimeConstraintsViolatedWarning,
         "access_revoked": AccessRevokedWarning,
         "mobile_key_withheld": MobileKeyWithheldWarning,
+        "credential_capacity_reached": CredentialCapacityReachedWarning,
     }
 
     access_grant_id: str

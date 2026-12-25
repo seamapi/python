@@ -782,6 +782,8 @@ class Device:
 
         :ivar hikvision_camera_metadata: Metadata for a Hikvision camera.
 
+        :ivar hikvision_nvr_metadata: Metadata for a camera recorded by a Hikvision NVR.
+
         :ivar honeywell_resideo_metadata: Metadata for a Honeywell Resideo device.
 
         :ivar honeywell_tcc_metadata: Metadata for a Honeywell Total Connect Comfort thermostat.
@@ -1691,6 +1693,49 @@ class Device:
                     device_name=d.get("device_name", None),
                     firmware_version=d.get("firmware_version", None),
                     model=d.get("model", None),
+                )
+
+        @dataclass
+        class HikvisionNvrMetadata(ResourceMapping):
+            """Metadata for a camera recorded by a Hikvision NVR.
+
+            :ivar camera_ip_address: IP address of the camera on this channel, as reported by the NVR.
+
+            :ivar camera_model: Model of the camera on this channel, as reported by the NVR.
+
+            :ivar camera_serial_number: Serial number of the camera on this channel, as reported by the NVR.
+
+            :ivar channel_id: ID of the NVR video channel this camera is on.
+
+            :ivar channel_name: Name of the video channel configured on the NVR.
+
+            :ivar nvr_model: Model of the Hikvision NVR.
+
+            :ivar nvr_name: Name given to the NVR when it was connected to Seam.
+
+            :ivar nvr_serial_number: Serial number of the Hikvision NVR that records this camera.
+            """
+
+            camera_ip_address: Optional[str]
+            camera_model: Optional[str]
+            camera_serial_number: Optional[str]
+            channel_id: Optional[str]
+            channel_name: Optional[str]
+            nvr_model: Optional[str]
+            nvr_name: Optional[str]
+            nvr_serial_number: Optional[str]
+
+            @classmethod
+            def from_dict(cls, d: Any):
+                return cls(
+                    camera_ip_address=d.get("camera_ip_address", None),
+                    camera_model=d.get("camera_model", None),
+                    camera_serial_number=d.get("camera_serial_number", None),
+                    channel_id=d.get("channel_id", None),
+                    channel_name=d.get("channel_name", None),
+                    nvr_model=d.get("nvr_model", None),
+                    nvr_name=d.get("nvr_name", None),
+                    nvr_serial_number=d.get("nvr_serial_number", None),
                 )
 
         @dataclass
@@ -3584,6 +3629,7 @@ class Device:
         genie_metadata: Optional[GenieMetadata]
         hayward_omnilogic_metadata: Optional[HaywardOmnilogicMetadata]
         hikvision_camera_metadata: Optional[HikvisionCameraMetadata]
+        hikvision_nvr_metadata: Optional[HikvisionNvrMetadata]
         honeywell_resideo_metadata: Optional[HoneywellResideoMetadata]
         honeywell_tcc_metadata: Optional[HoneywellTccMetadata]
         igloo_metadata: Optional[IglooMetadata]
@@ -3817,6 +3863,11 @@ class Device:
                         d.get("hikvision_camera_metadata")
                     )
                     if d.get("hikvision_camera_metadata") is not None
+                    else None
+                ),
+                hikvision_nvr_metadata=(
+                    cls.HikvisionNvrMetadata.from_dict(d.get("hikvision_nvr_metadata"))
+                    if d.get("hikvision_nvr_metadata") is not None
                     else None
                 ),
                 honeywell_resideo_metadata=(
@@ -4678,6 +4729,29 @@ class Device:
             )
 
     @dataclass
+    class WaterNotCirculatingWarning(ResourceMapping):
+        """Indicates that heating is on but the pool or spa water is not circulating, so the heater cannot heat it. The warning clears once the water circulates or heating is turned off. To have Seam start circulation when you request heating, pass ``will_start_circulation`` to ``/pools/heat``.
+
+        :ivar created_at: Date and time at which Seam created the warning.
+
+        :ivar message: Detailed description of the warning. Provides insights into the issue and potentially how to rectify it.
+
+        :ivar warning_code: Unique identifier of the type of warning. Enables quick recognition and categorization of the issue.
+        """
+
+        created_at: str
+        message: str
+        warning_code: Literal["water_not_circulating"]
+
+        @classmethod
+        def from_dict(cls, d: Any):
+            return cls(
+                created_at=d.get("created_at", None),
+                message=d.get("message", None),
+                warning_code=d.get("warning_code", None),
+            )
+
+    @dataclass
     class ProviderIssueWarning(ResourceMapping):
         """Indicates a provider-specific issue that may affect device functionality.
 
@@ -4953,6 +5027,7 @@ class Device:
         TwoNDeviceMissingTimezoneWarning,
         HubRequiredForAdditionalCapabilitiesWarning,
         ServiceModeWarning,
+        WaterNotCirculatingWarning,
         ProviderIssueWarning,
         KeynestUnsupportedLockerWarning,
         AccessoryKeypadSetupRequiredWarning,
@@ -4987,6 +5062,7 @@ class Device:
         "two_n_device_missing_timezone": TwoNDeviceMissingTimezoneWarning,
         "hub_required_for_additional_capabilities": HubRequiredForAdditionalCapabilitiesWarning,
         "service_mode": ServiceModeWarning,
+        "water_not_circulating": WaterNotCirculatingWarning,
         "provider_issue": ProviderIssueWarning,
         "keynest_unsupported_locker": KeynestUnsupportedLockerWarning,
         "accessory_keypad_setup_required": AccessoryKeypadSetupRequiredWarning,
@@ -5101,6 +5177,7 @@ class Device:
         "arlo_camera",
         "reolink_camera",
         "hikvision_camera",
+        "hikvision_nvr_camera",
         "unifi_protect_camera",
         "sonos_speaker",
         "alertify_sensor",

@@ -83,7 +83,7 @@ class PoolSchedule:
 
     @dataclass
     class WaterNotCirculatingWarning(ResourceMapping):
-        """Indicates that the pool schedule is active but the pool or spa water is not circulating, so the heater cannot heat it. Seam never starts pumps; the water heats once the pool's own pump schedule or someone at the pool starts the pump.
+        """Indicates that the pool schedule is active but the pool or spa water is not circulating, so the heater cannot heat it. Pool schedules do not start circulation; the water heats once the pool's own pump schedule or someone at the pool starts the pump.
 
         :ivar created_at: Date and time at which Seam created the issue.
 

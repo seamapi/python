@@ -175,6 +175,7 @@ class DeviceProvider:
         "pentair_intellicenter",
         "hikvision_terminal",
         "hikvision_camera",
+        "hikvision_nvr",
         "tuya",
     ]
     display_name: str

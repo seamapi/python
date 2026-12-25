@@ -78,7 +78,7 @@ class AccessMethod:
 
     @dataclass
     class AccessNotProvisionedError(ResourceMapping):
-        """Indicates that the access system rejected the access that Seam tried to set up for this access method, so its credential cannot open the affected entrances, even after it is issued. For example, a hotel room may already be reserved or checked in for another guest. The message contains the reason that the access system gave. Seam keeps retrying, and this error clears automatically once the access system accepts the access.
+        """Indicates that the access system rejected the access or the credential that Seam tried to set up for this access method, so the access method cannot open the affected entrances, even after it is issued. For example, a hotel room may already be reserved or checked in for another guest, or the user may already hold as many credentials of this kind as the access system allows. The message contains the reason that the access system gave. Seam keeps retrying, and this error clears automatically once the access system accepts the access or the credential.
 
         :ivar created_at: Date and time at which Seam created the error.
 

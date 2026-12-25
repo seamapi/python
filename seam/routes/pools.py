@@ -31,15 +31,18 @@ class AbstractPools(abc.ABC):
         device_id: str,
         heating_set_point_celsius: Optional[float] = None,
         heating_set_point_fahrenheit: Optional[float] = None,
+        will_start_circulation: Optional[bool] = None,
         wait_for_action_attempt: Optional[Union[bool, Dict[str, float]]] = None,
     ) -> ActionAttempt:
-        """Requests heating of specified pool or spa water to a set point. The set point must be within the range reported by the device's ``properties.min_heating_set_point_*`` and ``properties.max_heating_set_point_*`` fields. The returned action attempt stays ``pending`` until the pool controller reports the requested state back, and fails with ``temperature_setting_not_confirmed`` if it never does. To check whether the water supports temperature control, use ``device.can_control_temperature``.
+        """Requests heating of specified pool or spa water to a set point. The set point must be within the range reported by the device's ``properties.min_heating_set_point_*`` and ``properties.max_heating_set_point_*`` fields. The returned action attempt stays ``pending`` until the pool controller reports the requested state back, and fails with ``temperature_setting_not_confirmed`` if it never does. To check whether the water supports temperature control, use ``device.can_control_temperature``. While heating is on and the water is not circulating, the device carries a ``water_not_circulating`` warning, because the heater cannot heat water that is not flowing through it.
 
         :param device_id: ID of the device for the pool or spa water that you want to heat.
 
         :param heating_set_point_celsius: Target water temperature in °C. Provide exactly one of ``heating_set_point_celsius`` and ``heating_set_point_fahrenheit``.
 
         :param heating_set_point_fahrenheit: Target water temperature in °F. Provide exactly one of ``heating_set_point_celsius`` and ``heating_set_point_fahrenheit``.
+
+        :param will_start_circulation: Indicates whether Seam starts water circulation if the water is not circulating when heating is requested. A heater only heats water that is flowing through it. Seam asks the pool controller to stop the circulation that it started once the water reaches the set point, heating is turned off, or 72 hours pass, and never stops circulation that it did not start. If the controller is offline, Seam sends the stop when it reconnects. Seam starts circulation only when it handles this request; if circulation stops later, Seam does not start it again. Not every pool or spa supports this: the request fails with ``start_circulation_not_supported`` if Seam cannot start circulation for the water.
 
         :param wait_for_action_attempt: Whether, and for how long, to wait for the action attempt to finish.
 
@@ -125,15 +128,18 @@ class AbstractAsyncPools(abc.ABC):
         device_id: str,
         heating_set_point_celsius: Optional[float] = None,
         heating_set_point_fahrenheit: Optional[float] = None,
+        will_start_circulation: Optional[bool] = None,
         wait_for_action_attempt: Optional[Union[bool, Dict[str, float]]] = None,
     ) -> ActionAttempt:
-        """Requests heating of specified pool or spa water to a set point. The set point must be within the range reported by the device's ``properties.min_heating_set_point_*`` and ``properties.max_heating_set_point_*`` fields. The returned action attempt stays ``pending`` until the pool controller reports the requested state back, and fails with ``temperature_setting_not_confirmed`` if it never does. To check whether the water supports temperature control, use ``device.can_control_temperature``.
+        """Requests heating of specified pool or spa water to a set point. The set point must be within the range reported by the device's ``properties.min_heating_set_point_*`` and ``properties.max_heating_set_point_*`` fields. The returned action attempt stays ``pending`` until the pool controller reports the requested state back, and fails with ``temperature_setting_not_confirmed`` if it never does. To check whether the water supports temperature control, use ``device.can_control_temperature``. While heating is on and the water is not circulating, the device carries a ``water_not_circulating`` warning, because the heater cannot heat water that is not flowing through it.
 
         :param device_id: ID of the device for the pool or spa water that you want to heat.
 
         :param heating_set_point_celsius: Target water temperature in °C. Provide exactly one of ``heating_set_point_celsius`` and ``heating_set_point_fahrenheit``.
 
         :param heating_set_point_fahrenheit: Target water temperature in °F. Provide exactly one of ``heating_set_point_celsius`` and ``heating_set_point_fahrenheit``.
+
+        :param will_start_circulation: Indicates whether Seam starts water circulation if the water is not circulating when heating is requested. A heater only heats water that is flowing through it. Seam asks the pool controller to stop the circulation that it started once the water reaches the set point, heating is turned off, or 72 hours pass, and never stops circulation that it did not start. If the controller is offline, Seam sends the stop when it reconnects. Seam starts circulation only when it handles this request; if circulation stops later, Seam does not start it again. Not every pool or spa supports this: the request fails with ``start_circulation_not_supported`` if Seam cannot start circulation for the water.
 
         :param wait_for_action_attempt: Whether, and for how long, to wait for the action attempt to finish.
 
@@ -224,15 +230,18 @@ class Pools(AbstractPools):
         device_id: str,
         heating_set_point_celsius: Optional[float] = None,
         heating_set_point_fahrenheit: Optional[float] = None,
+        will_start_circulation: Optional[bool] = None,
         wait_for_action_attempt: Optional[Union[bool, Dict[str, float]]] = None,
     ) -> ActionAttempt:
-        """Requests heating of specified pool or spa water to a set point. The set point must be within the range reported by the device's ``properties.min_heating_set_point_*`` and ``properties.max_heating_set_point_*`` fields. The returned action attempt stays ``pending`` until the pool controller reports the requested state back, and fails with ``temperature_setting_not_confirmed`` if it never does. To check whether the water supports temperature control, use ``device.can_control_temperature``.
+        """Requests heating of specified pool or spa water to a set point. The set point must be within the range reported by the device's ``properties.min_heating_set_point_*`` and ``properties.max_heating_set_point_*`` fields. The returned action attempt stays ``pending`` until the pool controller reports the requested state back, and fails with ``temperature_setting_not_confirmed`` if it never does. To check whether the water supports temperature control, use ``device.can_control_temperature``. While heating is on and the water is not circulating, the device carries a ``water_not_circulating`` warning, because the heater cannot heat water that is not flowing through it.
 
         :param device_id: ID of the device for the pool or spa water that you want to heat.
 
         :param heating_set_point_celsius: Target water temperature in °C. Provide exactly one of ``heating_set_point_celsius`` and ``heating_set_point_fahrenheit``.
 
         :param heating_set_point_fahrenheit: Target water temperature in °F. Provide exactly one of ``heating_set_point_celsius`` and ``heating_set_point_fahrenheit``.
+
+        :param will_start_circulation: Indicates whether Seam starts water circulation if the water is not circulating when heating is requested. A heater only heats water that is flowing through it. Seam asks the pool controller to stop the circulation that it started once the water reaches the set point, heating is turned off, or 72 hours pass, and never stops circulation that it did not start. If the controller is offline, Seam sends the stop when it reconnects. Seam starts circulation only when it handles this request; if circulation stops later, Seam does not start it again. Not every pool or spa supports this: the request fails with ``start_circulation_not_supported`` if Seam cannot start circulation for the water.
 
         :param wait_for_action_attempt: Whether, and for how long, to wait for the action attempt to finish.
 
@@ -245,6 +254,8 @@ class Pools(AbstractPools):
             json_payload["heating_set_point_celsius"] = heating_set_point_celsius
         if heating_set_point_fahrenheit is not None:
             json_payload["heating_set_point_fahrenheit"] = heating_set_point_fahrenheit
+        if will_start_circulation is not None:
+            json_payload["will_start_circulation"] = will_start_circulation
         res = self.client.post("/pools/heat", json=json_payload)
 
         wait_for_action_attempt = (
@@ -386,15 +397,18 @@ class AsyncPools(AbstractAsyncPools):
         device_id: str,
         heating_set_point_celsius: Optional[float] = None,
         heating_set_point_fahrenheit: Optional[float] = None,
+        will_start_circulation: Optional[bool] = None,
         wait_for_action_attempt: Optional[Union[bool, Dict[str, float]]] = None,
     ) -> ActionAttempt:
-        """Requests heating of specified pool or spa water to a set point. The set point must be within the range reported by the device's ``properties.min_heating_set_point_*`` and ``properties.max_heating_set_point_*`` fields. The returned action attempt stays ``pending`` until the pool controller reports the requested state back, and fails with ``temperature_setting_not_confirmed`` if it never does. To check whether the water supports temperature control, use ``device.can_control_temperature``.
+        """Requests heating of specified pool or spa water to a set point. The set point must be within the range reported by the device's ``properties.min_heating_set_point_*`` and ``properties.max_heating_set_point_*`` fields. The returned action attempt stays ``pending`` until the pool controller reports the requested state back, and fails with ``temperature_setting_not_confirmed`` if it never does. To check whether the water supports temperature control, use ``device.can_control_temperature``. While heating is on and the water is not circulating, the device carries a ``water_not_circulating`` warning, because the heater cannot heat water that is not flowing through it.
 
         :param device_id: ID of the device for the pool or spa water that you want to heat.
 
         :param heating_set_point_celsius: Target water temperature in °C. Provide exactly one of ``heating_set_point_celsius`` and ``heating_set_point_fahrenheit``.
 
         :param heating_set_point_fahrenheit: Target water temperature in °F. Provide exactly one of ``heating_set_point_celsius`` and ``heating_set_point_fahrenheit``.
+
+        :param will_start_circulation: Indicates whether Seam starts water circulation if the water is not circulating when heating is requested. A heater only heats water that is flowing through it. Seam asks the pool controller to stop the circulation that it started once the water reaches the set point, heating is turned off, or 72 hours pass, and never stops circulation that it did not start. If the controller is offline, Seam sends the stop when it reconnects. Seam starts circulation only when it handles this request; if circulation stops later, Seam does not start it again. Not every pool or spa supports this: the request fails with ``start_circulation_not_supported`` if Seam cannot start circulation for the water.
 
         :param wait_for_action_attempt: Whether, and for how long, to wait for the action attempt to finish.
 
@@ -407,6 +421,8 @@ class AsyncPools(AbstractAsyncPools):
             json_payload["heating_set_point_celsius"] = heating_set_point_celsius
         if heating_set_point_fahrenheit is not None:
             json_payload["heating_set_point_fahrenheit"] = heating_set_point_fahrenheit
+        if will_start_circulation is not None:
+            json_payload["will_start_circulation"] = will_start_circulation
         res = await self.client.post("/pools/heat", json=json_payload)
 
         wait_for_action_attempt = (
