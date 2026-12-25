@@ -15,7 +15,7 @@ SDK for the Seam API written in Python.
 Description
 -----------
 
-`Seam <seam_home_>`_ makes it easy to integrate IoT devices with your applications.
+`Seam <seam_home_>`__ makes it easy to integrate IoT devices with your applications.
 This is an official SDK for the Seam API.
 Please refer to the official `Seam Docs <https://docs.seam.co/latest/>`_ to get started.
 
