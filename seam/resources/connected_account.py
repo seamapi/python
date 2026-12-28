@@ -442,6 +442,29 @@ class ConnectedAccount:
                 warning_code=d.get("warning_code", None),
             )
 
+    @dataclass
+    class ProviderAccessDeniedWarning(ResourceMapping):
+        """Indicates that the provider accepts the connected account's credentials but denies Seam's requests for the account's resources, so Seam cannot sync the account's devices and other resources. The warning message gives the details. Seam removes this warning after the next successful sync.
+
+        :ivar created_at: Date and time at which Seam created the warning.
+
+        :ivar message: Detailed description of the warning. Provides insights into the issue and potentially how to rectify it.
+
+        :ivar warning_code: Unique identifier of the type of warning. Enables quick recognition and categorization of the issue.
+        """
+
+        created_at: str
+        message: str
+        warning_code: Literal["provider_access_denied"]
+
+        @classmethod
+        def from_dict(cls, d: Any):
+            return cls(
+                created_at=d.get("created_at", None),
+                message=d.get("message", None),
+                warning_code=d.get("warning_code", None),
+            )
+
     Errors = Union[
         AccountDisconnectedError,
         BridgeDisconnectedError,
@@ -463,6 +486,7 @@ class ConnectedAccount:
         BeingDeletedWarning,
         ProviderServiceUnavailableWarning,
         SetupRequiredWarning,
+        ProviderAccessDeniedWarning,
     ]
     _WarningsVariants = {
         "scheduled_maintenance_window": ScheduledMaintenanceWindowWarning,
@@ -472,6 +496,7 @@ class ConnectedAccount:
         "being_deleted": BeingDeletedWarning,
         "provider_service_unavailable": ProviderServiceUnavailableWarning,
         "setup_required": SetupRequiredWarning,
+        "provider_access_denied": ProviderAccessDeniedWarning,
     }
 
     accepted_capabilities: List[

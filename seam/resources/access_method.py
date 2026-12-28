@@ -363,29 +363,6 @@ class AccessMethod:
             )
 
     @dataclass
-    class UpdatingAccessTimesWarning(ResourceMapping):
-        """Indicates that the access times for this `access method <https://www.seam.co/docs/use-cases/granting-access/creating-an-access-grant>`_ are being updated.
-
-        :ivar created_at: Date and time at which Seam created the warning.
-
-        :ivar message: Detailed description of the warning. Provides insights into the issue and potentially how to rectify it.
-
-        :ivar warning_code: Unique identifier of the type of warning. Enables quick recognition and categorization of the issue.
-        """
-
-        created_at: str
-        message: str
-        warning_code: Literal["updating_access_times"]
-
-        @classmethod
-        def from_dict(cls, d: Any):
-            return cls(
-                created_at=d.get("created_at", None),
-                message=d.get("message", None),
-                warning_code=d.get("warning_code", None),
-            )
-
-    @dataclass
     class PulledBackupAccessCodeWarning(ResourceMapping):
         """Indicates that all attempts to create an access code on this device before the start time failed and a backup access code was used to ensure access was provided in time.
 
@@ -557,7 +534,6 @@ class AccessMethod:
 
     Warnings = Union[
         BeingDeletedWarning,
-        UpdatingAccessTimesWarning,
         PulledBackupAccessCodeWarning,
         DelayInIssuingWarning,
         UserIdentityMissingEmailAddressWarning,
@@ -567,7 +543,6 @@ class AccessMethod:
     ]
     _WarningsVariants = {
         "being_deleted": BeingDeletedWarning,
-        "updating_access_times": UpdatingAccessTimesWarning,
         "pulled_backup_access_code": PulledBackupAccessCodeWarning,
         "delay_in_issuing": DelayInIssuingWarning,
         "user_identity_missing_email_address": UserIdentityMissingEmailAddressWarning,

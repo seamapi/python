@@ -369,33 +369,6 @@ class UnmanagedAccessGrant:
             )
 
     @dataclass
-    class UpdatingAccessTimesWarning(ResourceMapping):
-        """Indicates that the access times for this `access grant <https://www.seam.co/docs/use-cases/granting-access>`_ are being updated.
-
-        :ivar access_method_ids: IDs of the access methods being updated.
-
-        :ivar created_at: Date and time at which Seam created the warning.
-
-        :ivar message: Detailed description of the warning. Provides insights into the issue and potentially how to rectify it.
-
-        :ivar warning_code: Unique identifier of the type of warning. Enables quick recognition and categorization of the issue.
-        """
-
-        access_method_ids: List[str]
-        created_at: str
-        message: str
-        warning_code: Literal["updating_access_times"]
-
-        @classmethod
-        def from_dict(cls, d: Any):
-            return cls(
-                access_method_ids=d.get("access_method_ids", None),
-                created_at=d.get("created_at", None),
-                message=d.get("message", None),
-                warning_code=d.get("warning_code", None),
-            )
-
-    @dataclass
     class RequestedCodeUnavailableWarning(ResourceMapping):
         """Indicates that the requested PIN code could not be used, so a different code was assigned. For example, the code was already in use on a device, or the access system rejected it because it did not meet its PIN rules.
 
@@ -589,7 +562,6 @@ class UnmanagedAccessGrant:
         BeingDeletedWarning,
         UnderprovisionedAccessWarning,
         OverprovisionedAccessWarning,
-        UpdatingAccessTimesWarning,
         RequestedCodeUnavailableWarning,
         DeviceDoesNotSupportAccessCodesWarning,
         DeviceTimeConstraintsViolatedWarning,
@@ -601,7 +573,6 @@ class UnmanagedAccessGrant:
         "being_deleted": BeingDeletedWarning,
         "underprovisioned_access": UnderprovisionedAccessWarning,
         "overprovisioned_access": OverprovisionedAccessWarning,
-        "updating_access_times": UpdatingAccessTimesWarning,
         "requested_code_unavailable": RequestedCodeUnavailableWarning,
         "device_does_not_support_access_codes": DeviceDoesNotSupportAccessCodesWarning,
         "device_time_constraints_violated": DeviceTimeConstraintsViolatedWarning,

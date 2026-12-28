@@ -63,13 +63,13 @@ class AbstractAcsCredentials(abc.ABC):
 
         :param credential_manager_acs_system_id: ACS system ID of the credential manager for the new credential.
 
-        :param ends_at: Date and time at which the validity of the new credential ends, in `ISO 8601 <https://www.iso.org/iso-8601-date-and-time-format.html>`_ format. Must be a time in the future and after ``starts_at``.
+        :param ends_at: Date and time at which the validity of the new credential ends, in `ISO 8601 <https://www.iso.org/iso-8601-date-and-time-format.html>`_ format. Must be a time in the future and after ``starts_at``. Not supported on access systems that enforce no time window on the credential itself: to set when access starts and ends there, use an access grant.
 
         :param is_multi_phone_sync_credential: Indicates whether the new credential is a `multi-phone sync credential <https://www.seam.co/docs/capability-guides/mobile-access/issuing-mobile-credentials-from-an-access-control-system#what-are-multi-phone-sync-credentials>`_.
 
         :param salto_space_metadata: Salto Space-specific metadata for the new credential.
 
-        :param starts_at: Date and time at which the validity of the new credential starts, in `ISO 8601 <https://www.iso.org/iso-8601-date-and-time-format.html>`_ format.
+        :param starts_at: Date and time at which the validity of the new credential starts, in `ISO 8601 <https://www.iso.org/iso-8601-date-and-time-format.html>`_ format. Not supported on access systems that enforce no time window on the credential itself: to set when access starts and ends there, use an access grant.
 
         :param user_identity_id: ID of the user identity to whom the new credential belongs. You must provide either ``acs_user_id`` or the combination of ``user_identity_id`` and ``acs_system_id``. If the access system contains a user with the same ``email_address`` or ``phone_number`` as the user identity that you specify, they are linked, and the credential belongs to the access system user. If the access system does not have a corresponding user, one is created.
 
@@ -228,13 +228,13 @@ class AbstractAsyncAcsCredentials(abc.ABC):
 
         :param credential_manager_acs_system_id: ACS system ID of the credential manager for the new credential.
 
-        :param ends_at: Date and time at which the validity of the new credential ends, in `ISO 8601 <https://www.iso.org/iso-8601-date-and-time-format.html>`_ format. Must be a time in the future and after ``starts_at``.
+        :param ends_at: Date and time at which the validity of the new credential ends, in `ISO 8601 <https://www.iso.org/iso-8601-date-and-time-format.html>`_ format. Must be a time in the future and after ``starts_at``. Not supported on access systems that enforce no time window on the credential itself: to set when access starts and ends there, use an access grant.
 
         :param is_multi_phone_sync_credential: Indicates whether the new credential is a `multi-phone sync credential <https://www.seam.co/docs/capability-guides/mobile-access/issuing-mobile-credentials-from-an-access-control-system#what-are-multi-phone-sync-credentials>`_.
 
         :param salto_space_metadata: Salto Space-specific metadata for the new credential.
 
-        :param starts_at: Date and time at which the validity of the new credential starts, in `ISO 8601 <https://www.iso.org/iso-8601-date-and-time-format.html>`_ format.
+        :param starts_at: Date and time at which the validity of the new credential starts, in `ISO 8601 <https://www.iso.org/iso-8601-date-and-time-format.html>`_ format. Not supported on access systems that enforce no time window on the credential itself: to set when access starts and ends there, use an access grant.
 
         :param user_identity_id: ID of the user identity to whom the new credential belongs. You must provide either ``acs_user_id`` or the combination of ``user_identity_id`` and ``acs_system_id``. If the access system contains a user with the same ``email_address`` or ``phone_number`` as the user identity that you specify, they are linked, and the credential belongs to the access system user. If the access system does not have a corresponding user, one is created.
 
@@ -416,13 +416,13 @@ class AcsCredentials(AbstractAcsCredentials):
 
         :param credential_manager_acs_system_id: ACS system ID of the credential manager for the new credential.
 
-        :param ends_at: Date and time at which the validity of the new credential ends, in `ISO 8601 <https://www.iso.org/iso-8601-date-and-time-format.html>`_ format. Must be a time in the future and after ``starts_at``.
+        :param ends_at: Date and time at which the validity of the new credential ends, in `ISO 8601 <https://www.iso.org/iso-8601-date-and-time-format.html>`_ format. Must be a time in the future and after ``starts_at``. Not supported on access systems that enforce no time window on the credential itself: to set when access starts and ends there, use an access grant.
 
         :param is_multi_phone_sync_credential: Indicates whether the new credential is a `multi-phone sync credential <https://www.seam.co/docs/capability-guides/mobile-access/issuing-mobile-credentials-from-an-access-control-system#what-are-multi-phone-sync-credentials>`_.
 
         :param salto_space_metadata: Salto Space-specific metadata for the new credential.
 
-        :param starts_at: Date and time at which the validity of the new credential starts, in `ISO 8601 <https://www.iso.org/iso-8601-date-and-time-format.html>`_ format.
+        :param starts_at: Date and time at which the validity of the new credential starts, in `ISO 8601 <https://www.iso.org/iso-8601-date-and-time-format.html>`_ format. Not supported on access systems that enforce no time window on the credential itself: to set when access starts and ends there, use an access grant.
 
         :param user_identity_id: ID of the user identity to whom the new credential belongs. You must provide either ``acs_user_id`` or the combination of ``user_identity_id`` and ``acs_system_id``. If the access system contains a user with the same ``email_address`` or ``phone_number`` as the user identity that you specify, they are linked, and the credential belongs to the access system user. If the access system does not have a corresponding user, one is created.
 
@@ -735,13 +735,13 @@ class AsyncAcsCredentials(AbstractAsyncAcsCredentials):
 
         :param credential_manager_acs_system_id: ACS system ID of the credential manager for the new credential.
 
-        :param ends_at: Date and time at which the validity of the new credential ends, in `ISO 8601 <https://www.iso.org/iso-8601-date-and-time-format.html>`_ format. Must be a time in the future and after ``starts_at``.
+        :param ends_at: Date and time at which the validity of the new credential ends, in `ISO 8601 <https://www.iso.org/iso-8601-date-and-time-format.html>`_ format. Must be a time in the future and after ``starts_at``. Not supported on access systems that enforce no time window on the credential itself: to set when access starts and ends there, use an access grant.
 
         :param is_multi_phone_sync_credential: Indicates whether the new credential is a `multi-phone sync credential <https://www.seam.co/docs/capability-guides/mobile-access/issuing-mobile-credentials-from-an-access-control-system#what-are-multi-phone-sync-credentials>`_.
 
         :param salto_space_metadata: Salto Space-specific metadata for the new credential.
 
-        :param starts_at: Date and time at which the validity of the new credential starts, in `ISO 8601 <https://www.iso.org/iso-8601-date-and-time-format.html>`_ format.
+        :param starts_at: Date and time at which the validity of the new credential starts, in `ISO 8601 <https://www.iso.org/iso-8601-date-and-time-format.html>`_ format. Not supported on access systems that enforce no time window on the credential itself: to set when access starts and ends there, use an access grant.
 
         :param user_identity_id: ID of the user identity to whom the new credential belongs. You must provide either ``acs_user_id`` or the combination of ``user_identity_id`` and ``acs_system_id``. If the access system contains a user with the same ``email_address`` or ``phone_number`` as the user identity that you specify, they are linked, and the credential belongs to the access system user. If the access system does not have a corresponding user, one is created.
 

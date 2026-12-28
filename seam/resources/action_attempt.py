@@ -737,7 +737,7 @@ class ScanCredentialSuccessActionAttempt:
 
             :ivar display_name: Display name that corresponds to the `credential <https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials>`_ type.
 
-            :ivar ends_at: Date and time at which the `credential <https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials>`_ validity ends, in `ISO 8601 <https://www.iso.org/iso-8601-date-and-time-format.html>`_ format. Must be a time in the future and after ``starts_at``.
+            :ivar ends_at: Date and time at which the access system stops honoring the `credential <https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials>`_, in `ISO 8601 <https://www.iso.org/iso-8601-date-and-time-format.html>`_ format. Omitted when the access system enforces no end time on the credential itself. For a credential that belongs to an access grant, the access grant's ``starts_at`` and ``ends_at`` decide when access starts and ends.
 
             :ivar errors: Errors associated with the `credential <https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials>`_.
 
@@ -761,7 +761,7 @@ class ScanCredentialSuccessActionAttempt:
 
             :ivar parent_acs_credential_id: ID of the parent `credential <https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials>`_.
 
-            :ivar starts_at: Date and time at which the `credential <https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials>`_ validity starts, in `ISO 8601 <https://www.iso.org/iso-8601-date-and-time-format.html>`_ format.
+            :ivar starts_at: Date and time at which the access system starts honoring the `credential <https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials>`_, in `ISO 8601 <https://www.iso.org/iso-8601-date-and-time-format.html>`_ format. Omitted when the access system enforces no start time on the credential itself. For a credential that belongs to an access grant, the access grant's ``starts_at`` and ``ends_at`` decide when access starts and ends.
 
             :ivar user_identity_id: ID of the `user identity <https://www.seam.co/docs/api/user_identities/object>`_ to whom the `credential <https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials>`_ belongs.
 
@@ -1242,7 +1242,7 @@ class EncodeCredentialSuccessActionAttempt:
 
         :ivar display_name: Display name that corresponds to the `credential <https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials>`_ type.
 
-        :ivar ends_at: Date and time at which the `credential <https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials>`_ validity ends, in `ISO 8601 <https://www.iso.org/iso-8601-date-and-time-format.html>`_ format. Must be a time in the future and after ``starts_at``.
+        :ivar ends_at: Date and time at which the access system stops honoring the `credential <https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials>`_, in `ISO 8601 <https://www.iso.org/iso-8601-date-and-time-format.html>`_ format. Omitted when the access system enforces no end time on the credential itself. For a credential that belongs to an access grant, the access grant's ``starts_at`` and ``ends_at`` decide when access starts and ends.
 
         :ivar errors: Errors associated with the `credential <https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials>`_.
 
@@ -1266,7 +1266,7 @@ class EncodeCredentialSuccessActionAttempt:
 
         :ivar parent_acs_credential_id: ID of the parent `credential <https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials>`_.
 
-        :ivar starts_at: Date and time at which the `credential <https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials>`_ validity starts, in `ISO 8601 <https://www.iso.org/iso-8601-date-and-time-format.html>`_ format.
+        :ivar starts_at: Date and time at which the access system starts honoring the `credential <https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials>`_, in `ISO 8601 <https://www.iso.org/iso-8601-date-and-time-format.html>`_ format. Omitted when the access system enforces no start time on the credential itself. For a credential that belongs to an access grant, the access grant's ``starts_at`` and ``ends_at`` decide when access starts and ends.
 
         :ivar user_identity_id: ID of the `user identity <https://www.seam.co/docs/api/user_identities/object>`_ to whom the `credential <https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials>`_ belongs.
 
@@ -1697,7 +1697,7 @@ class ScanToAssignCredentialSuccessActionAttempt:
 
         :ivar display_name: Display name that corresponds to the `credential <https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials>`_ type.
 
-        :ivar ends_at: Date and time at which the `credential <https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials>`_ validity ends, in `ISO 8601 <https://www.iso.org/iso-8601-date-and-time-format.html>`_ format. Must be a time in the future and after ``starts_at``.
+        :ivar ends_at: Date and time at which the access system stops honoring the `credential <https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials>`_, in `ISO 8601 <https://www.iso.org/iso-8601-date-and-time-format.html>`_ format. Omitted when the access system enforces no end time on the credential itself. For a credential that belongs to an access grant, the access grant's ``starts_at`` and ``ends_at`` decide when access starts and ends.
 
         :ivar errors: Errors associated with the `credential <https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials>`_.
 
@@ -1721,7 +1721,7 @@ class ScanToAssignCredentialSuccessActionAttempt:
 
         :ivar parent_acs_credential_id: ID of the parent `credential <https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials>`_.
 
-        :ivar starts_at: Date and time at which the `credential <https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials>`_ validity starts, in `ISO 8601 <https://www.iso.org/iso-8601-date-and-time-format.html>`_ format.
+        :ivar starts_at: Date and time at which the access system starts honoring the `credential <https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials>`_, in `ISO 8601 <https://www.iso.org/iso-8601-date-and-time-format.html>`_ format. Omitted when the access system enforces no start time on the credential itself. For a credential that belongs to an access grant, the access grant's ``starts_at`` and ``ends_at`` decide when access starts and ends.
 
         :ivar user_identity_id: ID of the `user identity <https://www.seam.co/docs/api/user_identities/object>`_ to whom the `credential <https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials>`_ belongs.
 
@@ -2283,7 +2283,6 @@ class AssignCredentialSuccessActionAttempt:
             message: str
             warning_code: Literal[
                 "being_deleted",
-                "updating_access_times",
                 "pulled_backup_access_code",
                 "delay_in_issuing",
                 "user_identity_missing_email_address",
