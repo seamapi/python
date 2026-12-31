@@ -31,15 +31,12 @@
   "devDependencies": {
     "@seamapi/blueprint": "^1.15.1",
     "@seamapi/fake-seam-connect": "2.0.12",
-    "@seamapi/smith": "^1.4.2",
+    "@seamapi/smith": "^1.4.3",
     "@seamapi/types": "1.1343.0",
     "change-case": "^5.4.4",
     "prettier": "^3.10.2"
   },
   "overrides": {
-    "@typescript-eslint/typescript-estree": {
-      "minimatch": "^11.0.1"
-    },
     "cross-spawn": "^7.1.0",
     "handlebars": "^4.7.10"
   }
