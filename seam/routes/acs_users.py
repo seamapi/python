@@ -168,25 +168,6 @@ class AbstractAcsUsers(abc.ABC):
         raise NotImplementedError()
 
     @abc.abstractmethod
-    def revoke_access_to_all_entrances(
-        self,
-        *,
-        acs_system_id: Optional[str] = None,
-        acs_user_id: Optional[str] = None,
-        user_identity_id: Optional[str] = None,
-    ) -> None:
-        """Revokes access to all `entrances <https://www.seam.co/docs/api/acs/entrances/object>`_ for a specified `access system user <https://www.seam.co/docs/low-level-apis/access-systems/user-management>`_.
-
-        :param acs_system_id: ID of the access system for which you want to revoke access. You can only provide acs_system_id with user_identity_id.
-
-        :param acs_user_id: ID of the access system user for whom you want to revoke access. You can only provide acs_user_id or user_identity_id.
-
-        :param user_identity_id: ID of the user identity for whom you want to revoke access. You can only provide acs_user_id or user_identity_id.
-
-        :raises ValueError: At least one parameter must be provided."""
-        raise NotImplementedError()
-
-    @abc.abstractmethod
     def suspend(
         self,
         *,
@@ -415,25 +396,6 @@ class AbstractAsyncAcsUsers(abc.ABC):
 
         :param user_identity_id: ID of the user identity that you want to remove from an access group. You can only provide acs_user_id or user_identity_id.
         """
-        raise NotImplementedError()
-
-    @abc.abstractmethod
-    async def revoke_access_to_all_entrances(
-        self,
-        *,
-        acs_system_id: Optional[str] = None,
-        acs_user_id: Optional[str] = None,
-        user_identity_id: Optional[str] = None,
-    ) -> None:
-        """Revokes access to all `entrances <https://www.seam.co/docs/api/acs/entrances/object>`_ for a specified `access system user <https://www.seam.co/docs/low-level-apis/access-systems/user-management>`_.
-
-        :param acs_system_id: ID of the access system for which you want to revoke access. You can only provide acs_system_id with user_identity_id.
-
-        :param acs_user_id: ID of the access system user for whom you want to revoke access. You can only provide acs_user_id or user_identity_id.
-
-        :param user_identity_id: ID of the user identity for whom you want to revoke access. You can only provide acs_user_id or user_identity_id.
-
-        :raises ValueError: At least one parameter must be provided."""
         raise NotImplementedError()
 
     @abc.abstractmethod
@@ -800,43 +762,6 @@ class AcsUsers(AbstractAcsUsers):
         if user_identity_id is not None:
             params["user_identity_id"] = user_identity_id
         self.client.delete("/acs/users/remove_from_access_group", params=params)
-
-        return None
-
-    @route_metadata(
-        path="/acs/users/revoke_access_to_all_entrances",
-        at_least_one_parameter_names=(
-            "acs_system_id",
-            "acs_user_id",
-            "user_identity_id",
-        ),
-        has_pagination=False,
-    )
-    def revoke_access_to_all_entrances(
-        self,
-        *,
-        acs_system_id: Optional[str] = None,
-        acs_user_id: Optional[str] = None,
-        user_identity_id: Optional[str] = None,
-    ) -> None:
-        """Revokes access to all `entrances <https://www.seam.co/docs/api/acs/entrances/object>`_ for a specified `access system user <https://www.seam.co/docs/low-level-apis/access-systems/user-management>`_.
-
-        :param acs_system_id: ID of the access system for which you want to revoke access. You can only provide acs_system_id with user_identity_id.
-
-        :param acs_user_id: ID of the access system user for whom you want to revoke access. You can only provide acs_user_id or user_identity_id.
-
-        :param user_identity_id: ID of the user identity for whom you want to revoke access. You can only provide acs_user_id or user_identity_id.
-
-        :raises ValueError: At least one parameter must be provided."""
-        json_payload: Dict[str, Any] = {}
-
-        if acs_system_id is not None:
-            json_payload["acs_system_id"] = acs_system_id
-        if acs_user_id is not None:
-            json_payload["acs_user_id"] = acs_user_id
-        if user_identity_id is not None:
-            json_payload["user_identity_id"] = user_identity_id
-        self.client.post("/acs/users/revoke_access_to_all_entrances", json=json_payload)
 
         return None
 
@@ -1275,45 +1200,6 @@ class AsyncAcsUsers(AbstractAsyncAcsUsers):
         if user_identity_id is not None:
             params["user_identity_id"] = user_identity_id
         await self.client.delete("/acs/users/remove_from_access_group", params=params)
-
-        return None
-
-    @route_metadata(
-        path="/acs/users/revoke_access_to_all_entrances",
-        at_least_one_parameter_names=(
-            "acs_system_id",
-            "acs_user_id",
-            "user_identity_id",
-        ),
-        has_pagination=False,
-    )
-    async def revoke_access_to_all_entrances(
-        self,
-        *,
-        acs_system_id: Optional[str] = None,
-        acs_user_id: Optional[str] = None,
-        user_identity_id: Optional[str] = None,
-    ) -> None:
-        """Revokes access to all `entrances <https://www.seam.co/docs/api/acs/entrances/object>`_ for a specified `access system user <https://www.seam.co/docs/low-level-apis/access-systems/user-management>`_.
-
-        :param acs_system_id: ID of the access system for which you want to revoke access. You can only provide acs_system_id with user_identity_id.
-
-        :param acs_user_id: ID of the access system user for whom you want to revoke access. You can only provide acs_user_id or user_identity_id.
-
-        :param user_identity_id: ID of the user identity for whom you want to revoke access. You can only provide acs_user_id or user_identity_id.
-
-        :raises ValueError: At least one parameter must be provided."""
-        json_payload: Dict[str, Any] = {}
-
-        if acs_system_id is not None:
-            json_payload["acs_system_id"] = acs_system_id
-        if acs_user_id is not None:
-            json_payload["acs_user_id"] = acs_user_id
-        if user_identity_id is not None:
-            json_payload["user_identity_id"] = user_identity_id
-        await self.client.post(
-            "/acs/users/revoke_access_to_all_entrances", json=json_payload
-        )
 
         return None
 

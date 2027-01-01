@@ -30,24 +30,6 @@ class AbstractAcsEntrances(abc.ABC):
         raise NotImplementedError()
 
     @abc.abstractmethod
-    def grant_access(
-        self,
-        *,
-        acs_entrance_id: str,
-        acs_user_id: Optional[str] = None,
-        user_identity_id: Optional[str] = None,
-    ) -> None:
-        """Grants a specified `access system user <https://www.seam.co/docs/low-level-apis/access-systems/user-management>`_ access to a specified `access system entrance <https://www.seam.co/docs/low-level-apis/access-systems/retrieving-entrance-details>`_.
-
-        :param acs_entrance_id: ID of the entrance to which you want to grant an access system user access.
-
-        :param acs_user_id: ID of the access system user to whom you want to grant access to an entrance. You can only provide one of acs_user_id or user_identity_id.
-
-        :param user_identity_id: ID of the user identity to whom you want to grant access to an entrance. You can only provide one of acs_user_id or user_identity_id. If the ACS system contains an ACS user with the same ``email_address`` or ``phone_number`` as the user identity that you specify, they are linked, and the access group membership belongs to the ACS user. If the ACS system does not have a corresponding ACS user, one is created.
-        """
-        raise NotImplementedError()
-
-    @abc.abstractmethod
     def list(
         self,
         *,
@@ -132,24 +114,6 @@ class AbstractAsyncAcsEntrances(abc.ABC):
         :param acs_entrance_id: ID of the entrance that you want to get.
 
         :returns: OK"""
-        raise NotImplementedError()
-
-    @abc.abstractmethod
-    async def grant_access(
-        self,
-        *,
-        acs_entrance_id: str,
-        acs_user_id: Optional[str] = None,
-        user_identity_id: Optional[str] = None,
-    ) -> None:
-        """Grants a specified `access system user <https://www.seam.co/docs/low-level-apis/access-systems/user-management>`_ access to a specified `access system entrance <https://www.seam.co/docs/low-level-apis/access-systems/retrieving-entrance-details>`_.
-
-        :param acs_entrance_id: ID of the entrance to which you want to grant an access system user access.
-
-        :param acs_user_id: ID of the access system user to whom you want to grant access to an entrance. You can only provide one of acs_user_id or user_identity_id.
-
-        :param user_identity_id: ID of the user identity to whom you want to grant access to an entrance. You can only provide one of acs_user_id or user_identity_id. If the ACS system contains an ACS user with the same ``email_address`` or ``phone_number`` as the user identity that you specify, they are linked, and the access group membership belongs to the ACS user. If the ACS system does not have a corresponding ACS user, one is created.
-        """
         raise NotImplementedError()
 
     @abc.abstractmethod
@@ -249,38 +213,6 @@ class AcsEntrances(AbstractAcsEntrances):
         res = self.client.get("/acs/entrances/get", params=params)
 
         return AcsEntrance.from_dict(unwrap(res, "acs_entrance", "/acs/entrances/get"))
-
-    @route_metadata(
-        path="/acs/entrances/grant_access",
-        at_least_one_parameter_names=(),
-        has_pagination=False,
-    )
-    def grant_access(
-        self,
-        *,
-        acs_entrance_id: str,
-        acs_user_id: Optional[str] = None,
-        user_identity_id: Optional[str] = None,
-    ) -> None:
-        """Grants a specified `access system user <https://www.seam.co/docs/low-level-apis/access-systems/user-management>`_ access to a specified `access system entrance <https://www.seam.co/docs/low-level-apis/access-systems/retrieving-entrance-details>`_.
-
-        :param acs_entrance_id: ID of the entrance to which you want to grant an access system user access.
-
-        :param acs_user_id: ID of the access system user to whom you want to grant access to an entrance. You can only provide one of acs_user_id or user_identity_id.
-
-        :param user_identity_id: ID of the user identity to whom you want to grant access to an entrance. You can only provide one of acs_user_id or user_identity_id. If the ACS system contains an ACS user with the same ``email_address`` or ``phone_number`` as the user identity that you specify, they are linked, and the access group membership belongs to the ACS user. If the ACS system does not have a corresponding ACS user, one is created.
-        """
-        json_payload: Dict[str, Any] = {}
-
-        if acs_entrance_id is not None:
-            json_payload["acs_entrance_id"] = acs_entrance_id
-        if acs_user_id is not None:
-            json_payload["acs_user_id"] = acs_user_id
-        if user_identity_id is not None:
-            json_payload["user_identity_id"] = user_identity_id
-        self.client.post("/acs/entrances/grant_access", json=json_payload)
-
-        return None
 
     @route_metadata(
         path="/acs/entrances/list", at_least_one_parameter_names=(), has_pagination=True
@@ -454,38 +386,6 @@ class AsyncAcsEntrances(AbstractAsyncAcsEntrances):
         res = await self.client.get("/acs/entrances/get", params=params)
 
         return AcsEntrance.from_dict(unwrap(res, "acs_entrance", "/acs/entrances/get"))
-
-    @route_metadata(
-        path="/acs/entrances/grant_access",
-        at_least_one_parameter_names=(),
-        has_pagination=False,
-    )
-    async def grant_access(
-        self,
-        *,
-        acs_entrance_id: str,
-        acs_user_id: Optional[str] = None,
-        user_identity_id: Optional[str] = None,
-    ) -> None:
-        """Grants a specified `access system user <https://www.seam.co/docs/low-level-apis/access-systems/user-management>`_ access to a specified `access system entrance <https://www.seam.co/docs/low-level-apis/access-systems/retrieving-entrance-details>`_.
-
-        :param acs_entrance_id: ID of the entrance to which you want to grant an access system user access.
-
-        :param acs_user_id: ID of the access system user to whom you want to grant access to an entrance. You can only provide one of acs_user_id or user_identity_id.
-
-        :param user_identity_id: ID of the user identity to whom you want to grant access to an entrance. You can only provide one of acs_user_id or user_identity_id. If the ACS system contains an ACS user with the same ``email_address`` or ``phone_number`` as the user identity that you specify, they are linked, and the access group membership belongs to the ACS user. If the ACS system does not have a corresponding ACS user, one is created.
-        """
-        json_payload: Dict[str, Any] = {}
-
-        if acs_entrance_id is not None:
-            json_payload["acs_entrance_id"] = acs_entrance_id
-        if acs_user_id is not None:
-            json_payload["acs_user_id"] = acs_user_id
-        if user_identity_id is not None:
-            json_payload["user_identity_id"] = user_identity_id
-        await self.client.post("/acs/entrances/grant_access", json=json_payload)
-
-        return None
 
     @route_metadata(
         path="/acs/entrances/list", at_least_one_parameter_names=(), has_pagination=True
