@@ -230,6 +230,7 @@ class AbstractThermostats(abc.ABC):
                 "nexia_thermostat",
                 "mysa_thermostat",
                 "smartthings_thermostat",
+                "tuya_thermostat",
             ]
         ] = None,
         device_types: Optional[
@@ -246,6 +247,7 @@ class AbstractThermostats(abc.ABC):
                     "nexia_thermostat",
                     "mysa_thermostat",
                     "smartthings_thermostat",
+                    "tuya_thermostat",
                 ]
             ]
         ] = None,
@@ -264,6 +266,7 @@ class AbstractThermostats(abc.ABC):
                 "sensibo",
                 "smartthings",
                 "tado",
+                "tuya",
             ]
         ] = None,
     ) -> List[Device]:
@@ -675,6 +678,7 @@ class AbstractAsyncThermostats(abc.ABC):
                 "nexia_thermostat",
                 "mysa_thermostat",
                 "smartthings_thermostat",
+                "tuya_thermostat",
             ]
         ] = None,
         device_types: Optional[
@@ -691,6 +695,7 @@ class AbstractAsyncThermostats(abc.ABC):
                     "nexia_thermostat",
                     "mysa_thermostat",
                     "smartthings_thermostat",
+                    "tuya_thermostat",
                 ]
             ]
         ] = None,
@@ -709,6 +714,7 @@ class AbstractAsyncThermostats(abc.ABC):
                 "sensibo",
                 "smartthings",
                 "tado",
+                "tuya",
             ]
         ] = None,
     ) -> List[Device]:
@@ -1295,6 +1301,7 @@ class Thermostats(AbstractThermostats):
                 "nexia_thermostat",
                 "mysa_thermostat",
                 "smartthings_thermostat",
+                "tuya_thermostat",
             ]
         ] = None,
         device_types: Optional[
@@ -1311,6 +1318,7 @@ class Thermostats(AbstractThermostats):
                     "nexia_thermostat",
                     "mysa_thermostat",
                     "smartthings_thermostat",
+                    "tuya_thermostat",
                 ]
             ]
         ] = None,
@@ -1329,6 +1337,7 @@ class Thermostats(AbstractThermostats):
                 "sensibo",
                 "smartthings",
                 "tado",
+                "tuya",
             ]
         ] = None,
     ) -> List[Device]:
@@ -2110,6 +2119,7 @@ class AsyncThermostats(AbstractAsyncThermostats):
                 "nexia_thermostat",
                 "mysa_thermostat",
                 "smartthings_thermostat",
+                "tuya_thermostat",
             ]
         ] = None,
         device_types: Optional[
@@ -2126,6 +2136,7 @@ class AsyncThermostats(AbstractAsyncThermostats):
                     "nexia_thermostat",
                     "mysa_thermostat",
                     "smartthings_thermostat",
+                    "tuya_thermostat",
                 ]
             ]
         ] = None,
@@ -2144,6 +2155,7 @@ class AsyncThermostats(AbstractAsyncThermostats):
                 "sensibo",
                 "smartthings",
                 "tado",
+                "tuya",
             ]
         ] = None,
     ) -> List[Device]:

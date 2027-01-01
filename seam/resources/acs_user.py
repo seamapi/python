@@ -570,6 +570,68 @@ class AcsUser:
             )
 
     @dataclass
+    class UpdatingEntranceMembershipPendingMutation(ResourceMapping):
+        """Seam is in the process of pushing a change to the entrances this user can open to the integrated access system.
+
+        :ivar created_at: Date and time at which the mutation was created.
+
+        :ivar from_: Old entrance membership.
+
+        :ivar message: Detailed description of the mutation.
+
+        :ivar mutation_code: Mutation code to indicate that Seam is in the process of pushing a change to the entrances this user can open to the integrated access system.
+
+        :ivar to: New entrance membership."""
+
+        @dataclass
+        class From(ResourceMapping):
+            """Old entrance membership.
+
+            :ivar acs_entrance_id: Old entrance ID."""
+
+            acs_entrance_id: Optional[str]
+
+            @classmethod
+            def from_dict(cls, d: Any):
+                return cls(
+                    acs_entrance_id=d.get("acs_entrance_id", None),
+                )
+
+        @dataclass
+        class To(ResourceMapping):
+            """New entrance membership.
+
+            :ivar acs_entrance_id: New entrance ID."""
+
+            acs_entrance_id: Optional[str]
+
+            @classmethod
+            def from_dict(cls, d: Any):
+                return cls(
+                    acs_entrance_id=d.get("acs_entrance_id", None),
+                )
+
+        created_at: str
+        from_: Optional[From]
+        message: str
+        mutation_code: Literal["updating_entrance_membership"]
+        to: Optional[To]
+
+        @classmethod
+        def from_dict(cls, d: Any):
+            return cls(
+                created_at=d.get("created_at", None),
+                from_=(
+                    cls.From.from_dict(d.get("from"))
+                    if d.get("from") is not None
+                    else None
+                ),
+                message=d.get("message", None),
+                mutation_code=d.get("mutation_code", None),
+                to=cls.To.from_dict(d.get("to")) if d.get("to") is not None else None,
+            )
+
+    @dataclass
     class DeferringGroupMembershipUpdatePendingMutation(ResourceMapping):
         """A scheduled access group membership change is pending for this user.
 
@@ -830,6 +892,7 @@ class AcsUser:
         UpdatingAccessSchedulePendingMutation,
         UpdatingSuspensionStatePendingMutation,
         UpdatingGroupMembershipPendingMutation,
+        UpdatingEntranceMembershipPendingMutation,
         DeferringGroupMembershipUpdatePendingMutation,
         UpdatingCredentialAssignmentPendingMutation,
     ]
@@ -841,6 +904,7 @@ class AcsUser:
         "updating_access_schedule": UpdatingAccessSchedulePendingMutation,
         "updating_suspension_state": UpdatingSuspensionStatePendingMutation,
         "updating_group_membership": UpdatingGroupMembershipPendingMutation,
+        "updating_entrance_membership": UpdatingEntranceMembershipPendingMutation,
         "deferring_group_membership_update": DeferringGroupMembershipUpdatePendingMutation,
         "updating_credential_assignment": UpdatingCredentialAssignmentPendingMutation,
     }

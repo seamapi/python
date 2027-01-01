@@ -1645,6 +1645,7 @@ class UnmanagedDevice:
         "nexia_thermostat",
         "mysa_thermostat",
         "smartthings_thermostat",
+        "tuya_thermostat",
         "ios_phone",
         "android_phone",
         "ring_camera",
